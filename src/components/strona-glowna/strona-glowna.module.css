@@ -287,15 +287,17 @@
 .heroSiatka {
   position: relative;
   min-height: 100svh;
-  padding: 6rem var(--wciecie) 1.5rem;
+  padding: 5.5rem var(--wciecie) 1.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto;
+  /* Treść trzyma się góry (tuż pod nawigacją), a stopka hero spada na dół
+     ekranu. Wcześniej wolne miejsce szło nad nagłówek i robiło dziurę pod menu. */
+  grid-template-rows: auto auto 1fr;
   gap: 2rem clamp(1.5rem, 4vw, 4rem);
 }
 
 .heroLewa {
-  align-self: end;
+  align-self: start;
 }
 
 .podtytul {
@@ -348,7 +350,7 @@
 
 .kadr {
   position: relative;
-  align-self: end;
+  align-self: start;
   min-width: 0;
   margin: 0 0 1rem;
   padding: 1.6rem 1.4rem 1.2rem;
@@ -434,6 +436,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem 2rem;
+  align-self: end;
   padding-top: 1.25rem;
   border-top: 2px solid rgba(20, 5, 0, 0.25);
 }

@@ -1,12 +1,8 @@
-// Treść strony głównej. Przeniesiona 1:1 z poprzedniej wersji page.tsx,
-// z jednym wyjątkiem: „Doradztwo i wdrożenia” wypadło z usług, bo firma
-// tego nie robi. FAQ zasila też dane strukturalne FAQPage w page.tsx.
+// Treść strony głównej (przepisana 12.2026 na podstawie tego, co firma
+// faktycznie zbudowała). OpenClaw pojawia się tylko przy ClawLabs.
+// FAQ zasila też dane strukturalne FAQPage w page.tsx.
 
-import {
-  siWhatsapp, siTelegram, siDiscord, siGooglemessages, siSignal,
-  siMatrix, siLine, siMattermost, siNextcloud, siTwitch, siWechat,
-  siImessage, siZalo,
-} from 'simple-icons';
+import { siWhatsapp, siTelegram, siDiscord, siGooglemessages, siSignal, siMatrix } from 'simple-icons';
 
 export const MENU = [
   { label: 'Start', ariaLabel: 'Przejdź do sekcji start', link: '#start' },
@@ -29,42 +25,41 @@ export const SOCIAL = [
 
 export const HERO = {
   podtytul: 'Budujemy w Polsce · wdrażamy w prawdziwych firmach',
-  lead: 'Budujemy agentów AI, głosowych i tekstowych, którzy przejmują powtarzalną robotę: odbieranie telefonów, dokumenty kadrowe, odpowiadanie klientom. Zaczynamy od jednego procesu i pokazujemy działającą wersję, zanim trafi do Twoich klientów.',
+  lead: 'Budujemy agentów AI i aplikacje, które biorą na siebie powtarzalną robotę: telefony od klientów, faktury z KSeF, dokumenty kadrowe, raporty z Excela. Zaczynamy od jednego procesu i pokazujemy działającą wersję, zanim trafi do Twoich klientów.',
   cta: 'Umów konsultację',
   ctaDrugie: 'Dowiedz się więcej',
   motto: 'Automatyzujemy procesy, aby Twój biznes mógł rosnąć bez granic.',
   miejsce: 'Zamość · Polska',
-  demoUrl: 'https://pks-gryfice-demo.vercel.app/',
+  demoUrl: 'https://www.asystenciglosowi.xyz',
 };
 
 export const STATYSTYKI = [
   { wartosc: '92%', opis: 'firm w Polsce nie korzysta jeszcze z AI (Eurostat 2025)' },
-  { wartosc: '4', opis: 'własne produkty i wdrożenia, o których wolno nam mówić' },
+  { wartosc: '7', opis: 'produktów i projektów, które pokazujemy z nazwy' },
   { wartosc: '2-4 tyg.', opis: 'do pierwszego działającego agenta, przy małym zakresie' },
-  { wartosc: '24/7', opis: 'autonomiczna praca agentów AI' },
+  { wartosc: '24/7', opis: 'agent odbiera telefony i wiadomości także w nocy' },
 ];
 
 export const USLUGI = [
   {
     tytul: 'Agenci głosowi',
     etykieta: 'Voice AI',
-    plakietka: 'Nowość',
-    opis: 'Telefoniczni asystenci AI, którzy odbierają połączenia całą dobę i rozmawiają po polsku naturalnym głosem. Umawiają terminy, sprawdzają dane w Twoich systemach, odpowiadają na pytania i spisują zgłoszenia. Sprawy, których nie powinni ruszać sami, przekazują człowiekowi.',
+    opis: 'Asystent, który odbiera telefon o każdej porze i mówi po polsku naturalnym głosem. Umawia terminy, sprawdza dane w Waszych systemach, spisuje zgłoszenia. Czego nie powinien ruszać, oddaje człowiekowi. Pięć przykładowych infolinii (przewoźnik, przychodnia, nieruchomości, salon, urząd) przetestujesz w przeglądarce na asystenciglosowi.xyz.',
     href: '/uslugi/agent-glosowy-ai',
   },
   {
-    tytul: 'Agenci wielokanałowi',
-    etykieta: 'Chat / omnichannel',
-    opis: 'Agent AI wpięty w kanały, których już używasz: WhatsApp, Slack, Teams, Telegram, Discord i ponad dwadzieścia innych. Jedna baza wiedzy, więc odpowiedź jest ta sama niezależnie od tego, gdzie klient napisze. Osobna, izolowana instancja na serwerze w Polsce.',
+    tytul: 'Agenci na WhatsApp i czacie',
+    etykieta: 'Chat',
+    opis: 'Agent podpięty pod kanały, z których klienci już korzystają: WhatsApp, czat na stronie, Slack, Teams, Telegram. Odpowiada z jednej bazy wiedzy, więc klient dostaje to samo bez względu na to, gdzie napisze. Tak pracuje AgriClaw i asystentka Ada w Zleć Mi To.',
     href: '/uslugi/chatbot-ai',
   },
   {
-    tytul: 'Automatyzacja procesów',
+    tytul: 'Faktury, raporty i dokumenty',
     etykieta: 'Automatyzacja',
-    opis: 'Agenci dla kadr i płac, rekrutacji, marketingu i sprzedaży. Selekcja CV, onboarding, dokumenty kadrowe, pilnowanie terminów ZUS i PIT, kwalifikacja leadów, follow-upy. Przejmują powtarzalną robotę, a decyzje o ludziach i pieniądzach zostają przy człowieku.',
+    opis: 'Faktury z KSeF ułożone w paczki przelewów. Miesięczne pliki XLS zamienione w raport, który czyta się w minutę. Dokumenty kadrowe, terminy ZUS i PIT. Program robi powtarzalną część, a decyzje o pieniądzach i ludziach zostają przy człowieku.',
     href: '/uslugi/automatyzacja-procesow-ai',
   },
-];
+] as { tytul: string; etykieta: string; plakietka?: string; opis: string; href: string }[];
 
 export const SKROTY = [
   { label: 'Automatyzacja HR i kadr', href: '/uslugi/automatyzacja-hr' },
@@ -85,43 +80,59 @@ export const SKROTY = [
 
 export const REALIZACJE = [
   {
-    sektor: 'Transport · nasze demo na danych PKS Gryfice',
-    tytul: 'Asystent głosowy z rozkładem jazdy',
-    opis: 'To nasza prezentacja techniczna na publicznych danych rozkładowych, nie wdrożenie u klienta. Agent odpowiada na pytania o odjazdy z 6 przystanków (276 kursów): kierunki, godziny, dni kursowania. Jak czegoś nie ma w rozkładzie, mówi, że nie ma, zamiast zgadywać. Możesz z nim porozmawiać w przeglądarce i sam sprawdzić, gdzie się gubi.',
-    tagi: ['Voice AI', 'ElevenLabs', 'Nasze demo'],
-    link: 'https://pks-gryfice-demo.vercel.app/',
-    linkEtykieta: 'Porozmawiaj z demo',
+    sektor: 'Transport · PGZK-Jasiel',
+    tytul: 'Analityka kursów dla przewoźnika',
+    opis: 'Miesięczne raporty XLS z systemu biletowego zamieniamy w widok per linia i per kurs: pasażerowie, kilometry, przychód na kilometr. Parser znosi przesunięte kolumny i kilka wersji rozkładu w jednym miesiącu. Działa na produkcji. W wersjach demo dochodzą rentowność linii, anomalie tankowań, flota z GPS i asystent AI, który liczy na danych aplikacji, a do modelu wysyła tylko wyniki obliczeń, nigdy całe pliki.',
+    tagi: ['Raporty XLS', 'Produkcja', 'Anomalie paliwa'],
   },
   {
-    sektor: 'Kadry i płace · Superkadrowa',
-    tytul: 'Janina: wirtualna kadrowa AI',
-    opis: 'Zna Kodeks pracy i odpowiada głosem lub na czacie, zawsze z cytatem konkretnego artykułu. Baza: 40+ aktów prawnych, 900+ dokumentów, orzecznictwo SN i wzory pism. Generuje dokumenty kadrowe i pilnuje terminów ZUS/PIT.',
-    tagi: ['Wertykał HR', 'Baza prawa pracy', 'Demo głosowe'],
-    link: 'https://superkadrowa.vercel.app',
+    sektor: 'Finanse · InvoPay.pl',
+    tytul: 'Od faktury z KSeF do paczki przelewów',
+    opis: 'Program pobiera faktury kosztowe z KSeF 2.0 i układa z nich paczki do zaimportowania w banku. Osobno faktury, osobno wypłaty, osobno podatki. Jak numer konta dostawcy różni się od poprzedniego, pokazuje oba i trzyma płatność poza paczką, dopóki ktoś tego nie sprawdzi.',
+    tagi: ['KSeF 2.0', 'Paczki przelewów', 'Kontrola rachunków'],
+    link: 'https://invopay.pl',
+    linkEtykieta: 'Zobacz invopay.pl',
+  },
+  {
+    sektor: 'Kadry i płace · Superkadrowa.pl',
+    tytul: 'Janina, asystentka kadrowa z podstawą prawną',
+    opis: 'Odpowiada na czacie albo głosem i przy każdej odpowiedzi podaje numer artykułu, z którego ją wzięła, więc kadrowa sprawdzi ją w kilka sekund. W bazie ma 40 aktów prawnych, ponad 900 dokumentów i orzecznictwo SN. Dane osobowe są pseudonimizowane, zanim trafią do modelu: model widzi „pracownik A”, a nie nazwisko.',
+    tagi: ['RAG hybrydowy', 'Prawo pracy', 'Pseudonimizacja'],
+    link: 'https://superkadrowa.pl',
     linkEtykieta: 'Zobacz Superkadrową',
   },
   {
+    sektor: 'Rolnictwo · AgriClaw',
+    tytul: 'Cyfrowy agronom, który pisze na WhatsApp',
+    opis: 'Co dwa, trzy dni agent ogląda pole na zdjęciach satelitarnych 10 m na piksel, zestawia je z pogodą i wilgotnością gleby, a rolnik dostaje jedno zdanie w stylu „pole 3, dobre okno na oprysk jutro 5:30”. Gdy jest pochmurno, korzysta z radaru. Dla gospodarstw od 20 do 500 ha, na razie w becie.',
+    tagi: ['Zdjęcia satelitarne', 'WhatsApp', 'Beta'],
+    link: 'https://agripol.xyz',
+    linkEtykieta: 'Zobacz AgriClaw',
+  },
+  {
     sektor: 'Platforma · ClawLabs',
-    tytul: 'Agenci AI w chmurze, gotowi w ~60 sekund',
-    opis: 'Nasza platforma hostingu agentów na frameworku OpenClaw: osobny, izolowany serwer dla każdego agenta, 13 kanałów komunikacji, 35+ modeli AI do wyboru i własne klucze API. W chmurze EU albo na Waszym serwerze. Produkt self-serve za 399 zł miesięcznie, konfigurujecie go sami.',
-    tagi: ['Produkt SaaS', 'OpenClaw', 'Hosting EU'],
+    tytul: 'Własny agent AI w chmurze UE',
+    opis: 'Platforma na otwartym silniku OpenClaw, którą zbudowaliśmy, żeby nikt nie musiał sam stawiać serwera, Dockera i bramki do modeli. Każdy agent dostaje osobny serwer w UE, rozmawia na WhatsAppie, Telegramie czy Slacku i działa na jednym z ponad 35 modeli, także na Waszym kluczu API. Abonament, konfigurujecie sami.',
+    tagi: ['OpenClaw', 'Hosting w UE', 'Self-serve'],
     link: 'https://clawlabs.pro',
     linkEtykieta: 'Odwiedź clawlabs.pro',
   },
   {
-    sektor: 'AgroTech',
-    tytul: 'Aplikacja AI dla rolnictwa',
-    opis: 'Aplikacja pisana pod jedno gospodarstwo: zbiera dane, porządkuje je i podpowiada decyzje na co dzień. Działa na produkcji i rozwijamy ją dalej razem z klientem. Nazwy nie podajemy.',
-    tagi: ['Aplikacja na miarę', 'Wdrożenie produkcyjne'],
+    sektor: 'Usługi lokalne · Zleć Mi To',
+    tytul: 'Zlecenie dla fachowca opisane w rozmowie',
+    opis: 'Zamiast formularza jest asystentka Ada. Rozmawiasz z nią na czacie albo głosem, a ona sama wyciąga pięć rzeczy: co trzeba zrobić, gdzie, na kiedy, za ile i jak się z Tobą skontaktować. Bez zakładania konta. Firmy z okolicy dostają gotowe zlecenie w swoim panelu.',
+    tagi: ['Asystent głosowy', 'Ekstrakcja danych', 'Usługi lokalne'],
+    link: 'https://zlecmi.to',
+    linkEtykieta: 'Zobacz zlecmi.to',
   },
 ] as { sektor: string; tytul: string; opis: string; tagi: string[]; link?: string; linkEtykieta?: string }[];
 
 export const WYROZNIKI = [
-  { tytul: 'Sami tego używamy', tresc: 'Nie sprzedajemy cudzego oprogramowania. Zbudowaliśmy własną platformę ClawLabs i wirtualną kadrową Janinę. Te same narzędzia, które wdrażamy u klientów, działają u nas na produkcji.' },
+  { tytul: 'Sami z tego korzystamy', tresc: 'Nie odsprzedajemy cudzego oprogramowania. InvoPay, Superkadrowa, AgriClaw i ClawLabs to nasze produkty i na nich sprawdzamy rzeczy, zanim zaproponujemy je klientom.' },
   { tytul: 'Rozmawiasz z osobą, która to zbuduje', tresc: 'Nie ma warstwy handlowców i „opiekunów projektu”. Na pierwszej rozmowie jest ktoś, kto rozumie Twój proces i potem faktycznie pisze ten kod.' },
-  { tytul: 'Twoje dane zostają w Europie', tresc: 'Hosting w Polsce lub w chmurze EU, izolowana instancja dla każdego klienta, zgodność z RODO. Nic nie ląduje w cudzych modelach, a klucze API możesz przynieść własne.' },
+  { tytul: 'Twoje dane zostają w Europie', tresc: 'Hosting w Polsce albo w chmurze UE, osobna instancja dla każdego klienta, RODO. Dane osobowe da się pseudonimizować, zanim trafią do modelu, tak jak robi to Superkadrowa. Klucze API możesz przynieść własne.' },
+  { tytul: 'AI nie zgaduje', tresc: 'Godziny odjazdu bierze z rozkładu, kwoty z obliczeń aplikacji, przepisy z bazy z numerem artykułu. Jak czegoś nie ma w danych, agent ma powiedzieć, że nie wie. Odmowa jest lepsza niż ładnie brzmiąca pomyłka.' },
   { tytul: 'Wycena po audycie, nie z cennika', tresc: 'Zaczynamy od mapy procesów i policzenia, co realnie się zwróci. Jeśli automatyzacja nie ma sensu, powiemy to wprost. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.' },
-  { tytul: 'Bez uwiązania na lata', tresc: 'Budujemy na otwartym frameworku OpenClaw. Kod i konfiguracja są Twoje, agenta możesz hostować u siebie. Rezygnacja nie oznacza utraty tego, za co zapłaciłeś.' },
   { tytul: 'Wdrożenie w tygodniach', tresc: 'Pierwszy działający agent zwykle w 2 do 4 tygodni przy mniejszym zakresie, od 1 do 3 miesięcy przy większych integracjach. Zaczynamy od jednego procesu, nie od rewolucji w całej firmie.' },
 ];
 
@@ -131,84 +142,50 @@ export const KIEDY_NIE = [
 ];
 
 export const STOS = [
-  { nazwa: 'OpenClaw', rola: 'AI Agent Framework' },
-  { nazwa: 'Hetzner', rola: 'Cloud Infrastructure' },
-  { nazwa: 'Stripe', rola: 'Payments' },
-  { nazwa: 'Vercel', rola: 'Hosting & Deploy' },
-  { nazwa: 'ElevenLabs', rola: 'Voice AI' },
+  { nazwa: 'Claude · GPT · Gemini', rola: 'Modele językowe, dobierane do zadania' },
+  { nazwa: 'ElevenLabs', rola: 'Głos po polsku' },
+  { nazwa: 'Vercel AI SDK', rola: 'Agenci w aplikacjach' },
+  { nazwa: 'PostgreSQL', rola: 'Dane i wyszukiwanie' },
+  { nazwa: 'KSeF API', rola: 'Faktury' },
+  { nazwa: 'WhatsApp Cloud API', rola: 'Kanał do klientów' },
+  { nazwa: 'Vercel · Hetzner', rola: 'Hosting w UE' },
 ];
 
 const SLACK_PATH = 'M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.124 2.521a2.528 2.528 0 0 1 2.52-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.52V8.834zm-1.271 0a2.528 2.528 0 0 1-2.521 2.521 2.528 2.528 0 0 1-2.521-2.521V2.522A2.528 2.528 0 0 1 15.166 0a2.528 2.528 0 0 1 2.521 2.522v6.312zm-2.521 10.124a2.528 2.528 0 0 1 2.521 2.52A2.528 2.528 0 0 1 15.166 24a2.528 2.528 0 0 1-2.521-2.522v-2.52h2.521zm0-1.271a2.528 2.528 0 0 1-2.521-2.521 2.528 2.528 0 0 1 2.521-2.521h6.312A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.521h-6.312z';
 const MS_TEAMS_PATH = 'M20.47 7.37a2.26 2.26 0 1 0 0-4.52 2.26 2.26 0 0 0 0 4.52zm1.1 1.09h-4.6a1.09 1.09 0 0 0-1.09 1.09v5.46a3.4 3.4 0 0 0 3.4 3.4h.38a3.4 3.4 0 0 0 3.4-3.4V9.55a1.09 1.09 0 0 0-1.09-1.09h-.4zM13 6.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5zm-1.5 2.37h7A1.38 1.38 0 0 1 19.88 10v6.63A4.88 4.88 0 0 1 15 21.5h-2A4.88 4.88 0 0 1 8.12 16.63V10A1.38 1.38 0 0 1 9.5 8.62h2zm-5.25-1a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM2.09 9.1A1.09 1.09 0 0 0 1 10.19v4.56a3.16 3.16 0 0 0 3.16 3.16A3.12 3.12 0 0 0 6.65 17a5.85 5.85 0 0 1-.53-2.46V9.1z';
-const NOSTR_PATH = 'M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm3.611 16.708c-1.182.295-2.2-.05-3.058-.72-.14-.11-.271-.232-.406-.348-.018.018-.036.032-.053.05l-.002.001c-.698.736-1.544.982-2.525.827-1.168-.184-1.937-.895-2.338-2.001a4.078 4.078 0 0 1-.165-.629c-.018-.117-.005-.181.147-.195.703-.063 1.405-.142 2.108-.21.077-.007.121.019.138.098.122.558.368 1.044.912 1.313.353.174.706.148 1.009-.103.343-.284.37-.664.115-1.013-.174-.239-.412-.41-.665-.562-.608-.367-1.248-.678-1.848-1.055-1.031-.648-1.536-1.568-1.386-2.808.167-1.378 1.063-2.21 2.323-2.598.16-.05.324-.085.49-.108.028-.004.073.004.082-.044h3.1c.005.039.046.037.073.043 1.168.233 1.882.934 2.258 2.043.054.157.09.32.123.482.016.08-.008.12-.097.128-.698.058-1.395.127-2.093.192-.079.007-.116-.025-.134-.103-.11-.472-.326-.887-.797-1.108-.337-.159-.673-.138-.967.08-.37.275-.406.668-.132 1.033.174.232.406.4.654.547.612.363 1.256.673 1.858 1.049 1.116.696 1.58 1.713 1.367 3.01-.21 1.273-1.025 2.082-2.238 2.484z';
-const FEISHU_PATH = 'M2.727 1.554c2.488 1.272 5.464 1.272 5.464 1.272L3.46 9.888s-2.79-4.124-.733-8.334zM12.6 22.072c-2.773.408-5.518-1.02-5.518-1.02l8.156-5.08s.69 4.84-2.638 6.1zM21.36 3.744c-.814 2.692-3.388 4.66-3.388 4.66L12.34 1.076s4.896-1.02 9.02 2.668zM7.728 14.34c-.924-2.64.444-5.448.444-5.448l6.264 7.044s-4.536 1.764-6.708-1.596z';
-
 export const KANALY: { name: string; path: string }[] = [
   { name: 'WhatsApp', path: siWhatsapp.path },
   { name: 'Telegram', path: siTelegram.path },
   { name: 'Slack', path: SLACK_PATH },
+  { name: 'MS Teams', path: MS_TEAMS_PATH },
   { name: 'Discord', path: siDiscord.path },
   { name: 'Google Chat', path: siGooglemessages.path },
   { name: 'Signal', path: siSignal.path },
-  { name: 'iMessage', path: siImessage.path },
-  { name: 'MS Teams', path: MS_TEAMS_PATH },
   { name: 'Matrix', path: siMatrix.path },
-  { name: 'LINE', path: siLine.path },
-  { name: 'Mattermost', path: siMattermost.path },
-  { name: 'Nextcloud', path: siNextcloud.path },
-  { name: 'Nostr', path: NOSTR_PATH },
-  { name: 'Twitch', path: siTwitch.path },
-  { name: 'Zalo', path: siZalo.path },
-  { name: 'WeChat', path: siWechat.path },
-  { name: 'Feishu', path: FEISHU_PATH },
-];
-
-export const OPENCLAW_LICZBY = [
-  { wartosc: '380k+', opis: 'Gwiazdek na GitHubie' },
-  { wartosc: '80k+', opis: 'Forków na GitHubie' },
-  { wartosc: '60 dni', opis: 'Od zera do #1 na GitHubie' },
-];
-
-export const AWATARY: Record<string, string> = {
-  'Jensen Huang': '/images/jensen-huang.jpg',
-  'Sam Altman': '/images/sam-altman.jpg',
-  'Peter Steinberger': '/images/peter-steinberger.jpg',
-};
-
-// Cytaty zweryfikowane ze źródłami (keynote GTC 2026, X/CNBC 02.2026, WEF 2023).
-// Pierwszy jest dosłowny i myślnik należy do oryginału.
-export const CYTATY = [
-  { cytat: 'OpenClaw to system operacyjny dla osobistego AI. To moment, na który branża czekała — początek nowego renesansu oprogramowania.', autor: 'Jensen Huang', rola: 'CEO NVIDIA · keynote GTC 2026' },
-  { cytat: 'Peter Steinberger to geniusz z mnóstwem niesamowitych pomysłów na przyszłość inteligentnych agentów, którzy współpracują ze sobą, robiąc pożyteczne rzeczy dla ludzi.', autor: 'Sam Altman', rola: 'CEO OpenAI' },
-  { cytat: 'OpenClaw przybliża ludzi do AI i pomaga budować świat, w którym każdy ma własnych agentów.', autor: 'Peter Steinberger', rola: 'Twórca OpenClaw' },
-  { cytat: 'OpenClaw otworzył nową granicę AI dla wszystkich i stał się najszybciej rosnącym projektem open source w historii.', autor: 'Jensen Huang', rola: 'CEO NVIDIA' },
-  { cytat: 'Przyszłość będzie ekstremalnie multi-agentowa. OpenClaw będzie dalej żyć jako projekt open source, który OpenAI będzie wspierać.', autor: 'Sam Altman', rola: 'CEO OpenAI' },
-  { cytat: 'AI nie odbierze ci pracy. Zrobi to ktoś, kto korzysta z AI.', autor: 'Richard Baldwin', rola: 'Ekonomista · World Economic Forum' },
-  { cytat: 'Chcę stworzyć agenta AI, którego nawet moja mama potrafi używać.', autor: 'Peter Steinberger', rola: 'Twórca OpenClaw' },
 ];
 
 export const SILNIK_CECHY = [
-  'Agenci głosowi i tekstowi 24/7',
-  'Integracja z 23+ kanałami komunikacji',
-  'Modele: ChatGPT, Claude, Gemini + głos (ElevenLabs)',
-  'Własne bazy wiedzy dla Twojej branży',
+  'Telefon, WhatsApp i czat na stronie, całą dobę',
+  'Modele Claude, GPT i Gemini, dobierane do zadania i kosztu',
+  'Głos po polsku (ElevenLabs), godziny czytane słownie',
+  'Odpowiedzi z Twojej bazy wiedzy, ze wskazaniem źródła',
   'Przekazanie rozmowy człowiekowi, gdy agent nie ma pewności',
-  'Self-hosted i dane w Polsce (RODO)',
+  'Hosting w Polsce albo w UE (RODO)',
 ];
 
 export const TERMINAL_START = [
   'Inicjalizacja agenta...',
-  'Łączenie z GPT-4o + Claude...',
-  'Głos: ElevenLabs (PL, naturalny)...',
-  'Integracja: telefon, Slack, Teams, CRM...',
+  'Baza wiedzy: rozkład jazdy przewoźnika...',
+  'Narzędzie: wyszukiwanie odjazdów...',
+  'Głos: ElevenLabs, polski...',
   'Agent aktywny, tryb 24/7',
 ];
 
 export const TERMINAL_ROZMOWA = [
-  { kto: 'pasażer', tekst: '„O której jest autobus z Gryfic do Pobierowa?”', przygaszony: false },
-  { kto: 'agent', tekst: 'wyszukuje w rozkładzie (6 przystanków, 276 odjazdów)', przygaszony: true },
-  { kto: 'agent', tekst: 'podaje godziny i dni kursowania', przygaszony: false },
-  { kto: 'agent', tekst: 'cytuje źródło rozkładu, bez zgadywania', przygaszony: false },
+  { kto: 'pasażer', tekst: '„O której jest ostatni autobus nad morze?”', przygaszony: false },
+  { kto: 'agent', tekst: 'wyszukuje w rozkładzie, nie w pamięci modelu', przygaszony: true },
+  { kto: 'agent', tekst: 'podaje godzinę słownie i dni kursowania', przygaszony: false },
+  { kto: 'agent', tekst: 'jak kursu nie ma, mówi wprost, że go nie ma', przygaszony: false },
 ];
 
 export const KROKI = [
@@ -221,17 +198,16 @@ export const KROKI = [
 
 export const FAQ = [
   { pytanie: 'Ile kosztuje wdrożenie AI?', odpowiedz: 'Wdrożenie agencyjne zaczyna się od 5 000 zł netto za mały zakres, na przykład chatbota na stronę albo prostego agenta głosowego. Przy większych integracjach wyceniamy po audycie, bo wcześniej byłoby to zgadywanie. Do tego dochodzi utrzymanie: 249, 499 albo 799 zł netto miesięcznie, zależnie od planu. Pierwsza rozmowa i audyt procesu nic nie kosztują.' },
-  { pytanie: 'Czy budujecie agentów głosowych (voice AI)?', odpowiedz: 'Tak. Telefoniczny asystent AI odbiera połączenia całą dobę i rozmawia po polsku naturalnym głosem. Umawia terminy, sprawdza dane w Waszych systemach, odpowiada na pytania i spisuje zgłoszenia. Korzystamy z ElevenLabs i podpinamy agenta pod Waszą infolinię oraz bazę wiedzy. Jak to brzmi, można posłuchać w naszym publicznym demo rozkładu jazdy.' },
+  { pytanie: 'Czy budujecie agentów głosowych (voice AI)?', odpowiedz: 'Tak. Telefoniczny asystent AI odbiera połączenia całą dobę i rozmawia po polsku naturalnym głosem. Umawia terminy, sprawdza dane w Waszych systemach, odpowiada na pytania i spisuje zgłoszenia. Korzystamy z ElevenLabs i podpinamy agenta pod Waszą infolinię oraz bazę wiedzy. Jak to brzmi, sprawdzisz na asystenciglosowi.xyz: pięć przykładowych infolinii, z którymi rozmawiasz w przeglądarce.' },
   { pytanie: 'Czego agent głosowy nie zrobi?', odpowiedz: 'Nie poprowadzi negocjacji i nie odstąpi od procedury, bo nie ma od tego mandatu. Nie podejmie decyzji, za którą ktoś musi wziąć odpowiedzialność: reklamacji powyżej ustalonego progu, zmiany umowy, niczego z pieniędzmi. Gorzej radzi sobie z gwarą, mocnym akcentem i rozmową w hałasie. Z klientem, który jest naprawdę wściekły, też nie ma co eksperymentować. Takie rozmowy agent ma rozpoznać i oddać człowiekowi, i tak go ustawiamy.' },
   { pytanie: 'Kiedy automatyzacja się nie opłaca?', odpowiedz: 'Gdy powtarzalnych spraw jest mało, a każda wygląda inaczej. Gdy proces istnieje wyłącznie w głowie jednej osoby i nikt nie umie opisać go krok po kroku, bo wtedy najpierw trzeba go spisać, a to robota po Waszej stronie. Gdy dane siedzą w programie bez API i w segregatorach, koszt integracji potrafi przebić oszczędność. Mówimy o tym na pierwszej rozmowie, przed wyceną, nie po podpisaniu.' },
   { pytanie: 'Jak długo trwa wdrożenie?', odpowiedz: 'Mały zakres to zwykle od 2 do 4 tygodni. Większe integracje z ERP albo CRM to od 1 do 3 miesięcy. Najwięcej czasu zabiera nie pisanie kodu, tylko zebranie od Was wiedzy: cennika, procedur i prawdziwych pytań, które zadają klienci. Jeśli macie to już spisane, idzie szybciej.' },
   { pytanie: 'Co trzeba przygotować przed startem?', odpowiedz: 'Cztery rzeczy. Osobę po Waszej stronie, która zna proces i ma czas odpowiadać na pytania. Materiały, z których agent ma korzystać: cennik, procedury, FAQ, regulamin. Dostępy albo API do systemów, z którymi ma się integrować. I decyzję, co agent może załatwić sam, a co ma od razu przekazać człowiekowi. Ten ostatni punkt najczęściej się odkłada, i to na nim wdrożenia się rozjeżdżają.' },
   { pytanie: 'Czy moje dane są bezpieczne?', odpowiedz: 'Dane trzymamy na serwerach w Polsce albo w chmurze EU, zgodnie z RODO, a każdy klient ma osobną, izolowaną instancję. Podpisujemy umowę powierzenia. Stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001, ale samego certyfikatu ISO nie posiadamy i nie udajemy, że jest inaczej. Treści rozmów nie idą na trenowanie cudzych modeli, a klucze API możecie przynieść własne.' },
-  { pytanie: 'Co, jeśli agent czegoś nie wie albo się pomyli?', odpowiedz: 'Agent odpowiada z Waszej bazy wiedzy i podaje źródło. Kiedy nie znajdzie odpowiedzi, ma powiedzieć, że nie wie, i przekazać sprawę dalej, zamiast zgadywać. Tak działa nasze demo rozkładu jazdy: albo podaje godzinę z rozkładu, albo mówi, że jej nie ma. Pomyłki i tak się zdarzają, dlatego przez pierwsze tygodnie czytamy transkrypty rozmów i poprawiamy odpowiedzi. To siedzi w abonamencie, nie na osobnej fakturze.' },
+  { pytanie: 'Co, jeśli agent czegoś nie wie albo się pomyli?', odpowiedz: 'Agent odpowiada z Waszej bazy wiedzy i podaje źródło. Kiedy nie znajdzie odpowiedzi, ma powiedzieć, że nie wie, i przekazać sprawę dalej, zamiast zgadywać. Tak działa Janina z Superkadrowej: przy każdej odpowiedzi podaje numer artykułu, więc kadrowa sprawdzi ją w kilka sekund. Pomyłki i tak się zdarzają, dlatego przez pierwsze tygodnie czytamy transkrypty rozmów i poprawiamy odpowiedzi. To siedzi w abonamencie, nie na osobnej fakturze.' },
   { pytanie: 'Czy klient pozna, że rozmawia z AI?', odpowiedz: 'Zwykle tak i nie ukrywamy tego. Agent przedstawia się jako asystent, bo udawanie człowieka kończy się źle: rozmówca orientuje się po drugim pytaniu i traci zaufanie nie do agenta, tylko do całej firmy. Głos ma brzmieć naturalnie po to, żeby dobrze się słuchało, nie po to, żeby kogoś nabrać.' },
-  { pytanie: 'Jakie firmy obsługujecie?', odpowiedz: 'Od jednoosobowych działalności po średnie firmy. Najlepiej wychodzi to tam, gdzie jest dużo powtarzalnych rozmów albo dokumentów: przychodnie, transport, gastronomia, salony usługowe, sklepy internetowe, kadry i rekrutacja. Jeśli Wasz proces wymaga zgód albo certyfikacji, których nie mamy, powiemy o tym na pierwszej rozmowie zamiast obiecywać.' },
+  { pytanie: 'Jakie firmy obsługujecie?', odpowiedz: 'Od jednoosobowych działalności po średnie firmy. Najlepiej wychodzi to tam, gdzie jest dużo powtarzalnych rozmów albo dokumentów: transport, finanse i księgowość, kadry, rolnictwo, przychodnie, salony usługowe, usługi lokalne. Jeśli Wasz proces wymaga zgód albo certyfikacji, których nie mamy, powiemy o tym na pierwszej rozmowie zamiast obiecywać.' },
   { pytanie: 'Czy oferujecie wsparcie po wdrożeniu?', odpowiedz: 'Tak, w abonamencie. Starter kosztuje 249 zł netto miesięcznie, Standard 499 zł, Premium 799 zł. Każdy plan obejmuje monitoring jakości odpowiedzi, poprawki i aktualizacje bazy wiedzy, a różnice dotyczą czasu reakcji i tego, jak często rozwijamy scenariusze. Premium ma sens głównie wtedy, gdy agent odbiera telefony w nocy i w weekendy. Bez utrzymania agent po kilku miesiącach zaczyna mijać się z Waszą ofertą, więc nie sprzedajemy wdrożenia bez opieki.' },
-  { pytanie: 'Czy mogę zintegrować AI z moim obecnym systemem?', odpowiedz: 'Jeśli system ma API albo eksport danych, prawie zawsze tak: SAP, Oracle, Salesforce, Microsoft 365, Slack, Teams, popularne CRM-y. Gorzej z programami, które nie wypuszczają danych na zewnątrz, i ze starymi systemami lokalnymi bez dokumentacji. Zostaje wtedy integracja przez pliki albo praca na kopii danych. Zawsze mówimy o tym przed wyceną, bo to zmienia koszt i termin.' },
-  { pytanie: 'Czy jesteście oficjalnym partnerem OpenClaw?', odpowiedz: 'Nie. Budujemy na OpenClaw, ale nie jesteśmy jego oficjalnym partnerem i nie mamy z tym projektem żadnej umowy. Wybraliśmy go dlatego, że jest otwarty: kod i konfiguracja zostają po stronie klienta, a agenta da się przenieść na własny serwer.' },
-  { pytanie: 'Czym różni się wdrożenie z Wami od ClawLabs?', odpowiedz: 'ClawLabs to nasz osobny produkt w modelu self-serve, 399 zł miesięcznie. Zakładacie agenta sami, konfigurujecie go i utrzymujecie po swojej stronie. Wdrożenie agencyjne zaczyna się od 5 000 zł netto i wtedy to my rozbieramy proces, budujemy, testujemy i pilnujemy jakości. Jeśli ktoś ma w firmie osobę techniczną i prosty przypadek, zwykle mówimy wprost: zacznijcie od ClawLabs, do nas wrócicie, gdy zrobi się skomplikowanie.' },
+  { pytanie: 'Czy mogę zintegrować AI z moim obecnym systemem?', odpowiedz: 'Jeśli system ma API albo eksport danych, prawie zawsze tak: KSeF, popularne CRM-y, Microsoft 365, Slack, Teams, a w większych firmach SAP czy Salesforce. Pliki XLS i CSV z programów bez API też da się wczytać, tak robimy to w analityce dla przewoźnika. Gorzej z programami, które nie wypuszczają danych na zewnątrz, i ze starymi systemami lokalnymi bez dokumentacji. Zostaje wtedy integracja przez pliki albo praca na kopii danych. Zawsze mówimy o tym przed wyceną, bo to zmienia koszt i termin.' },
+  { pytanie: 'Czym różni się wdrożenie z Wami od ClawLabs?', odpowiedz: 'ClawLabs to nasz osobny produkt w abonamencie (aktualna cena jest na clawlabs.pro). Zakładacie agenta sami, konfigurujecie go i utrzymujecie po swojej stronie. Wdrożenie agencyjne zaczyna się od 5 000 zł netto i wtedy to my rozbieramy proces, budujemy, testujemy i pilnujemy jakości. Jeśli ktoś ma w firmie osobę techniczną i prosty przypadek, zwykle mówimy wprost: zacznijcie od ClawLabs, do nas wrócicie, gdy zrobi się skomplikowanie.' },
 ];
