@@ -349,9 +349,10 @@
 .kadr {
   position: relative;
   align-self: end;
+  min-width: 0;
   margin: 0 0 1rem;
-  padding: 2.5rem 2rem 2rem;
-  transform: rotate(-2deg);
+  padding: 1.6rem 1.4rem 1.2rem;
+  transform: rotate(-1.5deg);
 }
 
 .kadrTlo {
@@ -392,6 +393,8 @@
   color: var(--pomarancz);
   text-underline-offset: 4px;
 }
+
+
 
 .heroDol {
   grid-column: 1 / -1;
