@@ -393,6 +393,162 @@
   text-underline-offset: 4px;
 }
 
+/* — karta w hero: rotujące sceny z naszych aplikacji — */
+.projekty {
+  position: relative;
+  color: var(--kosc);
+}
+.scena {
+  min-height: 15.5rem;
+  animation: scenaWejscie 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes scenaWejscie {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.scenaProdukt {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sg-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--pomarancz);
+}
+.scenaTytul {
+  margin: 0 0 1rem;
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.scenaWiersze {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.scenaWiersze li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  opacity: 0;
+  animation: wierszWejscie 380ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes wierszWejscie {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.scena[data-rodzaj='lista'] .scenaWiersze li {
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(247, 241, 234, 0.14);
+  padding-bottom: 0.35rem;
+}
+.scenaKto {
+  flex: none;
+  font-family: var(--font-sg-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--szary);
+}
+.scena[data-rodzaj='rozmowa'] .scenaKto::after {
+  content: ' ›';
+}
+.scenaAkcent {
+  color: var(--pomarancz);
+  font-weight: 600;
+}
+.scenaPole {
+  position: relative;
+  height: 2.6rem;
+  margin: 0 0 0.9rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(247, 241, 234, 0.1) 0 1px, transparent 1px 14px),
+    linear-gradient(90deg, #3a4a1c, #5b6b22 45%, #8a5a1c 62%, #4f6420);
+  overflow: hidden;
+}
+.scenaPole::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--pomarancz);
+  box-shadow: 0 0 12px var(--pomarancz);
+  animation: skan 1.4s cubic-bezier(0.77, 0, 0.175, 1) 0.2s both;
+}
+@keyframes skan {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(var(--szer, 22rem))); opacity: 0.2; }
+}
+.projektyDol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+.projektyLink {
+  color: var(--pomarancz);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.kropki {
+  display: flex;
+  gap: 0.35rem;
+}
+.kropka {
+  position: relative;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.kropka::before {
+  content: '';
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: rgba(247, 241, 234, 0.4);
+}
+.kropka[aria-current='true']::before {
+  background: rgba(247, 241, 234, 0.7);
+}
+.kropkaPostep {
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left;
+  background: var(--pomarancz);
+  animation: postep linear both;
+}
+@keyframes postep {
+  to { transform: translateY(-50%) scaleX(1); }
+}
+.kropka:focus-visible {
+  outline: 2px solid var(--pomarancz);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scena,
+  .scenaWiersze li,
+  .scenaPole::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 .heroDol {
   grid-column: 1 / -1;
   display: flex;
