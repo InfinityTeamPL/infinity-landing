@@ -84,12 +84,16 @@ export default function Footer() {
           </nav>
 
           <nav aria-labelledby="stopka-produkty">
-            <h2 id="stopka-produkty" className="font-semibold mb-4 text-white/90">Nasze produkty</h2>
+            <h2 id="stopka-produkty" className="font-semibold mb-4 text-white/90">Nasze produkty i projekty</h2>
             <div className="flex flex-col gap-2 text-[#7B9BDB]">
               <a href="https://clawlabs.pro" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">ClawLabs: platforma agentów AI</a>
               <a href="https://clawlabs.pro/akademia" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Darmowy kurs o agentach AI</a>
-              <a href="https://superkadrowa.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Superkadrowa, kadrowa AI</a>
-              <a href="https://asystenci-glosowi.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: asystenci głosowi</a>
+              <a href="https://superkadrowa.pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Superkadrowa, kadrowa AI</a>
+              <a href="https://agripol.xyz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">AgriClaw, cyfrowy agronom</a>
+              <a href="https://zlecmi.to" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Zleć Mi To, zlecenia przez rozmowę z AI</a>
+              <a href="https://invopay.pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">InvoPay, płacenie faktur z KSeF</a>
+              <a href="https://aisoftware.business/pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">AI Software, agenci AI dla firm</a>
+              <a href="https://www.asystenciglosowi.xyz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: asystenci głosowi</a>
               <a href="https://pks-gryfice-demo.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: PKS Gryfice</a>
             </div>
           </nav>
