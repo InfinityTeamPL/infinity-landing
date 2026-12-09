@@ -19,6 +19,7 @@ export interface BlogArticleContent {
   title: string;            // H1
   description: string;      // zajawka pod H1 (i do JSON-LD)
   datePublished: string;    // 'YYYY-MM-DD'
+  dateModified?: string;    // 'YYYY-MM-DD', gdy tekst został zaktualizowany
   sections: ArticleSection[];
   howTo?: { title: string; steps: { name: string; text: string }[] };
   faq?: { question: string; answer: string }[];
@@ -36,7 +37,7 @@ function buildJsonLd(c: BlogArticleContent) {
       headline: c.title,
       description: c.description,
       datePublished: c.datePublished,
-      dateModified: c.datePublished,
+      dateModified: c.dateModified ?? c.datePublished,
       inLanguage: 'pl-PL',
       author: { '@type': 'Organization', name: 'Infinity Tech', url: BASE },
       publisher: { '@type': 'Organization', name: 'Infinity Tech', url: BASE },

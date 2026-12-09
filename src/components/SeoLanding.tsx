@@ -49,6 +49,10 @@ export interface SeoLandingContent {
   howTo?: { title: string; steps: HowToStep[] };
   useCases?: { title: string; items: UseCase[] };
   pricing?: { title: string; note?: string; rows: PriceRow[] };
+  /** Pokaż tabelę cen zaraz pod leadem zamiast pod treścią */
+  pricingFirst?: boolean;
+  /** Oferty do JSON-LD Service (ceny netto w PLN) */
+  offers?: { name: string; minPrice: number; maxPrice?: number; unitText?: string }[];
   faq: FaqItem[];
   cta: { heading: string; sub: string };
   /** Nazwa usługi do JSON-LD Service (pomiń dla stron nie-usługowych) */
@@ -87,6 +91,21 @@ function buildJsonLd(c: SeoLandingContent) {
       provider: { '@type': 'Organization', name: 'Infinity Tech', url: BASE },
       areaServed: 'PL',
       url: `${BASE}${c.path}`,
+      ...(c.offers && {
+        offers: c.offers.map((o) => ({
+          '@type': 'Offer',
+          name: o.name,
+          priceCurrency: 'PLN',
+          priceSpecification: {
+            '@type': o.unitText ? 'UnitPriceSpecification' : 'PriceSpecification',
+            priceCurrency: 'PLN',
+            minPrice: o.minPrice,
+            ...(o.maxPrice !== undefined && { maxPrice: o.maxPrice }),
+            ...(o.unitText && { unitText: o.unitText }),
+            valueAddedTaxIncluded: false,
+          },
+        })),
+      }),
     });
   }
 
@@ -104,6 +123,37 @@ function buildJsonLd(c: SeoLandingContent) {
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+function PricingTable({ pricing }: { pricing: NonNullable<SeoLandingContent['pricing']> }) {
+  return (
+    <section className="mb-12">
+      <h2 className="text-2xl md:text-3xl font-bold mb-3" style={{ letterSpacing: '-0.012em' }}>
+        {pricing.title}
+      </h2>
+      {pricing.note && <p className="text-white/60 mb-6">{pricing.note}</p>}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left rounded-2xl overflow-hidden" style={{ border: '1px solid var(--border-soft)' }}>
+          <thead>
+            <tr style={{ background: 'var(--surface-1)' }}>
+              <th className="px-5 py-3.5 font-semibold">Zakres</th>
+              <th className="px-5 py-3.5 font-semibold whitespace-nowrap">Cena</th>
+              <th className="px-5 py-3.5 font-semibold">Co obejmuje</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pricing.rows.map((r, i) => (
+              <tr key={i} style={{ borderTop: '1px solid var(--border-soft)' }}>
+                <td className="px-5 py-3.5 font-medium whitespace-nowrap">{r.name}</td>
+                <td className="px-5 py-3.5 whitespace-nowrap" style={{ color: 'var(--accent-text)' }}>{r.price}</td>
+                <td className="px-5 py-3.5 text-white/60 text-sm">{r.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
 
 export default function SeoLanding({ content }: { content: SeoLandingContent }) {
@@ -152,6 +202,9 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
             Oblicz ROI automatyzacji
           </Link>
         </div>
+
+        {/* Cennik na górze (strony, na których cena jest odpowiedzią) */}
+        {c.pricing && c.pricingFirst && <PricingTable pricing={c.pricing} />}
 
         {/* Sekcje treści */}
         {c.sections.map((s, i) => (
@@ -224,34 +277,7 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
         )}
 
         {/* Cennik */}
-        {c.pricing && (
-          <section className="mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3" style={{ letterSpacing: '-0.012em' }}>
-              {c.pricing.title}
-            </h2>
-            {c.pricing.note && <p className="text-white/60 mb-6">{c.pricing.note}</p>}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left rounded-2xl overflow-hidden" style={{ border: '1px solid var(--border-soft)' }}>
-                <thead>
-                  <tr style={{ background: 'var(--surface-1)' }}>
-                    <th className="px-5 py-3.5 font-semibold">Zakres</th>
-                    <th className="px-5 py-3.5 font-semibold whitespace-nowrap">Cena</th>
-                    <th className="px-5 py-3.5 font-semibold">Co obejmuje</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {c.pricing.rows.map((r, i) => (
-                    <tr key={i} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                      <td className="px-5 py-3.5 font-medium whitespace-nowrap">{r.name}</td>
-                      <td className="px-5 py-3.5 whitespace-nowrap" style={{ color: 'var(--accent-text)' }}>{r.price}</td>
-                      <td className="px-5 py-3.5 text-white/60 text-sm">{r.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
+        {c.pricing && !c.pricingFirst && <PricingTable pricing={c.pricing} />}
 
         {/* FAQ — <details>: pełna treść w HTML, zero JS */}
         <section className="mb-14">

@@ -42,7 +42,7 @@ const ENTRIES: Entry[] = [
   { path: '/branze/voicebot-dla-hotelu', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.8 },
 
   // Decyzyjne
-  { path: '/cennik', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/cennik', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/kalkulator', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/case-studies', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
   { path: '/openclaw', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
@@ -60,7 +60,7 @@ const ENTRIES: Entry[] = [
   { path: '/blog/agent-ai-a-chatbot', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/ile-kosztuje-chatbot-ai', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/jak-wdrozyc-ai-w-firmie', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
-  { path: '/blog/ile-kosztuje-voicebot', lastModified: '2026-07-26', changeFrequency: 'yearly', priority: 0.6 },
+  { path: '/blog/ile-kosztuje-voicebot', lastModified: '2026-12-09', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/voicebot-czy-chatbot', lastModified: '2026-07-26', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/voicebot-a-ivr', lastModified: '2026-07-26', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/agent-ai-czy-nowy-pracownik', lastModified: '2026-07-26', changeFrequency: 'yearly', priority: 0.6 },
