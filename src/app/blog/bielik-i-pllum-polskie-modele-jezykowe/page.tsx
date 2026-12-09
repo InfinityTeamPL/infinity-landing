@@ -140,7 +140,7 @@ const content: BlogArticleContent = {
         text: 'Puść te same pytania przez polski model i przez duży model komercyjny, w tej samej konfiguracji wyszukiwania. Oceniajcie poprawność merytoryczną, a nie sam styl.',
       },
       {
-        name: 'Policz koszt przy realnym wolumenie',
+        name: 'Policz koszt przy prawdziwym wolumenie',
         text: 'Zestaw koszt serwera i utrzymania z kosztem API przy Waszej liczbie zapytań. Przy małym ruchu API zwykle wygrywa, przy dużym może być odwrotnie.',
       },
     ],

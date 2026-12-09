@@ -41,8 +41,8 @@ const content: BlogArticleContent = {
     {
       heading: 'Dlaczego raporty podają tak różne liczby?',
       paragraphs: [
-        'Pierwszy powód to próba. GUS bada przedsiębiorstwa w ramach stałego, corocznego badania wykorzystania technologii informacyjno-komunikacyjnych. PARP i UJ przepytały 1822 pracodawców, ale z 12 branż o największym potencjale AI, i uzupełniły to analizą 25 par podobnych firm. EY pytał 497 średnich i dużych firm. Jeśli wybierasz branże, w których AI przydaje się najbardziej, albo tylko większe organizacje, wynik musi wyjść wyższy niż w przekroju całej gospodarki.',
-        'Drugi powód to definicja. Czy firma „korzysta z AI”, kiedy księgowa sama z siebie wkleja maile do darmowego czatu? Czy dopiero wtedy, gdy narzędzie jest kupione i działa w konkretnym procesie? PIE zwraca uwagę, że inicjatywy często idą oddolnie, od młodszych pracowników używających bezpłatnych narzędzi, więc realne użycie może być większe, niż widać w oficjalnych statystykach.',
+        'Pierwszy powód to próba. GUS bada przedsiębiorstwa w ramach stałego, corocznego badania wykorzystania technologii informacyjno-komunikacyjnych. PARP i UJ przepytały 1822 pracodawców, ale z 12 branż, w których AI ma najwięcej zastosowań, i uzupełniły to analizą 25 par podobnych firm. EY pytał 497 średnich i dużych firm. Jeśli wybierasz branże, w których AI przydaje się najbardziej, albo tylko większe organizacje, wynik musi wyjść wyższy niż w przekroju całej gospodarki.',
+        'Drugi powód to definicja. Czy firma „korzysta z AI”, kiedy księgowa sama z siebie wkleja maile do darmowego czatu? Czy dopiero wtedy, gdy narzędzie jest kupione i działa w konkretnym procesie? PIE zwraca uwagę, że inicjatywy często idą oddolnie, od młodszych pracowników używających bezpłatnych narzędzi, więc faktyczne użycie może być większe, niż widać w oficjalnych statystykach.',
         'Trzeci powód: wielkość firmy liczy się różnie w różnych badaniach. PIE zestawił to w jednym miejscu. Według danych PIE i Ministerstwa Rozwoju i Technologii z AI korzysta 11% dużych przedsiębiorstw, podczas gdy GUS dla dużych firm podawał 33%. Ta sama kategoria, trzykrotna różnica. W Miesięcznym Indeksie Koniunktury PIE wyszło z kolei 19% wśród średnich i 21% wśród dużych firm.',
         'No i czas. Narzędzia zmieniają się tak szybko, że badanie z wiosny i badanie z jesieni tego samego roku mogą mierzyć trochę inny świat. Skok GUS z 8,7% do 17,8% w rok dobrze to pokazuje.',
         'Kiedy więc trafiacie na nagłówek w rodzaju „X% firm używa AI”, warto sprawdzić trzy rzeczy, zanim się go zacytuje albo się nim przejmie:',
@@ -66,7 +66,7 @@ const content: BlogArticleContent = {
       heading: 'Co najbardziej hamuje wdrożenia AI w firmach?',
       paragraphs: [
         'Tu raporty mówią podobnie, choć różnymi słowami. EY wskazuje na dane: tylko 9% firm ma kompletną infrastrukturę danych, a niespełna 40% dysponuje bazą informacji, na której da się zbudować coś własnego. Wśród konkretnych barier na czele jest bezpieczeństwo danych i cyberbezpieczeństwo (39%), dalej trudności technologiczne (34%) i brak dostępu do ekspertów (22%).',
-        'PARP i UJ wymieniają obawy o bezpieczeństwo, wysokie koszty, brak lub niejasność przepisów, brak kompetencji i wiedzy oraz brak dopasowania narzędzi do potrzeb firmy. Ciekawy jest podział: firmy na początku drogi mówią głównie o pieniądzach i kompetencjach, bardziej dojrzałe o integracji systemów i zmianach w organizacji.',
+        'PARP i UJ wymieniają obawy o bezpieczeństwo, wysokie koszty, brak lub niejasność przepisów, brak kompetencji i wiedzy oraz brak dopasowania narzędzi do potrzeb firmy. Widać tu też podział: firmy na początku drogi mówią głównie o pieniądzach i kompetencjach, bardziej dojrzałe o integracji systemów i zmianach w organizacji.',
         'PIE dokłada liczbę do kosztów. Co piąta firma, która nie korzysta z AI, podaje zbyt wysokie koszty jako główną przeszkodę. Wśród firm, które już z AI korzystają, ten odsetek jest prawie dwa razy niższy. Można to czytać tak, że koszt przestaje straszyć, kiedy ktoś zobaczy pierwszy projekt na żywo. Albo tak, że po AI sięgają po prostu firmy, które mają więcej pieniędzy. Raport tego nie rozstrzyga i my też nie będziemy.',
       ],
     },
@@ -79,7 +79,7 @@ const content: BlogArticleContent = {
       ],
       bullets: [
         'Tradycjonaliści, 46% firm. Widzą w AI raczej ryzyko niż szansę, mają słabą infrastrukturę IT i brak strategii cyfryzacji.',
-        'Technologiczni nowicjusze, 36%. Eksperymentują, głównie po to, żeby coś przyspieszyć, ale bez spójnego planu.',
+        'Technologiczni nowicjusze, 36%. Eksperymentują, głównie po to, żeby coś szło szybciej, ale bez spójnego planu.',
         'Cyfrowi praktycy, 12%. Mają infrastrukturę i kompetencje, używają AI systemowo w analizie danych, automatyzacji i obsłudze klienta.',
         'Pionierzy innowacji, 6%. Traktują AI jako narzędzie strategiczne i częściej budują rzeczy pod własne potrzeby.',
       ],
@@ -87,7 +87,7 @@ const content: BlogArticleContent = {
     {
       heading: 'Co z tego wynika dla małej lub średniej firmy?',
       paragraphs: [
-        'Najpierw uczciwe zastrzeżenie. Większość tych badań słabo opisuje małe firmy. EY w ogóle ich nie pytał, PARP wybrał branże z największym potencjałem AI. Jeśli prowadzicie warsztat na dwanaście osób albo przychodnię z trzema rejestratorkami, te liczby mówią o Was mniej, niż sugerują nagłówki.',
+        'Najpierw uczciwe zastrzeżenie. Większość tych badań słabo opisuje małe firmy. EY w ogóle ich nie pytał, PARP wybrał branże, w których AI pasuje najlepiej. Jeśli prowadzicie warsztat na dwanaście osób albo przychodnię z trzema rejestratorkami, te liczby mówią o Was mniej, niż sugerują nagłówki.',
         'Da się jednak z nich wyciągnąć kilka wniosków, które pasują także do mniejszej skali. Najważniejszy: rozczarowania z raportu EY biorą się zwykle z rozproszenia. Dużo pojedynczych narzędzi, nikt nie wie, co działa. Lepiej zacząć od jednego procesu, który boli najbardziej i powtarza się codziennie. Telefony, na które nikt nie zdąży odebrać. Te same pytania na czacie po kilkadziesiąt razy dziennie. Przepisywanie danych z dokumentów do systemu.',
         'Drugi wniosek to pomiar. Zanim cokolwiek uruchomicie, zapiszcie, jak jest teraz: ile połączeń ucieka, ile czasu idzie na jedną sprawę, ile to kosztuje w godzinach pracy. Bez tego za trzy miesiące nie będzie wiadomo, czy było warto, i dołączycie do tej połowy firm, która deklaruje niepełny zwrot. Do pierwszego szacunku możecie użyć naszego kalkulatora ROI, który liczy na danych o kosztach pracy w Polsce.',
         'Trzeci: dane i bezpieczeństwo, bo to bariera numer jeden w badaniu EY. W małej firmie zwykle nie chodzi o hurtownię danych, tylko o pytanie, skąd agent ma brać odpowiedzi i gdzie lądują rozmowy. Warto to ustalić przed startem, a nie po pierwszym incydencie.',
@@ -132,7 +132,7 @@ const content: BlogArticleContent = {
     {
       question: 'Ile polskich firm korzysta z AI w 2026 roku?',
       answer:
-        'Według GUS („Społeczeństwo informacyjne w Polsce w 2026 r.”) 17,8% przedsiębiorstw, wobec 8,7% rok wcześniej. Badanie PARP i UJ z kwietnia 2026 podaje 23%, ale objęło 12 branż o największym potencjale AI, więc wynik jest wyższy niż w przekroju całej gospodarki.',
+        'Według GUS („Społeczeństwo informacyjne w Polsce w 2026 r.”) 17,8% przedsiębiorstw, wobec 8,7% rok wcześniej. Badanie PARP i UJ z 2026 roku podaje 23%, ale objęło 12 branż, w których AI ma najwięcej zastosowań, więc wynik jest wyższy niż w przekroju całej gospodarki.',
     },
     {
       question: 'Dlaczego GUS, PARP i EY podają różne liczby?',
@@ -152,7 +152,7 @@ const content: BlogArticleContent = {
     {
       question: 'Czy te raporty dotyczą małych firm?',
       answer:
-        'Tylko częściowo. EY badał średnie i duże firmy, PARP branże o największym potencjale AI. Dane PIE i MRiT pokazują, że z AI korzysta nawet 16% mikrofirm i 15% małych firm, ale to szacunek z jednego źródła. Dla małej firmy więcej powie pomiar własnego procesu niż średnia z raportu.',
+        'Tylko częściowo. EY badał średnie i duże firmy, PARP branże dobrane pod kątem AI. Dane PIE i MRiT pokazują, że z AI korzysta nawet 16% mikrofirm i 15% małych firm, ale to szacunek z jednego źródła. Dla małej firmy więcej powie pomiar własnego procesu niż średnia z raportu.',
     },
   ],
   related: [

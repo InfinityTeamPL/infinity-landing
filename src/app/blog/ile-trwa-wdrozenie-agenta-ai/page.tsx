@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Ile trwa wdrożenie agenta AI w firmie? Etapy i terminy',
     description:
-      'Chatbot, voicebot z kalendarzem, automatyzacja kilku kroków: ile realnie trwa każde z tych wdrożeń, na co się czeka najdłużej i co firma może przyspieszyć sama.',
+      'Chatbot, voicebot z kalendarzem, automatyzacja kilku kroków: ile trwa każdy z tych projektów, na co się czeka najdłużej i co firma może skrócić sama.',
     type: 'article',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const content: BlogArticleContent = {
   path: '/blog/ile-trwa-wdrozenie-agenta-ai',
-  title: 'Ile trwa wdrożenie agenta AI w firmie? Etapy i realne terminy',
+  title: 'Ile trwa wdrożenie agenta AI w firmie? Etapy i terminy',
   description:
     'Mały agent AI startuje w 2–4 tygodnie, większy projekt z integracjami trwa 1–3 miesiące. Z czego składa się harmonogram, co go wydłuża i co da się skrócić.',
   datePublished: '2026-12-09',
@@ -31,7 +31,7 @@ const content: BlogArticleContent = {
     {
       heading: 'Z czego składa się harmonogram',
       paragraphs: [
-        'Każde wdrożenie, które robimy, przechodzi przez te same części. Różni się ich waga. Przy chatbocie na stronę integracji prawie nie ma, za to dużo czasu idzie na bazę wiedzy. Przy voicebocie, który zapisuje wizyty, sporo zjada telefonia i kalendarz.',
+        'Każdy projekt, który robimy, przechodzi przez te same części. Różni się ich waga. Przy chatbocie na stronę integracji prawie nie ma, za to dużo czasu idzie na bazę wiedzy. Przy voicebocie, który zapisuje wizyty, sporo zjada telefonia i kalendarz.',
       ],
       bullets: [
         'Zebranie wiedzy i odpowiedzi na częste pytania. Oferta, cennik, procedury, lista spraw, z którymi ludzie dzwonią albo piszą. Jeśli to wszystko jest spisane w jednym miejscu, idzie szybko. Jeśli siedzi w mailach i w głowie osoby z recepcji, to najdłuższa część całego projektu.',
@@ -123,7 +123,7 @@ const content: BlogArticleContent = {
     {
       question: 'Ile trwa wdrożenie chatbota AI?',
       answer:
-        'Prosty chatbot na jednym kanale, bez integracji z systemami firmowymi, mieści się w dwóch do czterech tygodni. Najwięcej czasu zajmuje przygotowanie bazy wiedzy. Jeśli firma ma uporządkowane FAQ i jedną wersję cennika, wdrożenie idzie szybciej.',
+        'Prosty chatbot na jednym kanale, bez integracji z systemami firmowymi, mieści się w dwóch do czterech tygodni. Najwięcej czasu zajmuje przygotowanie bazy wiedzy. Jeśli firma ma uporządkowane FAQ i jedną wersję cennika, idzie szybciej.',
     },
     {
       question: 'Ile trwa wdrożenie voicebota?',
@@ -133,7 +133,7 @@ const content: BlogArticleContent = {
     {
       question: 'Czy da się wdrożyć agenta AI w tydzień?',
       answer:
-        'Nie w naszym modelu. Najkrótsze wdrożenia zamykamy w dwa do czterech tygodni, bo tyle trzeba na zebranie wiedzy, testy i pilotaż z człowiekiem, który przegląda odpowiedzi. Jeśli macie kogoś, kto chce skonfigurować prostego agenta samodzielnie, na naszej platformie ClawLabs agent startuje w około minutę, ale całą konfigurację robicie wtedy sami.',
+        'Nie w naszym modelu. Najkrótsze projekty zamykamy w dwa do czterech tygodni, bo tyle trzeba na zebranie wiedzy, testy i pilotaż z człowiekiem, który przegląda odpowiedzi. Jeśli macie kogoś, kto chce skonfigurować prostego agenta samodzielnie, na naszej platformie ClawLabs agent startuje w około minutę, ale całą konfigurację robicie wtedy sami.',
     },
     {
       question: 'Co najczęściej opóźnia wdrożenie?',
@@ -161,7 +161,7 @@ const content: BlogArticleContent = {
   ],
   ctaHeading: 'Policzymy harmonogram dla Waszego procesu',
   ctaSub:
-    'Na bezpłatnej konsultacji sprawdzimy zakres, systemy i stan bazy wiedzy. Po niej dostaniecie cenę i realny termin, a jeśli wdrożenie nie ma sensu, powiemy to wprost.',
+    'Na bezpłatnej konsultacji sprawdzimy zakres, systemy i stan bazy wiedzy. Po niej dostaniecie cenę i termin, a jeśli wdrożenie nie ma sensu, powiemy to wprost.',
 };
 
 export default function Page() {

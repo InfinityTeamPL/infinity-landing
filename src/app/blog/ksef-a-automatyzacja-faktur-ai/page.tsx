@@ -32,7 +32,7 @@ const content: BlogArticleContent = {
     {
       heading: 'Jakie terminy KSeF obowiązują, a jakie dopiero przed nami?',
       paragraphs: [
-        'Harmonogram był kilka razy przesuwany, więc w internecie krąży sporo wersji. Poniżej to, co potwierdza serwis Ministerstwa Finansów ksef.podatki.gov.pl, uzupełnione o stan prac nad karami.',
+        'Harmonogram był kilka razy przesuwany, więc w internecie krąży sporo wersji. Daty poniżej pochodzą z serwisu Ministerstwa Finansów ksef.podatki.gov.pl. Wyjątek to kary: ustawa o ich przesunięciu nie jest jeszcze opublikowana, więc jej stan opisujemy za źródłami branżowymi.',
       ],
       bullets: [
         '1 lutego 2026: obowiązek wystawiania faktur w KSeF objął firmy, których sprzedaż z VAT przekroczyła 200 mln zł w 2024 roku. Od tego samego dnia wszyscy podatnicy odbierają faktury przez KSeF.',
@@ -73,7 +73,7 @@ const content: BlogArticleContent = {
       ],
     },
     {
-      heading: 'Gdzie agent AI realnie pomaga po KSeF?',
+      heading: 'Gdzie agent AI faktycznie pomaga po KSeF?',
       paragraphs: [
         'Pomaga tam, gdzie poprawny XML niczego nie rozstrzyga, bo potrzebna jest interpretacja albo kontekst spoza faktury. Takich miejsc w obiegu kosztów jest więcej, niż się wydaje.',
         'Pierwsze to dekretacja i kategoryzacja kosztów. Pozycja „usługa zgodnie z umową z dnia 3.11” jest poprawna formalnie, ale nic nie mówi o tym, czy to marketing, serwis maszyn czy doradztwo, i do którego projektu albo miejsca powstawania kosztów ją przypisać. Agent może zaproponować konto i kategorię na podstawie historii faktur od tego dostawcy, treści pozycji i umów, które macie w systemie. Księgowa zatwierdza albo poprawia, a poprawka trafia do historii, z której agent korzysta przy kolejnej fakturze.',
