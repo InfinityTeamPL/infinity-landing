@@ -4,12 +4,12 @@ import BlogArticle, { BlogArticleContent } from '@/components/BlogArticle';
 export const metadata: Metadata = {
   title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
   description:
-    'Z czego składa się cena voicebota, ile kosztuje wdrożenie i utrzymanie w Polsce oraz kiedy telefonia i minuty rozmów podbijają rachunek.',
+    'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
   alternates: { canonical: '/blog/ile-kosztuje-voicebot' },
   openGraph: {
     title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
     description:
-      'Z czego składa się cena voicebota, ile kosztuje wdrożenie i utrzymanie w Polsce oraz kiedy telefonia i minuty rozmów podbijają rachunek.',
+      'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
     type: 'article',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -19,11 +19,13 @@ const content: BlogArticleContent = {
   path: '/blog/ile-kosztuje-voicebot',
   title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
   description:
-    'Z czego składa się cena voicebota, ile kosztuje wdrożenie i utrzymanie w Polsce oraz kiedy telefonia i minuty rozmów podbijają rachunek.',
+    'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
   datePublished: '2026-07-26',
+  dateModified: '2026-12-09',
   sections: [
     {
       paragraphs: [
+        'Krótka odpowiedź: wdrożenie voicebota zaczyna się u nas od 5 000 zł netto za jeden proces na jednym numerze i trwa od dwóch do czterech tygodni. Po starcie dochodzi utrzymanie od 249 do 799 zł netto miesięcznie oraz koszt telefonii i minut rozmów, który rośnie razem z liczbą połączeń. Większe projekty z integracjami wyceniamy indywidualnie.',
         'Pytanie „ile kosztuje voicebot" pada zwykle w pierwszych trzech minutach rozmowy. Czasem zanim w ogóle ustalimy, co ten voicebot miałby właściwie robić. To zrozumiałe. Zanim ktokolwiek zacznie się zastanawiać nad scenariuszami rozmów, chce wiedzieć, czy w ogóle mieści się w budżecie.',
         'Problem polega na tym, że uczciwa odpowiedź brzmi „zależy", a to nikomu nie pomaga. Więc rozbijemy tę cenę na części. To nie jedna liczba, tylko kilka osobnych strumieni: jednorazowe wdrożenie, miesięczne utrzymanie, integracje liczone zależnie od zakresu i koszty zmienne, czyli telefonia razem z czasem rozmów. Ten ostatni najczęściej znika z ofert konkurencji. A potrafi zaskoczyć po pierwszym pełnym miesiącu pracy agenta.',
         'Poniżej pokazujemy nasze widełki wprost i tłumaczymy, co je przesuwa w górę. Piszemy też, czego agent głosowy nie zrobi i kiedy jego koszt się nie zwróci. Bo nie zawsze się zwraca, a lepiej usłyszeć to przed wdrożeniem niż po nim.',

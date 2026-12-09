@@ -4,7 +4,7 @@ import SeoLanding, { SeoLandingContent } from '@/components/SeoLanding';
 export const metadata: Metadata = {
   title: 'Ile kosztuje wdrożenie AI w firmie? Cennik 2026',
   description:
-    'Ile kosztuje wdrożenie AI? Od 5 000 zł netto za mały zakres, utrzymanie od 249 zł/mies. Sprawdź cennik AI dla firm i umów bezpłatną konsultację.',
+    'Ile kosztuje wdrożenie AI? Od 5 000 zł netto za mały zakres i 2–4 tygodnie pracy, utrzymanie od 249 zł/mies. Cennik chatbotów, voicebotów i agentów AI.',
   alternates: { canonical: '/cennik' },
   openGraph: {
     title: 'Ile kosztuje wdrożenie AI w firmie? Cennik 2026',
@@ -20,7 +20,22 @@ const content: SeoLandingContent = {
   breadcrumbLabel: 'Cennik',
   h1: 'Ile kosztuje wdrożenie AI w firmie? Cennik 2026',
   lead: 'Wdrożenie AI w firmie kosztuje od 5 000 zł netto za mały zakres, na przykład za chatbota na stronę albo prostego agenta głosowego. Przy rozbudowanych integracjach schodzi to na wycenę indywidualną. Do tego dochodzi utrzymanie: od 249 do 799 zł netto miesięcznie. Pierwsza konsultacja i audyt procesów są bezpłatne, a małe wdrożenie trwa od dwóch do czterech tygodni.',
+  pricingFirst: true,
+  serviceName: 'Wdrożenie agentów AI, chatbotów i voicebotów',
+  serviceDescription:
+    'Wdrożenie agenta AI, chatbota lub voicebota w firmie: od 5 000 zł netto za mały zakres (jeden proces, jeden kanał, 2–4 tygodnie), większe projekty z integracjami wyceniane indywidualnie (1–3 miesiące). Utrzymanie od 249 do 799 zł netto miesięcznie.',
+  offers: [
+    { name: 'Wdrożenie agenta AI: mały zakres', minPrice: 5000 },
+    { name: 'Utrzymanie agenta AI', minPrice: 249, maxPrice: 799, unitText: 'miesiąc' },
+  ],
   sections: [
+    {
+      heading: 'Ile trwa wdrożenie AI',
+      paragraphs: [
+        'Mały zakres, czyli jeden proces na jednym kanale, uruchamiamy w dwa do czterech tygodni. Projekty z kilkoma kanałami i integracjami z CRM, kalendarzem albo telefonią trwają od jednego do trzech miesięcy. Przed startem jest audyt procesu, który zajmuje od trzech do pięciu dni roboczych.',
+        'Najwięcej czasu nie zabiera pisanie kodu, tylko zebranie wiedzy: aktualnego cennika, procedur i prawdziwych pytań klientów. Jeśli macie to spisane, idzie szybciej. Agent zaczyna też od części ruchu, na przykład od telefonów po godzinach pracy, a cały ruch przejmuje dopiero wtedy, gdy wyniki pilotażu są dobre. Etapy i przykładowe harmonogramy rozpisaliśmy w osobnym tekście o tym, ile trwa wdrożenie agenta AI.',
+      ],
+    },
     {
       heading: 'Co wpływa na cenę wdrożenia AI',
       paragraphs: [
@@ -205,6 +220,7 @@ const content: SeoLandingContent = {
     { label: 'Automatyzacja HR i kadr', href: '/uslugi/automatyzacja-hr' },
     { label: 'Automatyzacja obsługi klienta', href: '/uslugi/automatyzacja-obslugi-klienta' },
     { label: 'Kalkulator ROI', href: '/kalkulator' },
+    { label: 'Ile trwa wdrożenie agenta AI', href: '/blog/ile-trwa-wdrozenie-agenta-ai' },
     { label: 'Ile kosztuje voicebot', href: '/blog/ile-kosztuje-voicebot' },
     { label: 'Ile kosztuje chatbot AI', href: '/blog/ile-kosztuje-chatbot-ai' },
   ],

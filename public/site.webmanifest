@@ -18,11 +18,11 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Infinity Tech - Panel główny"
+      "label": "Infinity Tech - zautomatyzuj firmę z agentami AI"
     }
   ],
-  "theme_color": "#050B1F",
-  "background_color": "#050B1F",
+  "theme_color": "#FFFFFF",
+  "background_color": "#FFFFFF",
   "categories": ["productivity", "utilities", "business"],
   "lang": "pl"
 }
