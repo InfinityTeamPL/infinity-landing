@@ -1,13 +1,13 @@
 import { createFleetPreview } from "./fleet";
 
 const reelProjects = {
-  agri: {duration:5200, beats:[0,.58,.77], href:'https://agripol.xyz', copy:'AgriClaw łączy dane satelitarne, radar i wilgotność gleby. Na końcu pokazujemy przykładową podpowiedź wysłaną na WhatsApp.'},
+  agri: {duration:30000, beats:[], href:'https://agripol.xyz', copy:'Film produktu AgriClaw: zaznaczasz pole, agent co kilka dni ogląda je z satelity i wysyła konkretną radę na WhatsApp.'},
   invopay: {duration:6500, beats:[.10,.21,.33,.45,.56,.67,.79], href:'https://invopay.pl', copy:'Dokumenty trafiają kolejno do paczek faktur, wypłat i podatków. Faktura z nowym rachunkiem dostawcy czeka osobno na sprawdzenie.'},
   requests: {duration:7600, beats:[0,.16,.42,.61,.87], href:'https://zlecmi.to', copy:'W przykładowej rozmowie Ada dopytuje o miejsce i termin naprawy, a potem przechodzi do ustalenia budżetu.'},
   jasiel: {duration:6200, beats:[.05,.23,.47,.63], href:'#realizacje', copy:'Na ekranie dema PGZK-Jasiel system sygnalizuje tankowanie 382 l przy baku 300 l. Obok mapa odtwarza syntetyczne trasy z osobnego dema GPS.'},
   wave: {duration:6400, beats:[.1,.42], href:'https://www.asystenciglosowi.xyz', copy:'Tomek obsługuje pytania o połączenia, bilety i zgłoszenia. Obok oryginalnego ekranu pokazujemy przykładową rozmowę.'},
-  cloud: {duration:13200, beats:[], href:'https://clawlabs.pro', copy:'Film z oficjalnej strony ClawLabs pokazuje biuro agentów w 2D i 3D.'},
-  hr: {duration:6800, beats:[], href:'https://superkadrowa.pl', copy:'Fragment oryginalnego dema Superkadrowa.pl. W rozmowie pojawia się odpowiedź kadrowa wraz z odwołaniem do konkretnego przepisu.'}
+  cloud: {duration:60000, beats:[], href:'https://clawlabs.pro', copy:'Film produktu ClawLabs: opisujesz agenta, platforma stawia mu serwer w chmurze UE i od razu można z nim pracować.'},
+  hr: {duration:35000, beats:[], href:'https://superkadrowa.pl', copy:'Film produktu Superkadrowa.pl: Janina przygotowuje dokumenty kadrowe, sprawdza faktury i odpowiada z odwołaniem do konkretnego przepisu.'}
 };
 
 export function mountProjectShowcase(reel) {
@@ -74,7 +74,7 @@ export function mountProjectShowcase(reel) {
       const ready = String(progress >= beats[Number(element.dataset.step)]);
       if (element.dataset.ready !== ready) element.dataset.ready = ready;
     });
-    if (project === 'agri') {
+    if (project === 'agri' && fieldAnalysis && fieldScanner) {
       const reveal = bounds((progress - .07) / .56);
       const clip = 100 * (1 - reveal);
       fieldAnalysis.style.clipPath = `inset(0 ${clip}% 0 0)`;

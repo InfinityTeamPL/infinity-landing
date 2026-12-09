@@ -222,3 +222,13 @@
 .project-showcase .project-caption a { color: #F37E1C; font-weight: 600 }
 @container reel (max-width:560px) { .project-showcase .reel-stage { height: 380px } }
 @container reel (max-width:380px) { .project-showcase .reel-stage { height: 430px } }
+
+/* Filmy produktów (ClawLabs, AgriClaw, Superkadrowa): 16:9, tło w tonie filmu */
+.project-showcase .claw-video { background:#efe6d6; color:#1d1a14 }
+.project-showcase .agri-video { background:#e6ede0; color:#16301c }
+.project-showcase .hr-video { background:#f3ece2; color:#1d1a14 }
+.project-showcase .claw-video video { background:#f3ecdf }
+.project-showcase .agri-video video { background:#f4f7f1 }
+.project-showcase .hr-video video { background:#faf6f0; aspect-ratio:16/9 }
+.project-showcase .hr-video .video-layout { max-width:1080px }
+.project-showcase .recorded-app .video-layout video { border-color:#1d1a1424 }

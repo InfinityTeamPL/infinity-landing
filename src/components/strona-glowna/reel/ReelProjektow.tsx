@@ -39,27 +39,17 @@ export default function ReelProjektow() {
               <AdaDemo />
             </div>
           </div>
-          <div className="scene claw-video" data-scene="cloud" hidden>
-            <div className="claw-feature">
-              <div className="claw-story">
-                <p className="claw-brand"><img loading="lazy" src={`${assets}/clawlabs-mark.png`} width={32} height={32} alt="" />ClawLabs</p>
-                <strong>Biuro agentów<br /> w widoku 3D.</strong>
-                <p>Zobacz agentów i ich zadania we wspólnym biurze ClawLabs Office.</p>
-              </div>
-              <figure className="claw-screen">
-                <figcaption><span>ClawLabs Office</span><span>Widoki 2D i 3D</span></figcaption>
-                <video muted playsInline preload="none" src={`${assets}/clawlabs-office.mp4`} poster={`${assets}/clawlabs-office-poster.webp`} />
-                <p>Film używany na stronie ClawLabs</p>
-              </figure>
+          <div className="scene recorded-app claw-video" data-scene="cloud" hidden>
+            <div className="video-layout">
+              <video muted playsInline preload="none" src={`${assets}/clawlabs-film.mp4`} poster={`${assets}/clawlabs-film-poster.webp`} />
+              <div className="video-caption"><span>ClawLabs / film produktu</span><strong>Własny agent AI w chmurze UE.</strong></div>
             </div>
           </div>
-          <div className="scene agri" data-scene="agri" hidden>
-            <img loading="lazy" className="agri-base" src={`${assets}/agriclaw.webp`} width={1672} height={941} alt="" />
-            <img loading="lazy" className="agri-analysis" src={`${assets}/agriclaw.webp`} width={1672} height={941} alt="" />
-            <div className="agri-scan" />
-            <div className="agri-label"><span>Analiza pola</span><strong>AgriClaw</strong></div>
-            <img loading="lazy" className="agri-original" data-step="1" src={`${assets}/agri-satellite-screen.webp`} alt="" />
-            <div className="agri-result" data-step="2"><span>WhatsApp / AgriClaw</span><p>Sprawdź fragment pola o słabszej kondycji.</p><small>Przykładowy komunikat</small></div>
+          <div className="scene recorded-app agri-video" data-scene="agri" hidden>
+            <div className="video-layout">
+              <video muted playsInline preload="none" src={`${assets}/agriclaw-film.mp4`} poster={`${assets}/agriclaw-film-poster.webp`} />
+              <div className="video-caption"><span>AgriClaw / film produktu</span><strong>Cyfrowy agronom na WhatsApp.</strong></div>
+            </div>
           </div>
           <div className="scene transport" data-scene="jasiel" hidden>
             <div className="scene-content">
@@ -97,8 +87,8 @@ export default function ReelProjektow() {
           </div>
           <div className="scene recorded-app hr-video" data-scene="hr" hidden>
             <div className="video-layout">
-              <video muted playsInline preload="none" src={`${assets}/superkadrowa-demo.mp4`} poster={`${assets}/superkadrowa-poster.webp`} />
-              <div className="video-caption"><span>Superkadrowa.pl / fragment dema produktu</span><strong>Odpowiedź z podstawą prawną.</strong></div>
+              <video muted playsInline preload="none" src={`${assets}/superkadrowa-film.mp4`} poster={`${assets}/superkadrowa-film-poster.webp`} />
+              <div className="video-caption"><span>Superkadrowa.pl / film produktu</span><strong>Asystentka kadrowa z podstawą prawną.</strong></div>
             </div>
           </div>
         </div>
