@@ -66,6 +66,8 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'ProfessionalService'],
   name: 'Infinity Tech',
+  // Ludzie szukają marki po domenie („infinity team”) i po nazwie spółki — oba warianty w GSC
+  alternateName: ['Infinity Team', 'Infinity Tech Group'],
   legalName: 'Infinity Tech Group sp. z o.o.',
   priceRange: 'od 5 000 zł',
   areaServed: 'PL',
@@ -129,7 +131,7 @@ const webSiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Infinity Tech',
-  alternateName: 'Infinity Tech Group',
+  alternateName: ['Infinity Team', 'Infinity Tech Group'],
   url: 'https://www.infinityteam.io',
   inLanguage: 'pl-PL',
   publisher: { '@type': 'Organization', name: 'Infinity Tech', url: 'https://www.infinityteam.io' },
