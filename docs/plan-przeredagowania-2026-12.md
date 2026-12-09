@@ -205,3 +205,24 @@ Każdy etap kończy się osobnym PR-em z buildem i sprawdzeniem na komputerze i 
 4. Kto z zespołu ma mieć stronę autora (imiona, role, LinkedIn)?
 5. Czy pokazujemy projekty z hackathonów i z GitHuba (Rondo, OpenTeleport, Recall, 0x01)?
 6. `/swiat-ai`: wyłączyć z indeksu czy pisać komentarze redakcyjne?
+
+---
+
+## 10. Pytania z Search Console (16 mies., odczyt 9.12.2026)
+
+Filtr regex z sekcji 6 zwraca 40 zapytań, które razem mają 409 wyświetleń i 0 kliknięć. Średnia pozycja to 20,4.
+
+| Zapytanie | Wyśw. | Poz. | Co z tym zrobić |
+|---|---|---|---|
+| ile kosztuje voicebot | 97 | 28,4 | Strona z odpowiedzią (widełki + co wpływa na cenę) w pierwszym akapicie `/cennik` lub `/uslugi/voiceboty` |
+| ile kosztuje wdrożenie ai (w firmie) | 78 + 20 | 18,7–29,2 | j.w., osobna sekcja „Ile kosztuje wdrożenie AI” |
+| ile kosztuje wdrożenie agenta ai w firmie | 24 | 5,8 | Blisko top 5: dopisać tytuł/H2 dokładnie pod frazę |
+| kto zbuduje agenta głosowego zintegrowanego z systemami przychodni? | 24 | 6,4 | `/branze/voicebot-dla-przychodni`: dopisać integracje (rejestracja, kalendarz), case Ewa z asystentów głosowych |
+| ile czasu trwa / zajmuje wdrożenie agenta ai | 15 + 7 + 4 | 1,0–2,6 | **Top 3, a 0 kliknięć**. Prawdopodobnie odpowiada AI Overview. Do sprawdzenia, co jest w snippecie, i dodanie konkretu („prototyp w 2 tygodnie”) |
+| co to jest voicebot (i jak działa) | 17 + 10 + 3 | 17–65 | Hasło w słowniku + krótki artykuł |
+| jak wdrożyć ai (w firmie) | 16 + 3 | 23–43 | Poradnik krok po kroku (proces z sekcji 4.2) |
+| który głosowy agent ai jest najlepszy do obsługi klienta? | 14 | 8,9 | Porównanie z naszym doświadczeniem (ElevenLabs vs OpenAI Realtime) |
+| jak działa asystent telefoniczny ai | 9 | 5,3 | Sekcja „jak to działa” z diagramem na stronie voicebotów |
+| ile kosztuje agent ai / chatbot / automatyzacja ai | 8 + 8 + 4 + 2 | 25–38 | Te same widełki w jednej tabeli cennika |
+
+**Wniosek.** Ludzie najczęściej pytają o cenę i o czas wdrożenia. To dokładnie to, co aisoftware.business opisuje, a my mamy rozrzucone. Spójna strona „Ile kosztuje i ile trwa wdrożenie agenta AI / voicebota” z konkretnymi widełkami jest najszybszą wygraną z całego planu. Część zapytań ma długą, konwersacyjną formę („kto zbuduje…?”, „który agent jest najlepszy…?”). Takie zapytania przychodzą z AI Mode, więc liczy się bezpośrednia odpowiedź w pierwszym zdaniu sekcji.
