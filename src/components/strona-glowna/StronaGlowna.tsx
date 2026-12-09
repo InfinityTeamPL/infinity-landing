@@ -13,7 +13,7 @@ import {
   TERMINAL_START, USLUGI, WYROZNIKI,
 } from './tresc';
 import s from './strona-glowna.module.css';
-import KartaProjektow from './KartaProjektow';
+import ReelProjektow from './reel/ReelProjektow';
 
 const StaggeredMenu = dynamic(() => import('@/components/StaggeredMenu'), { ssr: false });
 // three.js ładuje się osobno, po treści: węzeł to dekoracja, nie powód do czekania.
@@ -96,7 +96,7 @@ function Hero({ ograniczony }: { ograniczony: boolean }) {
 
         <figure className={s.kadr}>
           <div className={s.kadrTlo} aria-hidden="true" />
-          <KartaProjektow ograniczony={ograniczony} />
+          <ReelProjektow />
         </figure>
 
         <div className={s.heroDol}>
