@@ -91,6 +91,7 @@ export default function Footer() {
               <a href="https://superkadrowa.pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Superkadrowa, kadrowa AI</a>
               <a href="https://agripol.xyz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">AgriClaw, cyfrowy agronom</a>
               <a href="https://zlecmi.to" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Zleć Mi To, zlecenia przez rozmowę z AI</a>
+              <a href="https://invopay.pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">InvoPay, płacenie faktur z KSeF</a>
               <a href="https://aisoftware.business/pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">AI Software, agenci AI dla firm</a>
               <a href="https://www.asystenciglosowi.xyz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: asystenci głosowi</a>
               <a href="https://pks-gryfice-demo.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: PKS Gryfice</a>
