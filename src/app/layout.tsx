@@ -26,7 +26,14 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
+    // Google bierze favicon do wyników z rozmiaru będącego wielokrotnością 48 px.
+    // Wcześniej były tylko 16 i 32 px z przezroczystym tłem: w wynikach wychodził
+    // rozmyty czarny znak, niewidoczny w ciemnym motywie. Pełne tło = czytelny w obu.
     icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
     ],

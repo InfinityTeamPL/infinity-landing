@@ -20,6 +20,34 @@ export const metadata: Metadata = {
 // Rejestr artykułów — przy dodawaniu wpisu dopisz go tu i w sitemap.ts
 const POSTS = [
   {
+    slug: 'ai-w-polskich-firmach-2026',
+    title: 'AI w polskich firmach 2026: co naprawdę mówią raporty',
+    description:
+      'GUS podaje 17,8% firm z AI, PARP 23%, a EY bada tylko średnie i duże firmy. Skąd te różnice, co hamuje wdrożenia i co z tych danych wynika dla małej firmy.',
+    date: '2026-12-09',
+  },
+  {
+    slug: 'ksef-a-automatyzacja-faktur-ai',
+    title: 'KSeF a AI: jak zautomatyzować obieg faktur po 2026',
+    description:
+      'KSeF uporządkował format faktur, ale nie cały obieg kosztów. Gdzie agent AI pomaga przy dekretacji i płatnościach, a gdzie XML wystarcza bez żadnej AI.',
+    date: '2026-12-09',
+  },
+  {
+    slug: 'bielik-i-pllum-polskie-modele-jezykowe',
+    title: 'Bielik i PLLuM: polskie modele językowe w firmie',
+    description:
+      'Czym są Bielik i PLLuM, które ich wersje wolno używać komercyjnie i kiedy polski model na własnym serwerze ma sens, a kiedy lepszy jest duży model z API.',
+    date: '2026-12-09',
+  },
+  {
+    slug: 'ile-trwa-wdrozenie-agenta-ai',
+    title: 'Ile trwa wdrożenie agenta AI w firmie? Etapy i terminy',
+    description:
+      'Mały agent AI startuje w 2–4 tygodnie, większy projekt z integracjami trwa 1–3 miesiące. Z czego składa się harmonogram, co go wydłuża i co da się skrócić.',
+    date: '2026-12-09',
+  },
+  {
     slug: 'ai-act-chatboty-obowiazki',
     title: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026',
     description:

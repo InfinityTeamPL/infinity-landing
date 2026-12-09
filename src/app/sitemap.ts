@@ -67,6 +67,11 @@ const ENTRIES: Entry[] = [
   // Termin z art. 50 AI Act (2.08.2026) sprawia, że ten wpis jest chodliwy TERAZ, stąd wyższy priorytet
   { path: '/blog/ai-act-chatboty-obowiazki', lastModified: '2026-07-26', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/blog/rodo-a-chatbot-i-voicebot', lastModified: '2026-07-26', changeFrequency: 'monthly', priority: 0.7 },
+  // Grudzień 2026: trendy AI w Polsce i zapytania z GSC bez dedykowanej strony
+  { path: '/blog/ai-w-polskich-firmach-2026', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog/ksef-a-automatyzacja-faktur-ai', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog/bielik-i-pllum-polskie-modele-jezykowe', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.7 },
+  { path: '/blog/ile-trwa-wdrozenie-agenta-ai', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.7 },
   // /agents celowo pominięte — 301 na /uslugi (patrz next.config.js)
 
   // Feed newsowy — jedyna strona, która faktycznie zmienia się codziennie (ISR co 2h)
