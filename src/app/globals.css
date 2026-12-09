@@ -892,6 +892,11 @@ section {
   transform: translateX(-50%) scale(1.06);
 }
 
+/* Strona główna ma jeden, ciemny wygląd, więc przełącznika tam nie ma */
+body:has([data-strona-glowna]) .theme-toggle {
+  display: none;
+}
+
 /* Chowanie przy scrollu w dół — jak pasek nawigacji */
 .theme-toggle--hidden {
   transform: translateX(-50%) translateY(-200%);
