@@ -36,6 +36,31 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 
+# Wyszukiwanie AI i pobieranie na prośbę użytkownika (odpowiedzi z cytatem źródła)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
 Sitemap: https://www.infinityteam.io/sitemap.xml
 
 # Mapa serwisu dla systemów AI: https://www.infinityteam.io/llms.txt

@@ -205,6 +205,8 @@ const content: SeoLandingContent = {
     { label: 'Automatyzacja HR i kadr', href: '/uslugi/automatyzacja-hr' },
     { label: 'Automatyzacja obsługi klienta', href: '/uslugi/automatyzacja-obslugi-klienta' },
     { label: 'Kalkulator ROI', href: '/kalkulator' },
+    { label: 'Ile kosztuje voicebot', href: '/blog/ile-kosztuje-voicebot' },
+    { label: 'Ile kosztuje chatbot AI', href: '/blog/ile-kosztuje-chatbot-ai' },
   ],
 };
 
