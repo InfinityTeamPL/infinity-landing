@@ -61,7 +61,7 @@ const content: SeoLandingContent = {
         'Rezerwacja terminów przez telefon ma sens tylko wtedy, gdy bot widzi aktualny grafik. Inaczej zbiera zgłoszenia, które i tak ktoś musi ręcznie przepisać, a to przenosi pracę, zamiast jej ubywać. Dlatego integracja z kalendarzem to pierwsza rzecz, którą sprawdzamy, i traktujemy ją jako wymóg do ustalenia, a nie gotową funkcję z pudełka.',
         'Rynek systemów rezerwacyjnych dla salonów jest rozdrobniony i każdy działa inaczej. Część ma otwarte API i integracja jest prosta. Część udostępnia tylko eksport albo synchronizację z kalendarzem Google. Wtedy bot pracuje na kalendarzu, a nie bezpośrednio w systemie. Zdarzają się też programy zamknięte, bez żadnego interfejsu. W takim wypadku mówimy o tym wprost na konsultacji i szukamy obejścia albo odradzamy wdrożenie w tym zakresie. Nie deklarujemy z góry, że zintegrujemy się z czymkolwiek, dopóki nie zobaczymy, z czym mamy do czynienia.',
         'Poza samym połączeniem technicznym trzeba spisać reguły salonu: ile trwa która usługa, którzy pracownicy ją wykonują, jakie przerwy muszą zostać między zabiegami, czy koloryzacja wymaga wcześniejszego testu, do kiedy można odwołać bez konsekwencji. Bot jest tak dobry, jak te ustalenia, dlatego robimy je z osobą, która na co dzień układa grafik, a nie na podstawie ogólnego szablonu. To zwykle najdłuższa część projektu. Nie dlatego, że jest trudna technicznie, tylko dlatego, że na pytanie „ile trwa u Was koloryzacja" najczęściej słyszymy „no, różnie".',
-        'Imię, numer telefonu, historię wizyt i nagrania rozmów trzymamy na serwerach w Polsce, zgodnie z RODO, według standardów zgodnych z ISO 27001. Z salonem podpisujemy umowę powierzenia przetwarzania danych i ustalamy, jak długo przechowujemy nagrania.',
+        'Imię, numer telefonu, historię wizyt i nagrania rozmów trzymamy na serwerach w Polsce, zgodnie z RODO. Z salonem podpisujemy umowę powierzenia przetwarzania danych i ustalamy, jak długo przechowujemy nagrania.',
       ],
     },
     {
@@ -170,7 +170,7 @@ const content: SeoLandingContent = {
     {
       question: 'Co z danymi klientów i RODO?',
       answer:
-        'Numery telefonów, imiona, historia wizyt i nagrania rozmów trafiają na serwery zlokalizowane w Polsce. Przetwarzanie jest zgodne z RODO, a wdrożenie prowadzimy według standardów zgodnych z ISO 27001. Z salonem podpisujemy umowę powierzenia przetwarzania danych, zbieramy tylko to, co potrzebne do rezerwacji, i wspólnie ustalamy okres przechowywania nagrań.',
+        'Numery telefonów, imiona, historia wizyt i nagrania rozmów trafiają na serwery zlokalizowane w Polsce. Przetwarzanie jest zgodne z RODO. Z salonem podpisujemy umowę powierzenia przetwarzania danych, zbieramy tylko to, co potrzebne do rezerwacji, i wspólnie ustalamy okres przechowywania nagrań.',
     },
     {
       question: 'Czy bot podłączy się do naszego systemu rezerwacji?',

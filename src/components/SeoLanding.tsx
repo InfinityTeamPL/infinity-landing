@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 
 /* =========================================================
    SeoLanding — wspólny szablon landingów SEO (/uslugi/*, /cennik,
-   /openclaw, /branze/*). Server component: metadane i treść w HTML
+   /branze/*). Server component: metadane i treść w HTML
    od pierwszego bajtu, FAQ na <details> (indeksowalne bez JS),
    JSON-LD (Service + FAQPage + BreadcrumbList) generowany z treści.
    Style w 100% na tokenach motywu — działa w light i dark.

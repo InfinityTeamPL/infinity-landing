@@ -50,8 +50,8 @@ const content: SeoLandingContent = {
     {
       heading: 'Gdzie trafiają nagrania rozmów i dane obywateli',
       paragraphs: [
-        'W urzędzie to pytanie musi paść pierwsze, jeszcze przed rozmową o funkcjach. Rozmowa z infolinią to dane osobowe: numer telefonu, imię i nazwisko, numer sprawy, czasem informacja o sytuacji rodzinnej albo majątkowej. Dane obywateli przetwarzane przez agenta przechowujemy na serwerach zlokalizowanych w Polsce lub w Unii Europejskiej, zgodnie z RODO. Całe wdrożenie prowadzimy według standardów zgodnych z ISO 27001.',
-        'Dla jednostek sektora publicznego istotny jest jeszcze jeden wariant: self-hosting. Framework OpenClaw, na którym budujemy agentów, jest oprogramowaniem open source, więc całość może działać na infrastrukturze urzędu albo w wybranej przez urząd serwerowni. Kod jest jawny, można go zaudytować, a instytucja nie jest zamknięta u jednego dostawcy. To argument, który zwykle rozstrzyga rozmowę z inspektorem ochrony danych i z działem IT.',
+        'W urzędzie to pytanie musi paść pierwsze, jeszcze przed rozmową o funkcjach. Rozmowa z infolinią to dane osobowe: numer telefonu, imię i nazwisko, numer sprawy, czasem informacja o sytuacji rodzinnej albo majątkowej. Dane obywateli przetwarzane przez agenta przechowujemy na serwerach zlokalizowanych w Polsce lub w Unii Europejskiej, zgodnie z RODO.',
+        'Dla jednostek sektora publicznego istotny jest jeszcze jeden wariant: self-hosting. Agent może działać na infrastrukturze urzędu albo w wybranej przez urząd serwerowni, a model językowy na kluczach API urzędu. Dostęp do kodu i warunki przekazania wdrożenia zapisujemy w umowie, zanim zacznie się praca.',
         'Praktyka jest prosta: minimalizacja i jasne zasady retencji. Agent zbiera tylko dane niezbędne do udzielenia informacji, okres przechowywania nagrań ustala administrator danych, a usuwanie po zdefiniowanym czasie konfigurujemy automatycznie. Podpisujemy umowę powierzenia przetwarzania, opisujemy zakres i cel przetwarzania, a na etapie analizy pomagamy przygotować materiał pod ocenę skutków dla ochrony danych, jeśli urząd uzna ją za konieczną.',
       ],
     },
@@ -172,7 +172,7 @@ const content: SeoLandingContent = {
     {
       question: 'Gdzie trafiają dane obywateli i czy jest to zgodne z RODO?',
       answer:
-        'Dane przetwarzane przez agenta, czyli nagrania, numery telefonów i numery spraw, przechowujemy na serwerach w Polsce lub w Unii Europejskiej, zgodnie z RODO i według standardów zgodnych z ISO 27001. Podpisujemy umowę powierzenia przetwarzania, stosujemy minimalizację danych i konfigurujemy automatyczne usuwanie nagrań po okresie ustalonym z administratorem danych. A jeśli to nie wystarczy, zostaje pełny self-hosting na infrastrukturze urzędu.',
+        'Dane przetwarzane przez agenta, czyli nagrania, numery telefonów i numery spraw, przechowujemy na serwerach w Polsce lub w Unii Europejskiej, zgodnie z RODO. Podpisujemy umowę powierzenia przetwarzania, stosujemy minimalizację danych i konfigurujemy automatyczne usuwanie nagrań po okresie ustalonym z administratorem danych. A jeśli to nie wystarczy, zostaje pełny self-hosting na infrastrukturze urzędu.',
     },
     {
       question: 'Czy agent może wydać decyzję albo zinterpretować przepis?',

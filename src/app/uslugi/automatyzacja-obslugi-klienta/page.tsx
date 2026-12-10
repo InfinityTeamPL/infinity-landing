@@ -43,7 +43,7 @@ const content: SeoLandingContent = {
       heading: 'Kanały: telefon, czat, komunikatory i poczta',
       paragraphs: [
         'Klient nie zastanawia się, który kanał jest dla firmy wygodniejszy. Dzwoni, bo akurat prowadzi samochód. Pisze na WhatsAppie, bo stoi w kolejce. Jeśli w każdym kanale odpowiada ktoś inny i według innych zasad, klient wyczuje to w pierwszej minucie, a zespół dowie się o tym z reklamacji. Dlatego całą obsługę budujemy wokół jednej bazy wiedzy i jednego zestawu reguł, a kanały tylko do niej podpinamy. Tekstowych obsługujemy ponad 23, od czatu na stronie po Slacka i Teams.',
-        'Telefon rządzi się osobnymi prawami, bo tam nikt nie poczeka trzydziestu sekund na odpowiedź. Agent telefoniczny musi rozumieć mowę potoczną, odmieniać polskie nazwy i daty oraz brzmieć tak, żeby rozmówca nie odłożył słuchawki po dwóch zdaniach. Głos budujemy na technologii ElevenLabs. Część telefoniczną opisaliśmy osobno, na stronie o agencie głosowym AI, a link znajdziesz na dole w sekcji „Zobacz także”. Tam też podpięliśmy publiczne dema, w tym asystenta rozkładów jazdy zbudowanego na otwartych danych PKS Gryfice: zna 6 przystanków i 276 odjazdów. To nasze demo na publicznych danych, przewoźnik nie jest naszym klientem.',
+        'Telefon rządzi się osobnymi prawami, bo tam nikt nie poczeka trzydziestu sekund na odpowiedź. Agent telefoniczny musi rozumieć mowę potoczną, odmieniać polskie nazwy i daty oraz brzmieć tak, żeby rozmówca nie odłożył słuchawki po dwóch zdaniach. Głos budujemy na technologii ElevenLabs. Część telefoniczną opisaliśmy osobno, na stronie o agencie głosowym AI, a link znajdziesz na dole w sekcji „Zobacz także”. Tam też podpięliśmy publiczne dema, w tym asystenta rozkładów jazdy zbudowanego na otwartych danych regionalnego przewoźnika: zna 6 przystanków i 276 odjazdów. To nasze demo na publicznych danych, przewoźnik nie jest naszym klientem.',
         'O poczcie mówi się przy automatyzacji najmniej, a to zwykle w niej zalegają najstarsze sprawy. Agent czyta wiadomość, rozpoznaje, o co chodzi, przygotowuje odpowiedź albo zakłada zgłoszenie w systemie i przypina do niego historię kontaktu. Przy części tematów odpowiedź wychodzi od razu, przy części czeka na akceptację człowieka. To ustawienie zmienia się w czasie, bo zaufanie do agenta buduje się na konkretnych rozmowach, nie na deklaracjach.',
       ],
     },
@@ -51,7 +51,7 @@ const content: SeoLandingContent = {
       heading: 'Co się dzieje ze zgłoszeniem, kiedy już wpadnie',
       paragraphs: [
         'Odpowiedź na pytanie to dopiero połowa roboty. Druga połowa dzieje się w systemach: ktoś musi sprawdzić status w magazynie, zapisać termin w kalendarzu, założyć zgłoszenie w helpdesku, dopisać notatkę do karty klienta w CRM. Jeśli agent tego nie robi, obsługa wygląda ładnie na czacie, a zespół i tak przepisuje wszystko ręcznie. Dlatego integracje ustalamy razem z zakresem rozmów, nigdy po fakcie.',
-        'Agenty budujemy na OpenClaw, otwartym frameworku, który zebrał ponad 380 tysięcy gwiazdek na GitHubie. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy, bo daje kontrolę nad tym, co agent może zrobić w firmowych systemach, i nie zamyka nas w jednym dostawcy. Procesy działające w tle, poza samą rozmową, opisaliśmy szerzej na stronie o automatyzacji procesów AI.',
+        'Agentów piszemy sami, więc to my ustalamy z Wami, co agent może zrobić w firmowych systemach, a czego nie. Procesy działające w tle, poza samą rozmową, opisaliśmy szerzej na stronie o automatyzacji procesów AI.',
         'Przekazanie sprawy do człowieka też jest procesem, nie awarią. Pracownik dostaje podsumowanie rozmowy, dane klienta i to, co agent już ustalił. Klient nie opowiada wszystkiego drugi raz. Brzmi banalnie, a w praktyce właśnie na tym najczęściej wykłada się automatyzacja biura obsługi klienta: bot oddaje rozmowę i znika, a człowiek zaczyna od pustego ekranu.',
       ],
     },
@@ -123,7 +123,7 @@ const content: SeoLandingContent = {
       {
         title: 'Transport i przewozy',
         description:
-          'Infolinia odpowiada na pytania o godziny odjazdów i dni kursowania przez całą dobę, zawsze na podstawie aktualnego rozkładu. Nasze demo dla Gryfic zna 6 przystanków i 276 odjazdów.',
+          'Infolinia odpowiada na pytania o godziny odjazdów i dni kursowania przez całą dobę, zawsze na podstawie aktualnego rozkładu. Nasze demo transportowe zna 6 przystanków i 276 odjazdów.',
       },
       {
         title: 'Obsługa klienta w B2B',
@@ -194,7 +194,7 @@ const content: SeoLandingContent = {
     {
       question: 'Co z danymi klientów i RODO?',
       answer:
-        'Dane przetwarzamy na serwerach w Polsce i Unii Europejskiej, a całość projektujemy zgodnie z RODO. Podpisujemy umowę powierzenia przetwarzania danych i pracujemy według standardów bezpieczeństwa zgodnych z normą ISO 27001. Wspólnie ustalamy, jakie dane agent w ogóle zbiera, jak długo są przechowywane i kto ma do nich dostęp. Zakres ograniczamy do tego, co jest potrzebne do załatwienia sprawy.',
+        'Dane przetwarzamy na serwerach w Polsce i Unii Europejskiej, a całość projektujemy zgodnie z RODO. Podpisujemy umowę powierzenia przetwarzania danych. Wspólnie ustalamy, jakie dane agent w ogóle zbiera, jak długo są przechowywane i kto ma do nich dostęp. Zakres ograniczamy do tego, co jest potrzebne do załatwienia sprawy.',
     },
     {
       question: 'Mamy mały zespół, czy to ma dla nas sens?',

@@ -66,8 +66,8 @@ const content: SeoLandingContent = {
       heading: 'Tajemnica zawodowa i miejsce, w którym leżą akta',
       paragraphs: [
         'Tajemnica adwokacka i radcowska nie ma stopni pośrednich. Albo akta zostają w środowisku, które kontrolujesz, albo wychodzą na zewnątrz i zaczyna się rozmowa, której nikt nie chce prowadzić. Dlatego dane trzymamy na serwerach w Polsce lub w Unii Europejskiej, a każda kancelaria dostaje osobną, izolowaną instancję. Żadnego wspólnego worka z danymi kilku klientów.',
-        'Model językowy pracuje na Waszych kluczach API, czyli w modelu BYOK. Rachunek i historia zapytań zostają po Waszej stronie, my nie stoimy w środku tego strumienia. Można pójść dalej i postawić całość u siebie. Framework OpenClaw, na którym budujemy agentów, jest oprogramowaniem open source z ponad 380 tysiącami gwiazdek na GitHubie. Nie jesteśmy oficjalnym partnerem tego projektu, po prostu na nim pracujemy. Dla kancelarii liczy się to, że kod da się zaudytować, a wdrożenie przenieść, gdyby współpraca z nami kiedyś się skończyła. Warstwę zarządzania agentami dostajecie na naszej platformie ClawLabs (clawlabs.pro), również w wariancie self-hosted.',
-        'Formalnie: umowa powierzenia przetwarzania danych, RODO, standardy bezpieczeństwa zgodne z normą ISO 27001, ustalony okres przechowywania rozmów i logów oraz automatyczne usuwanie po tym okresie. Jednej rzeczy nie zrobimy. Nie wystawimy oświadczenia, że takie wdrożenie jest zgodne z regulaminem wykonywania Waszego zawodu, bo to pytanie do izby, a nie do firmy technologicznej. Powiemy dokładnie, gdzie leżą dane i kto ma do nich dostęp. Ocena należy do Was i do Waszego samorządu.',
+        'Model językowy pracuje na Waszych kluczach API, czyli w modelu BYOK. Rachunek i historia zapytań zostają po Waszej stronie, my nie stoimy w środku tego strumienia. Można pójść dalej i postawić całość u siebie. Warstwę zarządzania agentami dostajecie na naszej platformie ClawLabs (clawlabs.pro), również w wariancie self-hosted.',
+        'Formalnie: umowa powierzenia przetwarzania danych, RODO, ustalony okres przechowywania rozmów i logów oraz automatyczne usuwanie po tym okresie. Jednej rzeczy nie zrobimy. Nie wystawimy oświadczenia, że takie wdrożenie jest zgodne z regulaminem wykonywania Waszego zawodu, bo to pytanie do izby, a nie do firmy technologicznej. Powiemy dokładnie, gdzie leżą dane i kto ma do nich dostęp. Ocena należy do Was i do Waszego samorządu.',
       ],
     },
     {
@@ -182,12 +182,12 @@ const content: SeoLandingContent = {
     {
       question: 'Co z tajemnicą zawodową i gdzie leżą dane z akt?',
       answer:
-        'Dane trzymamy na serwerach w Polsce lub w Unii Europejskiej, a każda kancelaria pracuje na osobnej, izolowanej instancji. Podpisujemy umowę powierzenia przetwarzania danych, ustalamy okres przechowywania rozmów i logów oraz konfigurujemy automatyczne usuwanie po tym okresie. Całość prowadzimy według standardów bezpieczeństwa zgodnych z normą ISO 27001. Nie deklarujemy natomiast zgodności z regulaminem wykonywania zawodu, bo to ocena należąca do Waszej izby.',
+        'Dane trzymamy na serwerach w Polsce lub w Unii Europejskiej, a każda kancelaria pracuje na osobnej, izolowanej instancji. Podpisujemy umowę powierzenia przetwarzania danych, ustalamy okres przechowywania rozmów i logów oraz konfigurujemy automatyczne usuwanie po tym okresie. Nie deklarujemy natomiast zgodności z regulaminem wykonywania zawodu, bo to ocena należąca do Waszej izby.',
     },
     {
       question: 'Czy da się postawić agenta na naszym serwerze?',
       answer:
-        'Tak, i w kancelariach pytają o to najczęściej. Framework OpenClaw jest open source, więc całość może działać na Waszej infrastrukturze, bez wychodzenia danych na zewnątrz. Model językowy pracuje wtedy na Waszych kluczach API, w modelu BYOK, więc historia zapytań i rachunek zostają po Waszej stronie. Platformę ClawLabs też udostępniamy w wariancie self-hosted. Nie jesteśmy oficjalnym partnerem projektu OpenClaw, po prostu na nim budujemy.',
+        'Tak, i w kancelariach pytają o to najczęściej. Całość może działać na Waszej infrastrukturze, bez wychodzenia danych na zewnątrz. Model językowy pracuje wtedy na Waszych kluczach API, w modelu BYOK, więc historia zapytań i rachunek zostają po Waszej stronie. Platformę ClawLabs też udostępniamy w wariancie self-hosted.',
     },
     {
       question: 'Ile trwa wdrożenie?',

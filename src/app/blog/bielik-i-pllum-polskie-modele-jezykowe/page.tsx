@@ -114,7 +114,7 @@ const content: BlogArticleContent = {
     {
       heading: 'Jak my podchodzimy do wyboru modelu?',
       paragraphs: [
-        'Agentów budujemy na otwartym frameworku OpenClaw, a w agentach głosowych za mowę odpowiada ElevenLabs. Model językowy jest w tym układzie jednym z elementów i dobieramy go do zadania, a nie odwrotnie.',
+        'Agentów piszemy sami, na Vercel AI SDK, a w agentach głosowych za mowę odpowiada ElevenLabs. Model językowy jest w tym układzie jednym z elementów i dobieramy go do zadania, a nie odwrotnie.',
         'Nie zaczynamy od pytania „jaki model”. Zaczynamy od tego, jakie dane agent zobaczy, gdzie mogą być przetwarzane i co dokładnie ma robić. Jeśli tylko odpowiada na pytania z dokumentów, wybór jest szeroki. Jeśli ma samodzielnie wykonywać czynności w kilku systemach, poprzeczka jakości idzie w górę. Jeśli dane nie mogą opuścić firmy, lista się skraca, zanim zaczniemy porównywać wyniki.',
         'Potem robimy test na prawdziwych przykładach klienta, a nie na publicznych rankingach. Trzydzieści, pięćdziesiąt typowych pytań, kilka trudnych przypadków, porównanie odpowiedzi. Zwykle po takim teście decyzja jest oczywista i nie trzeba się kłócić o to, który model jest „najlepszy”.',
       ],
@@ -175,7 +175,6 @@ const content: BlogArticleContent = {
   related: [
     { label: 'RODO a chatbot i voicebot: gdzie trafiają dane z rozmów', href: '/blog/rodo-a-chatbot-i-voicebot' },
     { label: 'Słownik AI: LLM, RAG, halucynacja i reszta pojęć', href: '/slownik' },
-    { label: 'OpenClaw w Polsce', href: '/openclaw' },
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },
     { label: 'Agent AI a chatbot', href: '/blog/agent-ai-a-chatbot' },
     { label: 'Ile kosztuje wdrożenie AI', href: '/cennik' },

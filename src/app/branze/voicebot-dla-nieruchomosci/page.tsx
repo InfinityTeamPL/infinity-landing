@@ -157,7 +157,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy nagrania rozmów z klientami są zgodne z RODO?',
       answer:
-        'Agent informuje o nagrywaniu na początku rozmowy, a dane trafiają na serwery w Polsce lub w chmurze UE. Stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001, samego certyfikatu ISO nie posiadamy. Przy danych osobowych potrzebna jest umowa powierzenia i to omawiamy przed wdrożeniem, a nie po.',
+        'Agent informuje o nagrywaniu na początku rozmowy, a dane trafiają na serwery w Polsce lub w chmurze UE. Przy danych osobowych potrzebna jest umowa powierzenia i to omawiamy przed wdrożeniem, a nie po.',
     },
     {
       question: 'Mamy CRM dla nieruchomości. Da się go podłączyć?',

@@ -61,8 +61,7 @@ const content: SeoLandingContent = {
         'Gość przyjeżdża później niż planował, utknął w korku albo samolot wylądował z opóźnieniem. Dzwoni z pytaniem, czy ktoś na niego poczeka, i czy da się dostać do pokoju bez recepcji. Bot odpowiada zgodnie z Waszą procedurą self check-in: kod do skrzynki na klucze, numer domofonu, instrukcja dojazdu po zmroku, kontakt awaryjny na wypadek problemu z zamkiem.',
         'W trakcie pobytu telefony bywają drobne, ale pilne z perspektywy gościa. Brak ręczników w pokoju, słabe wifi, pytanie o godzinę wymeldowania, prośba o polecenie restauracji w okolicy. Bot odpowiada od razu tam, gdzie zna odpowiedź, a resztę przekazuje na miejsce, do osoby na dyżurze.',
         'Jedna granica jest tu twarda i nie podlega negocjacji. Przy pożarze albo nagłym problemie zdrowotnym gościa bot natychmiast przekazuje rozmowę do człowieka albo podaje numer alarmowy. Nie próbuje diagnozować sytuacji ani uspokajać dzwoniącego własnymi słowami. To ustawienie wchodzi do każdego wdrożenia w obiekcie noclegowym, bez wyjątków i bez negocjacji ceny.',
-        'Dane gości (imię, numer telefonu, termin pobytu, czasem numer dokumentu przy rezerwacji grupowej) trzymamy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO, według standardów bezpieczeństwa zgodnych z normą ISO 27001. Z obiektem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres przechowywania nagrań i dostęp do nich.',
-        'Warstwę agentową budujemy na OpenClaw, otwartym projekcie z ponad 380 tysiącami gwiazdek na GitHubie. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy. Dla obiektu ma to jedną praktyczną konsekwencję: wdrożenie nie jest zamkniętym pudełkiem jednego dostawcy.',
+        'Dane gości (imię, numer telefonu, termin pobytu, czasem numer dokumentu przy rezerwacji grupowej) trzymamy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO. Z obiektem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres przechowywania nagrań i dostęp do nich.',
       ],
     },
     {
@@ -177,7 +176,7 @@ const content: SeoLandingContent = {
     {
       question: 'Ile trwa wdrożenie i czy da się posłuchać, jak to brzmi?',
       answer:
-        'Pojedynczy obiekt to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie cennika, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać da się od ręki, bez umawiania się: pod asystenci-glosowi.vercel.app działa pięcioro asystentów z różnych branż. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych PKS Gryfice (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
+        'Pojedynczy obiekt to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie cennika, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać da się od ręki, bez umawiania się: pod asystenci-glosowi.vercel.app działa pięcioro asystentów z różnych branż. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych regionalnego przewoźnika (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
     },
   ],
   cta: {

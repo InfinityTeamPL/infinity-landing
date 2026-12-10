@@ -56,7 +56,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Dane medyczne i RODO: gdzie trafiają dane pacjentów',
       paragraphs: [
-        'W placówce medycznej to pytanie musi paść przed każdym innym. Dane pacjentów przetwarzane przez voicebota (nagrania rozmów, imiona i nazwiska, numery telefonów, informacje o wizytach) przechowujemy na serwerach zlokalizowanych w Polsce. Przetwarzanie jest w pełni zgodne z RODO, a wdrożenie prowadzimy według standardów zgodnych z ISO 27001.',
+        'W placówce medycznej to pytanie musi paść przed każdym innym. Dane pacjentów przetwarzane przez voicebota (nagrania rozmów, imiona i nazwiska, numery telefonów, informacje o wizytach) przechowujemy na serwerach zlokalizowanych w Polsce. Przetwarzanie jest w pełni zgodne z RODO.',
         'Z placówką podpisujemy umowę powierzenia przetwarzania danych, która precyzuje zakres, cel i czas przetwarzania. Stosujemy zasadę minimalizacji: bot zbiera tylko te dane, które są niezbędne do umówienia wizyty, a okres przechowywania nagrań ustalamy wspólnie z administratorem danych. Na życzenie konfigurujemy automatyczne usuwanie nagrań po zdefiniowanym czasie.',
         'Mamy doświadczenie w agentach głosowych na publicznej infolinii: zbudowaliśmy m.in. agenta dla regionalnego przewoźnika autobusowego, który przez telefon całodobowo podaje rozkłady jazdy. Ta sama architektura, czyli telefonia, rozpoznawanie mowy i naturalny polski głos, pracuje w voicebocie dla przychodni.',
       ],
@@ -153,7 +153,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy dane pacjentów są bezpieczne i zgodne z RODO?',
       answer:
-        'Tak. Wszystkie dane przetwarzane przez voicebota, czyli nagrania, dane kontaktowe i informacje o wizytach, przechowujemy na serwerach w Polsce, w pełnej zgodności z RODO i według standardów zgodnych z ISO 27001. Z placówką podpisujemy umowę powierzenia przetwarzania danych, stosujemy minimalizację zbieranych informacji i konfigurujemy okres przechowywania nagrań według wytycznych administratora danych.',
+        'Tak. Wszystkie dane przetwarzane przez voicebota, czyli nagrania, dane kontaktowe i informacje o wizytach, przechowujemy na serwerach w Polsce, w pełnej zgodności z RODO. Z placówką podpisujemy umowę powierzenia przetwarzania danych, stosujemy minimalizację zbieranych informacji i konfigurujemy okres przechowywania nagrań według wytycznych administratora danych.',
     },
     {
       question: 'Czy voicebot zintegruje się z naszym systemem gabinetowym?',

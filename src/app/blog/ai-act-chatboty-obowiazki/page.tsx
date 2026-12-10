@@ -76,7 +76,7 @@ const content: BlogArticleContent = {
       heading: 'Jak to wygląda u nas',
       paragraphs: [
         'Nasi agenci przedstawiają się jako asystent automatyczny od początku, jeszcze zanim przepis zaczął obowiązywać. Nie z przezorności regulacyjnej. Z prostszego powodu: rozmowa idzie lepiej, kiedy dzwoniący wie, z czym ma do czynienia, i nie traci czasu na sprawdzanie, czy po drugiej stronie jest człowiek.',
-        'Można to usłyszeć bez umawiania się z nami. Pod adresem asystenci-glosowi.vercel.app udostępniamy demo pięciu asystentów branżowych, a pod pks-gryfice-demo.vercel.app agenta odpowiadającego na pytania o rozkłady jazdy. To drugie zbudowaliśmy na publicznie dostępnych danych rozkładowych PKS Gryfice; przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
+        'Można to usłyszeć bez umawiania się z nami. Pod adresem asystenci-glosowi.vercel.app udostępniamy demo pięciu asystentów branżowych, a pod pks-gryfice-demo.vercel.app agenta odpowiadającego na pytania o rozkłady jazdy. To drugie zbudowaliśmy na publicznie dostępnych danych rozkładowych regionalnego przewoźnika; przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
         'Jeżeli macie już uruchomionego agenta, niekoniecznie od nas, i chcecie sprawdzić samo powitanie pod kątem sierpniowego terminu, odezwijcie się. Przesłuchanie kilku nagrań i przejrzenie konfiguracji kanałów zajmuje krótko i nie robimy z tego osobnej usługi.',
       ],
     },

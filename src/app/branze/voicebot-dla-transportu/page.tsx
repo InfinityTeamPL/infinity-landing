@@ -28,7 +28,7 @@ const content: SeoLandingContent = {
       heading: 'Czym infolinia przewoźnika AI różni się od zwykłego automatu',
       paragraphs: [
         'Większość infolinii przewoźnikowych działa w jednym z dwóch trybów. Albo telefon odbiera człowiek: w godzinach pracy biura, jeden dzwoniący naraz, a reszta słucha sygnału zajętości. Albo stoi automat IVR z „wybierz jeden, aby usłyszeć rozkład jazdy" i drzewkiem menu, w którym rozkładu i tak nie ma. Bo nagrań nikt nie aktualizował od zeszłego sezonu.',
-        'Agent głosowy w transporcie działa inaczej, bo nie odtwarza nagrań, tylko rozumie pytanie i sprawdza odpowiedź w danych. Pasażer mówi „o której jest najbliższy autobus z Gryfic do Trzebiatowa", a bot odpowiada konkretną godziną. Bez znajomości numeru linii. Bez wybierania cyfr i bez czekania, aż ktoś otworzy biuro.',
+        'Agent głosowy w transporcie działa inaczej, bo nie odtwarza nagrań, tylko rozumie pytanie i sprawdza odpowiedź w danych. Pasażer mówi „o której jest najbliższy autobus z centrum do szpitala", a bot odpowiada konkretną godziną. Bez znajomości numeru linii. Bez wybierania cyfr i bez czekania, aż ktoś otworzy biuro.',
         'Druga różnica to skala. Kiedy w poniedziałek rano po zmianie rozkładu dzwoni sto osób naraz, człowiek odbierze jedną rozmowę, a bot sto. Głos oparty na technologii ElevenLabs brzmi po polsku naturalnie, z odmianą nazw miejscowości i normalną intonacją, a nie sylabizowaniem znanym ze starych syntezatorów. Z rzadkimi nazwami wsi bywa oczywiście różnie. Część z nich dopisujemy do słownika ręcznie, dopiero po pierwszych testach.',
       ],
     },
@@ -49,7 +49,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Nasze demo: rozkłady jazdy przez telefon na publicznych danych',
       paragraphs: [
-        'To jest branża, w której mamy najwięcej do pokazania, więc powiemy wprost, co to jest, a czym nie jest. Pod adresem pks-gryfice-demo.vercel.app działa nasza publiczna prezentacja agenta głosowego zbudowana na publicznie dostępnych danych rozkładowych PKS Gryfice. To nie jest wdrożenie u tego przewoźnika i PKS Gryfice nie jest naszym klientem. Zbudowaliśmy je sami, żeby pokazać działający system, bo slajdów z obietnicami każdy widział już wystarczająco dużo.',
+        'To jest branża, w której mamy najwięcej do pokazania, więc powiemy wprost, co to jest, a czym nie jest. Pod adresem pks-gryfice-demo.vercel.app działa nasza publiczna prezentacja agenta głosowego zbudowana na publicznie dostępnych danych rozkładowych regionalnego przewoźnika. To nie jest wdrożenie u tego przewoźnika i nie jest on naszym klientem. Zbudowaliśmy je sami, żeby pokazać działający system, bo slajdów z obietnicami każdy widział już wystarczająco dużo.',
         'Demo obsługuje 6 przystanków i 276 odjazdów. Można je otworzyć w przeglądarce, zapytać o najbliższy kurs z wybranego przystanku i usłyszeć odpowiedź. Jeden szczegół ma tu większe znaczenie niż sam głos: agent przy odpowiedzi podaje źródło danych. Wiadomo, skąd wziął godzinę odjazdu, więc da się ją sprawdzić, zamiast przyjmować na wiarę. W transporcie ma to bardzo konkretne przełożenie. Zmyślona przez model godzina odjazdu oznacza pasażera stojącego na przystanku o złej porze, w listopadzie, bez wiaty.',
         'Ten sam mechanizm przenosimy na wdrożenia produkcyjne. Agent czyta z kontrolowanego źródła i przy odpowiedzi pokazuje, skąd ją wziął. Nie improwizuje. Jeśli chcesz sprawdzić, jak brzmi agent w innych branżach, pod asystenci-glosowi.vercel.app udostępniamy pięciu asystentów branżowych, w tym Tomka obsługującego scenariusze transportowe.',
       ],
@@ -75,9 +75,8 @@ const content: SeoLandingContent = {
     {
       heading: 'Dane, RODO i nagrania rozmów',
       paragraphs: [
-        'Na infolinii przewoźnika padają dane osobowe: imię i nazwisko przy reklamacji, numer telefonu, czasem numer biletu i relacja przejazdu. Nagrania, transkrypcje i dane kontaktowe trzymamy na serwerach w Polsce, zgodnie z RODO i według standardów zgodnych z ISO 27001.',
+        'Na infolinii przewoźnika padają dane osobowe: imię i nazwisko przy reklamacji, numer telefonu, czasem numer biletu i relacja przejazdu. Nagrania, transkrypcje i dane kontaktowe trzymamy na serwerach w Polsce, zgodnie z RODO.',
         'Z firmą podpisujemy umowę powierzenia przetwarzania danych. Ustalamy w niej, jak długo przechowywane są nagrania i transkrypcje, kto ma do nich dostęp i kiedy są usuwane. Domyślnie zbieramy minimum potrzebne do załatwienia sprawy: przy pytaniu o rozkład jazdy bot nie potrzebuje żadnych danych osobowych i żadnych nie zapisuje.',
-        'Sam framework, na którym budujemy agentów, to open source: OpenClaw, z ponad 380 tysiącami gwiazdek na GitHubie. Nie jesteśmy oficjalnym partnerem projektu, po prostu na nim pracujemy. Dla klienta ma to jedną praktyczną konsekwencję. Warstwa agentowa nie jest zamkniętym pudełkiem jednego dostawcy, a wdrożenie da się w razie potrzeby przenieść.',
       ],
     },
   ],
@@ -177,15 +176,15 @@ const content: SeoLandingContent = {
     {
       question: 'Co dzieje się z danymi i nagraniami rozmów w świetle RODO?',
       answer:
-        'Nagrania, transkrypcje i dane kontaktowe przechowujemy na serwerach w Polsce, zgodnie z RODO i według standardów zgodnych z ISO 27001. Z przewoźnikiem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres retencji i dostęp do nagrań. Przy zwykłym pytaniu o rozkład jazdy bot nie zbiera i nie zapisuje żadnych danych osobowych.',
+        'Nagrania, transkrypcje i dane kontaktowe przechowujemy na serwerach w Polsce, zgodnie z RODO. Z przewoźnikiem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres retencji i dostęp do nagrań. Przy zwykłym pytaniu o rozkład jazdy bot nie zbiera i nie zapisuje żadnych danych osobowych.',
     },
     {
       question: 'Skąd bot bierze rozkłady jazdy i czy się nie pomyli?',
       answer:
-        'Agent nie zgaduje godzin z pamięci modelu, tylko czyta je z konkretnego źródła, które podłączamy przy wdrożeniu: API systemu rozkładowego, pliku albo arkusza aktualizowanego przez dyspozytornię. W naszym publicznym demo na danych PKS Gryfice agent przy każdej odpowiedzi podaje źródło, więc odpowiedź da się zweryfikować. Ten sam mechanizm stosujemy na produkcji.',
+        'Agent nie zgaduje godzin z pamięci modelu, tylko czyta je z konkretnego źródła, które podłączamy przy wdrożeniu: API systemu rozkładowego, pliku albo arkusza aktualizowanego przez dyspozytornię. W naszym publicznym demo na danych regionalnego przewoźnika agent przy każdej odpowiedzi podaje źródło, więc odpowiedź da się zweryfikować. Ten sam mechanizm stosujemy na produkcji.',
     },
     {
-      question: 'Czy PKS Gryfice jest Waszym klientem?',
+      question: 'Czy przewoźnik z demo jest Waszym klientem?',
       answer:
         'Nie. Demo pod adresem pks-gryfice-demo.vercel.app zbudowaliśmy sami, na publicznie dostępnych danych rozkładowych tego przewoźnika, żeby pokazać działającego agenta zamiast opisywać go w prezentacji. Obejmuje 6 przystanków i 276 odjazdów. To nasza prezentacja techniczna, a nie wdrożenie u przewoźnika i nie referencja klienta.',
     },

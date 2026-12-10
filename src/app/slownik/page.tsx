@@ -108,9 +108,9 @@ const TERMS: Term[] = [
     group: 'Wdrożenie i integracje',
     term: 'OpenClaw',
     definition:
-      'Otwarty framework do budowy agentów AI, jeden z najszybciej rosnących projektów open source. Ponieważ jest otwarty, kod i konfigurację można hostować samodzielnie. Nie ma uzależnienia od jednego dostawcy.',
-    href: '/openclaw',
-    hrefLabel: 'OpenClaw Polska i nasze wdrożenia',
+      'Otwarty framework do budowy agentów AI. U nas pojawia się w jednym miejscu: stoi na nim ClawLabs, nasza platforma, na której każdy może postawić własnego agenta.',
+    href: 'https://clawlabs.pro',
+    hrefLabel: 'ClawLabs, platforma na OpenClaw',
   },
   {
     group: 'Wdrożenie i integracje',

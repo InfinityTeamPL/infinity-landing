@@ -45,7 +45,6 @@ const ENTRIES: Entry[] = [
   { path: '/cennik', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/kalkulator', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/case-studies', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/openclaw', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
 
   // Treści
   { path: '/akademia', lastModified: '2026-07-27', changeFrequency: 'weekly', priority: 0.85 },

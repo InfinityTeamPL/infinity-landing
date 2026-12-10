@@ -61,7 +61,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Przykład z transportu: asystent z rozkładami jazdy',
       paragraphs: [
-        'Na danych rozkładowych PKS Gryfice zbudowaliśmy działającego głosowego asystenta AI, który podaje godziny odjazdów przez 24 godziny na dobę, 7 dni w tygodniu. Pasażer mówi, skąd i dokąd chce jechać, a asystent podaje godziny odjazdów i dni kursowania. System zna rozkłady z 6 przystanków w Gryficach, łącznie 276 odjazdów, i przy każdej odpowiedzi cytuje źródło rozkładu, z którego korzysta. Dzięki temu nie zmyśla godzin ani połączeń. Całość działa na technologii ElevenLabs Conversational AI, tej samej, na której opieramy wdrożenia telefoniczne.',
+        'Na danych rozkładowych regionalnego przewoźnika zbudowaliśmy działającego głosowego asystenta AI, który podaje godziny odjazdów przez 24 godziny na dobę, 7 dni w tygodniu. Pasażer mówi, skąd i dokąd chce jechać, a asystent podaje godziny odjazdów i dni kursowania. System zna rozkłady z 6 przystanków, łącznie 276 odjazdów, i przy każdej odpowiedzi cytuje źródło rozkładu, z którego korzysta. Dzięki temu nie zmyśla godzin ani połączeń. Całość działa na technologii ElevenLabs Conversational AI, tej samej, na której opieramy wdrożenia telefoniczne.',
         'Publiczną wersję demonstracyjną tego asystenta możesz przetestować samodzielnie w przeglądarce: wciskasz przycisk mikrofonu, pytasz głosem o autobus i słuchasz odpowiedzi. Bez logowania i instalacji. Link do dema znajdziesz w sekcji „Zobacz także" na dole strony. To dobry sposób, żeby przed rozmową z nami usłyszeć, jak naprawdę brzmi i rozumuje agent głosowy po polsku.',
       ],
     },
@@ -71,7 +71,7 @@ const content: SeoLandingContent = {
         'Nie musisz wierzyć nam na słowo. Przygotowaliśmy publiczne dema agentów głosowych, które uruchomisz w przeglądarce w kilka sekund, bez logowania i bez instalowania czegokolwiek. Klikasz przycisk mikrofonu, zadajesz pytanie własnymi słowami i słuchasz odpowiedzi. Bezpośrednie linki do obu dem znajdziesz w sekcji „Zobacz także" na dole strony.',
       ],
       bullets: [
-        'Demo PKS Gryfice (pks-gryfice-demo.vercel.app) to asystent rozkładów jazdy: zna 6 przystanków w Gryficach i 276 odjazdów, podaje godziny i dni kursowania, zawsze cytuje źródło rozkładu',
+        'Demo transportowe (pks-gryfice-demo.vercel.app) to asystent rozkładów jazdy: zna 6 przystanków i 276 odjazdów, podaje godziny i dni kursowania, zawsze cytuje źródło rozkładu',
         'Demo 5 asystentów branżowych (asystenci-glosowi.vercel.app): Tomek prowadzi infolinię przewoźnika 24/7, Ewa rejestruje pacjentów, Zofia kwalifikuje leady i umawia prezentacje nieruchomości, Ola obsługuje recepcję salonu i warsztatu, a Kuba odpowiada na pytania jak infolinia urzędu',
       ],
     },
@@ -197,7 +197,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy agent głosowy AI jest zgodny z RODO?',
       answer:
-        'Tak. Dane rozmówców przetwarzamy na serwerach zlokalizowanych w Polsce, a wdrożenie projektujemy w pełnej zgodności z RODO: od podstaw prawnych przetwarzania po informowanie dzwoniącego, że rozmawia z systemem AI. Pracujemy według standardów zgodnych z ISO 27001. Pomagamy też przygotować zapisy do polityki prywatności i umowę powierzenia przetwarzania danych.',
+        'Tak. Dane rozmówców przetwarzamy na serwerach zlokalizowanych w Polsce, a wdrożenie projektujemy w pełnej zgodności z RODO: od podstaw prawnych przetwarzania po informowanie dzwoniącego, że rozmawia z systemem AI. Pomagamy też przygotować zapisy do polityki prywatności i umowę powierzenia przetwarzania danych.',
     },
     {
       question: 'Czy voicebot naprawdę brzmi naturalnie po polsku?',
@@ -220,7 +220,7 @@ const content: SeoLandingContent = {
     sub: 'Pierwsza konsultacja jest bezpłatna. Przeanalizujemy, które rozmowy w Twojej firmie może przejąć voicebot, i przedstawimy konkretną wycenę.',
   },
   related: [
-    { label: 'Demo: PKS Gryfice, zapytaj o autobus', href: 'https://pks-gryfice-demo.vercel.app/' },
+    { label: 'Demo: zapytaj o autobus', href: 'https://pks-gryfice-demo.vercel.app/' },
     { label: 'Demo: 5 asystentów branżowych', href: 'https://asystenci-glosowi.vercel.app' },
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },
     { label: 'Voicebot czy chatbot: co wybrać', href: '/blog/voicebot-czy-chatbot' },
