@@ -1,8 +1,9 @@
 // Treść strony głównej (przepisana 12.2026 na podstawie tego, co firma
-// faktycznie zbudowała). OpenClaw pojawia się tylko przy ClawLabs.
+// faktycznie zbudowała; fakty sprawdzone w repozytoriach 10.12.2026).
+// OpenClaw pojawia się tylko przy ClawLabs. Nie dopisuj funkcji, których nie ma w kodzie.
 // FAQ zasila też dane strukturalne FAQPage w page.tsx.
 
-import { siWhatsapp, siTelegram, siDiscord, siGooglemessages, siSignal, siMatrix } from 'simple-icons';
+import { siWhatsapp, siTelegram, siDiscord, siGooglemessages, siSignal, siMatrix, siMattermost, siLine, siImessage } from 'simple-icons';
 
 export const MENU = [
   { label: 'Start', ariaLabel: 'Przejdź do sekcji start', link: '#start' },
@@ -35,7 +36,7 @@ export const HERO = {
 
 export const STATYSTYKI = [
   { wartosc: '92%', opis: 'firm w Polsce nie korzysta jeszcze z AI (Eurostat 2025)' },
-  { wartosc: '7', opis: 'produktów i projektów, które pokazujemy z nazwy' },
+  { wartosc: '8', opis: 'produktów i projektów, które pokazujemy z nazwy' },
   { wartosc: '2-4 tyg.', opis: 'do pierwszego działającego agenta, przy małym zakresie' },
   { wartosc: '24/7', opis: 'agent odbiera telefony i wiadomości także w nocy' },
 ];
@@ -48,15 +49,21 @@ export const USLUGI = [
     href: '/uslugi/agent-glosowy-ai',
   },
   {
-    tytul: 'Agenci na WhatsApp i czacie',
-    etykieta: 'Chat',
-    opis: 'Agent podpięty pod kanały, z których klienci już korzystają: WhatsApp, czat na stronie, Slack, Teams, Telegram. Odpowiada z jednej bazy wiedzy, więc klient dostaje to samo bez względu na to, gdzie napisze. Tak pracuje AgriClaw i asystentka Ada w Zleć Mi To.',
+    tytul: 'Agenci wielokanałowi',
+    etykieta: 'Omnichannel',
+    opis: 'Jeden agent, który odpisuje tam, gdzie piszą klienci i zespół: WhatsApp, Slack, Microsoft Teams, Telegram, Discord, Signal, Google Chat, Matrix, Mattermost, LINE, iMessage albo czat na stronie. Wiedzę bierze z jednej bazy, więc odpowiedź jest ta sama bez względu na kanał. Na tym działa nasza platforma ClawLabs, gdzie do wyboru jest 13 kanałów.',
     href: '/uslugi/chatbot-ai',
   },
   {
     tytul: 'Faktury, raporty i dokumenty',
     etykieta: 'Automatyzacja',
-    opis: 'Faktury z KSeF ułożone w paczki przelewów. Miesięczne pliki XLS zamienione w raport, który czyta się w minutę. Dokumenty kadrowe, terminy ZUS i PIT. Program robi powtarzalną część, a decyzje o pieniądzach i ludziach zostają przy człowieku.',
+    opis: 'Faktury z KSeF ułożone w paczkę przelewów do wgrania w banku. Miesięczne pliki XLS z systemu biletowego zamienione w raport, który prezes czyta codziennie. Dokumenty kadrowe, terminy ZUS i PIT. Program robi powtarzalną część, a decyzje o pieniądzach i ludziach zostają przy człowieku.',
+    href: '/uslugi/automatyzacja-procesow-ai',
+  },
+  {
+    tytul: 'Aplikacje na miarę',
+    etykieta: 'Web · mobile · desktop',
+    opis: 'Czasem gotowe narzędzie nie pasuje i trzeba napisać własne. Robimy panele analityczne w przeglądarce, aplikacje mobilne na iOS i Androida (React Native, Expo), aplikacje desktopowe (Electron) i integracje z Waszymi systemami, w tym płatności przez Stripe. AI wchodzi tam, gdzie ma sens, a nie wszędzie.',
     href: '/uslugi/automatyzacja-procesow-ai',
   },
 ] as { tytul: string; etykieta: string; plakietka?: string; opis: string; href: string }[];
@@ -81,58 +88,72 @@ export const SKROTY = [
 export const REALIZACJE = [
   {
     sektor: 'Transport · PGZK-Jasiel',
-    tytul: 'Analityka kursów dla przewoźnika',
-    opis: 'Miesięczne raporty XLS z systemu biletowego zamieniamy w widok per linia i per kurs: pasażerowie, kilometry, przychód na kilometr. Parser znosi przesunięte kolumny i kilka wersji rozkładu w jednym miesiącu. Działa na produkcji. W wersjach demo dochodzą rentowność linii, anomalie tankowań, flota z GPS i asystent AI, który liczy na danych aplikacji, a do modelu wysyła tylko wyniki obliczeń, nigdy całe pliki.',
-    tagi: ['Raporty XLS', 'Produkcja', 'Anomalie paliwa'],
+    tytul: 'Analiza przychodów z kursów dla przewoźnika',
+    opis: 'Prezes sam wgrywa miesięczne raporty XLS z systemu biletowego i widzi sieć, linię i kurs: pasażerów, kilometry, liczbę kursów, przychód na kilometr. Do tego bilety imienne policzone według gmin i lista kursów, które odstają od własnej normy. Parser znosi przesunięte kolumny, kilka wersji rozkładu w jednym pliku i pomieszane kwoty netto i brutto. Przypisanie kursów do linii, które zajmowało dzień, trwa kilka minut. Działa na produkcji od listopada 2026.',
+    tagi: ['Produkcja', 'Raporty XLS', 'Bez AI, i dobrze'],
+  },
+  {
+    sektor: 'Transport · dema dla przewoźników',
+    tytul: 'Rentowność linii, paliwo, GPS i „Zapytaj AI”',
+    opis: 'Ta sama aplikacja rozbudowana na pokazy dla kolejnych przewoźników. Liczy zysk i stratę na linii po wpisaniu kosztu wozokilometra, wyłapuje tankowania ponad pojemność baku i jazdę bez kursu, odtwarza dzień z telematyki i symuluje, co da zawieszenie kursu. Asystent AI (Claude) odpowiada na pytania, ale liczby bierze z obliczeń aplikacji. To dema na danych przykładowych, nie wdrożenie u klienta.',
+    tagi: ['Demo', 'Claude', 'Analiza floty'],
   },
   {
     sektor: 'Finanse · InvoPay.pl',
     tytul: 'Od faktury z KSeF do paczki przelewów',
-    opis: 'Program pobiera faktury kosztowe z KSeF 2.0 i układa z nich paczki do zaimportowania w banku. Osobno faktury, osobno wypłaty, osobno podatki. Jak numer konta dostawcy różni się od poprzedniego, pokazuje oba i trzyma płatność poza paczką, dopóki ktoś tego nie sprawdzi.',
-    tagi: ['KSeF 2.0', 'Paczki przelewów', 'Kontrola rachunków'],
+    opis: 'Aplikacja pobiera faktury kosztowe z KSeF, porządkuje je i przed zapłatą ostrzega: nowe konto dostawcy, duplikat, faktura już opłacona. Po akceptacji człowieka tworzy plik przelewów w formacie jedenastu polskich banków. Przelewu sama nie wyśle i nie ma wysyłać. Do tego listy płac, ZUS, podatki i asystent AI, z którym można też porozmawiać głosem.',
+    tagi: ['KSeF', '11 banków', 'Stripe'],
     link: 'https://invopay.pl',
     linkEtykieta: 'Zobacz invopay.pl',
   },
   {
     sektor: 'Kadry i płace · Superkadrowa.pl',
-    tytul: 'Janina, asystentka kadrowa z podstawą prawną',
-    opis: 'Odpowiada na czacie albo głosem i przy każdej odpowiedzi podaje numer artykułu, z którego ją wzięła, więc kadrowa sprawdzi ją w kilka sekund. W bazie ma 40 aktów prawnych, ponad 900 dokumentów i orzecznictwo SN. Dane osobowe są pseudonimizowane, zanim trafią do modelu: model widzi „pracownik A”, a nie nazwisko.',
-    tagi: ['RAG hybrydowy', 'Prawo pracy', 'Pseudonimizacja'],
+    tytul: 'Janina, wirtualna kadrowa',
+    opis: 'Rozmawia na czacie albo głosem i przy odpowiedzi podaje artykuł, z którego ją wzięła, oraz to, czy przepis jest w mocy. Liczy urlopy, nadgodziny i ekwiwalent, przygotowuje świadectwa i wypowiedzenia w PDF, pilnuje terminów ZUS, PIT i PFRON. W bazie ma ponad 40 aktów prawnych i ponad 900 dokumentów, w tym orzecznictwo SN.',
+    tagi: ['Prawo pracy', 'Głos i czat', 'Źródło przy odpowiedzi'],
     link: 'https://superkadrowa.pl',
     linkEtykieta: 'Zobacz Superkadrową',
   },
   {
     sektor: 'Rolnictwo · AgriClaw',
-    tytul: 'Cyfrowy agronom, który pisze na WhatsApp',
-    opis: 'Co dwa, trzy dni agent ogląda pole na zdjęciach satelitarnych 10 m na piksel, zestawia je z pogodą i wilgotnością gleby, a rolnik dostaje jedno zdanie w stylu „pole 3, dobre okno na oprysk jutro 5:30”. Gdy jest pochmurno, korzysta z radaru. Dla gospodarstw od 20 do 500 ha, na razie w becie.',
-    tagi: ['Zdjęcia satelitarne', 'WhatsApp', 'Beta'],
+    tytul: 'Cyfrowy agronom w telefonie',
+    opis: 'Rolnik zaznacza pole na mapie albo wpisuje numer działki, a codziennie rano dostaje rady z uzasadnieniem: okno oprysku, przymrozek, presja chorób. Pod spodem są zdjęcia satelitarne Sentinel (przy chmurach radar), wilgotność gleby z NASA i prognozy pogody. Chorobę rozpozna ze zdjęcia liścia, sprawdzi środek w rejestrze i poprowadzi e-księgę zabiegów. Publiczna beta, bezpłatna dla pierwszych 100 gospodarstw.',
+    tagi: ['Satelity', 'Diagnoza ze zdjęcia', 'Beta'],
     link: 'https://agripol.xyz',
     linkEtykieta: 'Zobacz AgriClaw',
   },
   {
     sektor: 'Platforma · ClawLabs',
     tytul: 'Własny agent AI w chmurze UE',
-    opis: 'Platforma na otwartym silniku OpenClaw, którą zbudowaliśmy, żeby nikt nie musiał sam stawiać serwera, Dockera i bramki do modeli. Każdy agent dostaje osobny serwer w UE, rozmawia na WhatsAppie, Telegramie czy Slacku i działa na jednym z ponad 35 modeli, także na Waszym kluczu API. Abonament, konfigurujecie sami.',
-    tagi: ['OpenClaw', 'Hosting w UE', 'Self-serve'],
+    opis: 'Platforma na otwartym silniku OpenClaw, żeby nikt nie musiał sam stawiać serwera i Dockera. Każdy agent dostaje osobną maszynę w UE, odpisuje w jednym z 13 kanałów, od WhatsAppa po Slacka i Teams, i działa na wybranym modelu (Claude, GPT, Gemini, MiniMax) albo na Waszym kluczu API. Rozliczenie przez Stripe, za zużycie albo w kredytach. Jest też wersja na komputer z polskim modelem Bielik uruchamianym lokalnie.',
+    tagi: ['OpenClaw', '13 kanałów', 'Hosting w UE'],
     link: 'https://clawlabs.pro',
     linkEtykieta: 'Odwiedź clawlabs.pro',
   },
   {
     sektor: 'Usługi lokalne · Zleć Mi To',
     tytul: 'Zlecenie dla fachowca opisane w rozmowie',
-    opis: 'Zamiast formularza jest asystentka Ada. Rozmawiasz z nią na czacie albo głosem, a ona sama wyciąga pięć rzeczy: co trzeba zrobić, gdzie, na kiedy, za ile i jak się z Tobą skontaktować. Bez zakładania konta. Firmy z okolicy dostają gotowe zlecenie w swoim panelu.',
-    tagi: ['Asystent głosowy', 'Ekstrakcja danych', 'Usługi lokalne'],
+    opis: 'Zamiast formularza jest asystentka Ada. Piszesz albo mówisz, co trzeba zrobić, a ona dopytuje o resztę i przypisuje sprawę do jednej z ponad 800 usług. Bez zakładania konta i za darmo dla klienta. Firmy z okolicy logują się bez hasła, a jak nikt nie odpowie w cztery godziny, zlecenie idzie dalej.',
+    tagi: ['Asystentka Ada', 'Głos w przeglądarce', 'Usługi lokalne'],
     link: 'https://zlecmi.to',
     linkEtykieta: 'Zobacz zlecmi.to',
+  },
+  {
+    sektor: 'Głos · Asystenci Głosowi',
+    tytul: 'Infolinie, z którymi porozmawiasz w przeglądarce',
+    opis: 'Pięć asystentów dla różnych branż: przewoźnik, przychodnia, nieruchomości, salon, urząd. Każdy mówi, że jest AI. Osobno zbudowaliśmy asystenta rozkładu jazdy na publicznych danych PKS Gryfice: 276 kursów, godziny czytane słownie i brane z wyszukiwarki w rozkładzie, nie z pamięci modelu.',
+    tagi: ['ElevenLabs', 'Demo', 'Polski głos'],
+    link: 'https://www.asystenciglosowi.xyz',
+    linkEtykieta: 'Porozmawiaj z asystentem',
   },
 ] as { sektor: string; tytul: string; opis: string; tagi: string[]; link?: string; linkEtykieta?: string }[];
 
 export const WYROZNIKI = [
-  { tytul: 'Sami z tego korzystamy', tresc: 'Nie odsprzedajemy cudzego oprogramowania. InvoPay, Superkadrowa, AgriClaw i ClawLabs to nasze produkty i na nich sprawdzamy rzeczy, zanim zaproponujemy je klientom.' },
+  { tytul: 'Sami z tego korzystamy', tresc: 'Nie odsprzedajemy cudzego oprogramowania. ClawLabs, Superkadrowa, AgriClaw i Zleć Mi To to nasze produkty i na nich sprawdzamy rzeczy, zanim zaproponujemy je klientom.' },
   { tytul: 'Rozmawiasz z osobą, która to zbuduje', tresc: 'Nie ma warstwy handlowców i „opiekunów projektu”. Na pierwszej rozmowie jest ktoś, kto rozumie Twój proces i potem faktycznie pisze ten kod.' },
-  { tytul: 'Twoje dane zostają w Europie', tresc: 'Hosting w Polsce albo w chmurze UE, osobna instancja dla każdego klienta, RODO. Dane osobowe da się pseudonimizować, zanim trafią do modelu, tak jak robi to Superkadrowa. Klucze API możesz przynieść własne.' },
-  { tytul: 'AI nie zgaduje', tresc: 'Godziny odjazdu bierze z rozkładu, kwoty z obliczeń aplikacji, przepisy z bazy z numerem artykułu. Jak czegoś nie ma w danych, agent ma powiedzieć, że nie wie. Odmowa jest lepsza niż ładnie brzmiąca pomyłka.' },
-  { tytul: 'Wycena po audycie, nie z cennika', tresc: 'Zaczynamy od mapy procesów i policzenia, co realnie się zwróci. Jeśli automatyzacja nie ma sensu, powiemy to wprost. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.' },
+  { tytul: 'Twoje dane zostają w Europie', tresc: 'Hosting w Polsce albo w chmurze UE, osobna instancja dla każdego klienta, RODO. Jeśli dane są wrażliwe, agent może działać na Waszym kluczu API albo na polskim modelu Bielik uruchomionym u Was.' },
+  { tytul: 'AI nie zgaduje', tresc: 'Godziny odjazdu bierze z rozkładu, kwoty z obliczeń aplikacji, przepisy z bazy z numerem artykułu, a do modelu trafiają wyniki, nie całe pliki. Jak czegoś nie ma w danych, agent ma powiedzieć, że nie wie. Odmowa jest lepsza niż ładnie brzmiąca pomyłka.' },
+  { tytul: 'Wycena po audycie, nie z cennika', tresc: 'Zaczynamy od mapy procesów i policzenia, co się faktycznie zwróci. Jeśli automatyzacja nie ma sensu, powiemy to wprost. Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.' },
   { tytul: 'Wdrożenie w tygodniach', tresc: 'Pierwszy działający agent zwykle w 2 do 4 tygodni przy mniejszym zakresie, od 1 do 3 miesięcy przy większych integracjach. Zaczynamy od jednego procesu, nie od rewolucji w całej firmie.' },
 ];
 
@@ -142,12 +163,15 @@ export const KIEDY_NIE = [
 ];
 
 export const STOS = [
-  { nazwa: 'Claude · GPT · Gemini', rola: 'Modele językowe, dobierane do zadania' },
-  { nazwa: 'ElevenLabs', rola: 'Głos po polsku' },
-  { nazwa: 'Vercel AI SDK', rola: 'Agenci w aplikacjach' },
-  { nazwa: 'PostgreSQL', rola: 'Dane i wyszukiwanie' },
-  { nazwa: 'KSeF API', rola: 'Faktury' },
-  { nazwa: 'WhatsApp Cloud API', rola: 'Kanał do klientów' },
+  { nazwa: 'Claude · GPT · Gemini · MiniMax', rola: 'Modele językowe, dobierane do zadania i kosztu' },
+  { nazwa: 'Bielik', rola: 'Polski model uruchamiany lokalnie' },
+  { nazwa: 'ElevenLabs · OpenAI Realtime', rola: 'Głos po polsku' },
+  { nazwa: 'Vercel AI SDK · AI Gateway', rola: 'Agenci w aplikacjach' },
+  { nazwa: 'WhatsApp · Slack · Teams', rola: 'Kanały do klientów i zespołu' },
+  { nazwa: 'Stripe', rola: 'Płatności i rozliczanie zużycia' },
+  { nazwa: 'KSeF API · biała lista VAT', rola: 'Faktury i kontrola kont' },
+  { nazwa: 'PostgreSQL · PostGIS', rola: 'Dane, mapy i wyszukiwanie' },
+  { nazwa: 'Next.js · React Native · Electron', rola: 'Web, telefon i komputer' },
   { nazwa: 'Vercel · Hetzner', rola: 'Hosting w UE' },
 ];
 
@@ -162,6 +186,9 @@ export const KANALY: { name: string; path: string }[] = [
   { name: 'Google Chat', path: siGooglemessages.path },
   { name: 'Signal', path: siSignal.path },
   { name: 'Matrix', path: siMatrix.path },
+  { name: 'Mattermost', path: siMattermost.path },
+  { name: 'LINE', path: siLine.path },
+  { name: 'iMessage', path: siImessage.path },
 ];
 
 export const SILNIK_CECHY = [
