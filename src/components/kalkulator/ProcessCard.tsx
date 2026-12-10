@@ -38,7 +38,7 @@ export default function ProcessCard({ category, enabled, onToggle, index = 0 }: 
       onClick={handleClick}
       className="relative text-left rounded-2xl p-5 flex flex-col h-[210px] overflow-hidden hover:translate-y-[-4px] hover:scale-[1.02] active:scale-[0.98]"
       style={{
-        background: enabled ? 'rgba(10, 22, 40, 0.85)' : 'rgba(10, 22, 40, 0.4)',
+        background: enabled ? 'rgba(20, 16, 14, 0.85)' : 'rgba(20, 16, 14, 0.4)',
         backdropFilter: 'blur(12px)',
         border: enabled ? `1px solid ${category.color}50` : '1px solid rgba(255,255,255,0.06)',
         boxShadow: enabled

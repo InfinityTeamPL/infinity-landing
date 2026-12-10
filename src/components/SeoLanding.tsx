@@ -188,7 +188,7 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
         <div className="flex flex-wrap gap-4 mb-14">
           <Link
             href="/#kontakt"
-            className="px-7 py-3.5 rounded-full font-semibold text-white bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors inline-flex items-center gap-2"
+            className="px-7 py-3.5 rounded-full font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
             style={{ color: '#fff' }}
           >
             Umów bezpłatną konsultację
@@ -241,7 +241,7 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
                 <li key={i} className="flex gap-4">
                   <span
                     className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm"
-                    style={{ background: '#2E4AAD', color: '#fff' }}
+                    style={{ background: '#F37E1C', color: '#140500' }}
                   >
                     {i + 1}
                   </span>
@@ -331,7 +331,7 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
           <p className="text-white/60 mb-7 max-w-xl mx-auto">{c.cta.sub}</p>
           <Link
             href="/#kontakt"
-            className="px-8 py-4 rounded-full font-semibold text-white bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors inline-flex items-center gap-2"
+            className="px-8 py-4 rounded-full font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
             style={{ color: '#fff' }}
           >
             Porozmawiajmy o Twojej firmie

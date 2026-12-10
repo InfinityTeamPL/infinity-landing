@@ -13,8 +13,8 @@
  */
 
 /** Tła obu motywów, względem których liczymy kontrast. */
-export const TLO_JASNE = '#F5F5F7';
-export const TLO_CIEMNE = '#050B1F';
+export const TLO_JASNE = '#F7F1EA';
+export const TLO_CIEMNE = '#050505';
 
 function naKanaly(hex: string): [number, number, number] {
   const n = parseInt(hex.replace('#', ''), 16);
@@ -90,7 +90,7 @@ export function czytelnyNaTle(hex: string, tlo: string, prog = 4.5): string {
     if (kontrast(kandydat, tlo) >= prog) return kandydat;
   }
   // Skrajność: odcienia nie da się doprowadzić do progu bez utraty tożsamości.
-  return wTlo < 0 ? '#1D1D1F' : '#FFFFFF';
+  return wTlo < 0 ? '#140500' : '#FFFFFF';
 }
 
 /**
@@ -110,5 +110,5 @@ export function wariantyMotywu(hex: string, prog = 4.5): { jasny: string; ciemny
  * który daje wyższy kontrast. Punkt przejścia wypada przy luminancji ≈ 0,206.
  */
 export function napisNaTle(hex: string): string {
-  return luminancja(hex) > 0.206 ? '#1D1D1F' : '#FFFFFF';
+  return luminancja(hex) > 0.206 ? '#140500' : '#FFFFFF';
 }

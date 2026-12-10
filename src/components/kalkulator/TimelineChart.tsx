@@ -35,7 +35,7 @@ export default function TimelineChart({ years, implementationCost }: TimelineCha
       /* dark-scope: karta jest granatowa w obu motywach, więc tokeny tekstu
          muszą tu zostać jasne zamiast iść za motywem strony. */
       className="dark-scope rounded-2xl p-6"
-      style={{ background: 'linear-gradient(135deg, #0B0F2E 0%, #1A2461 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #050505 0%, #FD2601 100%)' }}
     >
       <div className="flex items-center gap-2 mb-1">
         <Zap className="w-5 h-5" style={{ color: 'var(--accent-text)' }} />
@@ -70,7 +70,7 @@ export default function TimelineChart({ years, implementationCost }: TimelineCha
                 style={{
                   height: `${heightPx}px`,
                   transitionDuration: `${600 + y.year * 150}ms`,
-                  background: `linear-gradient(180deg, #2E4AAD ${Math.max(100 - y.year * 15, 25)}%, #1A2461 100%)`,
+                  background: `linear-gradient(180deg, #F37E1C ${Math.max(100 - y.year * 15, 25)}%, #FD2601 100%)`,
                   opacity: 0.65 + y.year * 0.07,
                   minHeight: '8px',
                 }}
@@ -89,7 +89,7 @@ export default function TimelineChart({ years, implementationCost }: TimelineCha
       {/* Legenda */}
       <div className="flex items-center gap-4 pt-4 border-t border-white/10">
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#2E4AAD' }} />
+          <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#F37E1C' }} />
           <span className="text-xs text-white/60">
             +15% wzrost efektywności AI rocznie (compound)
           </span>

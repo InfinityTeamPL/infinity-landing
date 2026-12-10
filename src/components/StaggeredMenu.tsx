@@ -35,7 +35,7 @@ interface StaggeredMenuProps {
 
 export const StaggeredMenu = ({
   position = 'right',
-  colors = ['#B19EEF', '#5227FF'],
+  colors = ['#B19EEF', '#FD2601'],
   items = [],
   socialItems = [],
   displaySocials = true,
@@ -44,7 +44,7 @@ export const StaggeredMenu = ({
   logoUrl = '/src/assets/logos/reactbits-gh-white.svg',
   menuButtonColor = '#fff',
   openMenuButtonColor = '#fff',
-  accentColor = '#5227FF',
+  accentColor = '#FD2601',
   changeMenuColorOnOpen = true,
   isFixed = false,
   closeOnClickAway = true,
@@ -468,9 +468,9 @@ export const StaggeredMenu = ({
           }
 
           // Check inline dark colors
-          if (style.includes('#0B0F2E') || style.includes('#0f1a3c') || style.includes('#1a2a5c') ||
-              style.includes('#0a0e1f') || style.includes('#0f1729') || style.includes('#0B0F2E') ||
-              cls.includes('bg-[#0B0F2E]') || cls.includes('bg-gradient-to-br')) {
+          if (style.includes('#050505') || style.includes('#0f1a3c') || style.includes('#1a2a5c') ||
+              style.includes('#0a0e1f') || style.includes('#0D0B0A') || style.includes('#050505') ||
+              cls.includes('bg-[#050505]') || cls.includes('bg-gradient-to-br')) {
             dark = true; break;
           }
 

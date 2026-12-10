@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 
 const FloatingLines = dynamic(() => import('./FloatingLines'), { ssr: false });
 
-const LINES_GRADIENT = ['#1A2461', '#2E4AAD', '#7B9BDB', '#4F6AE8'];
+const LINES_GRADIENT = ['#FD2601', '#F37E1C', '#F37E1C', '#FD2601'];
 
 export default function SectionDivider({
   height = 150,

@@ -15,7 +15,7 @@ interface GlareHoverProps {
 
 export default function GlareHover({
   children,
-  glareColor = '#7B9BDB',
+  glareColor = '#F37E1C',
   glareOpacity = 0.15,
   glareAngle = -30,
   glareSize = 300,

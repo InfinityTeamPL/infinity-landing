@@ -25,7 +25,7 @@ export default function CompanyInfoStep({ profile, onUpdate }: CompanyInfoStepPr
       <div
         className="rounded-2xl p-6 md:p-8 space-y-6"
         style={{
-          background: 'rgba(10,22,40,0.6)',
+          background: 'rgba(20, 16, 14,0.6)',
           backdropFilter: 'blur(12px)',
           border: '1px solid rgba(255,255,255,0.06)',
           boxShadow: '0 4px 30px rgba(0,0,0,0.3)',
@@ -43,8 +43,8 @@ export default function CompanyInfoStep({ profile, onUpdate }: CompanyInfoStepPr
             value={profile.companyName}
             onChange={(e) => onUpdate({ companyName: e.target.value })}
             placeholder="np. ABC Sp. z o.o."
-            className="w-full px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent transition-colors focus:border-[#2E4AAD]"
-            style={{ borderColor: 'rgba(123,155,219,0.2)', color: 'var(--fg)' }}
+            className="w-full px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent transition-colors focus:border-[#F37E1C]"
+            style={{ borderColor: 'rgba(243, 126, 28,0.2)', color: 'var(--fg)' }}
           />
         </div>
 
@@ -56,8 +56,8 @@ export default function CompanyInfoStep({ profile, onUpdate }: CompanyInfoStepPr
           <select
             value={profile.industry}
             onChange={(e) => onUpdate({ industry: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent transition-colors focus:border-[#2E4AAD]"
-            style={{ borderColor: 'rgba(123,155,219,0.2)', color: profile.industry ? '#fff' : 'rgba(255,255,255,0.4)' }}
+            className="w-full px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent transition-colors focus:border-[#F37E1C]"
+            style={{ borderColor: 'rgba(243, 126, 28,0.2)', color: profile.industry ? '#fff' : 'rgba(255,255,255,0.4)' }}
           >
             <option value="">Wybierz branżę...</option>
             {INDUSTRIES.map((ind) => (
@@ -105,8 +105,8 @@ export default function CompanyInfoStep({ profile, onUpdate }: CompanyInfoStepPr
             value={profile.email}
             onChange={(e) => onUpdate({ email: e.target.value })}
             placeholder="jan@firma.pl"
-            className="w-full px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent transition-colors focus:border-[#2E4AAD]"
-            style={{ borderColor: 'rgba(123,155,219,0.2)', color: 'var(--fg)' }}
+            className="w-full px-4 py-2.5 rounded-xl text-sm border outline-none bg-transparent transition-colors focus:border-[#F37E1C]"
+            style={{ borderColor: 'rgba(243, 126, 28,0.2)', color: 'var(--fg)' }}
           />
         </div>
       </div>

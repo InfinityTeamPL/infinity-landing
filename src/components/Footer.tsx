@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>
             <div className="text-2xl font-bold gradient-text mb-4">Infinity Tech</div>
-            <p className="text-[#7B9BDB] mb-6">
+            <p className="text-[#A8A29C] mb-6">
               Tworzymy przyszłość biznesu z AI. Automatyzujemy, optymalizujemy, transformujemy.
             </p>
             <div className="flex gap-3">
@@ -62,7 +62,7 @@ export default function Footer() {
               bez tego na stronie głównej i kalkulatorze nie było ani jednego. */}
           <nav aria-labelledby="stopka-skroty">
             <h2 id="stopka-skroty" className="font-semibold mb-4 text-white/90">Na skróty</h2>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-[#7B9BDB]">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-[#A8A29C]">
               <a href="/#start" className="hover:text-white transition-colors text-sm">Start</a>
               <a href="/swiat-ai" className="hover:text-white transition-colors text-sm">Świat AI</a>
               <a href="/#o-nas" className="hover:text-white transition-colors text-sm">O nas</a>
@@ -85,7 +85,7 @@ export default function Footer() {
 
           <nav aria-labelledby="stopka-produkty">
             <h2 id="stopka-produkty" className="font-semibold mb-4 text-white/90">Nasze produkty i projekty</h2>
-            <div className="flex flex-col gap-2 text-[#7B9BDB]">
+            <div className="flex flex-col gap-2 text-[#A8A29C]">
               <a href="https://clawlabs.pro" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">ClawLabs: platforma agentów AI</a>
               <a href="https://clawlabs.pro/akademia" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Darmowy kurs o agentach AI</a>
               <a href="https://superkadrowa.pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Superkadrowa, kadrowa AI</a>
@@ -100,9 +100,9 @@ export default function Footer() {
 
           <div>
             <h2 className="font-semibold mb-4">Newsletter</h2>
-            <p className="text-[#7B9BDB] mb-4">Zapisz się, aby otrzymywać najnowsze informacje o AI.</p>
+            <p className="text-[#A8A29C] mb-4">Zapisz się, aby otrzymywać najnowsze informacje o AI.</p>
             {newsletterStep === 'done' ? (
-              <div className="flex items-center gap-2 text-sm text-[#7B9BDB]">
+              <div className="flex items-center gap-2 text-sm text-[#A8A29C]">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span>Dziękujemy! Odezwiemy się.</span>
               </div>
@@ -116,12 +116,12 @@ export default function Footer() {
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Twój email"
-                    className="flex-1 px-4 py-3 rounded-l-lg bg-white/5 border border-white/10 text-white outline-none focus:border-[#2E4AAD] disabled:opacity-60"
+                    className="flex-1 px-4 py-3 rounded-l-lg bg-white/5 border border-white/10 text-white outline-none focus:border-[#F37E1C] disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={newsletterStep === 'submitting' || !newsletterConsent}
-                    className="px-4 py-3 bg-[#2E4AAD] rounded-r-lg hover:bg-[#1A2461] transition-colors disabled:opacity-60"
+                    className="px-4 py-3 bg-[#F37E1C] rounded-r-lg hover:bg-[#FD2601] transition-colors disabled:opacity-60"
                     style={{ color: '#fff' }}
                   >
                     {newsletterStep === 'submitting' ? (
@@ -136,9 +136,9 @@ export default function Footer() {
                     type="checkbox"
                     checked={newsletterConsent}
                     onChange={(e) => setNewsletterConsent(e.target.checked)}
-                    className="mt-0.5 accent-[#2E4AAD] shrink-0"
+                    className="mt-0.5 accent-[#F37E1C] shrink-0"
                   />
-                  <span className="text-[10px] leading-tight text-[#7B9BDB]">
+                  <span className="text-[10px] leading-tight text-[#A8A29C]">
                     Wyrażam zgodę na otrzymywanie informacji handlowych drogą elektroniczną
                     od Infinity Tech. Zapoznałem/am się z{' '}
                     <a href="/polityka-prywatnosci" className="underline hover:text-white">Polityką Prywatności</a>.
@@ -154,8 +154,8 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-center md:text-left space-y-1">
-            <p className="text-[#7B9BDB] text-sm">&copy; 2026 Infinity Tech. Wszelkie prawa zastrzeżone.</p>
-            <p className="text-[#7B9BDB]/70 text-xs">
+            <p className="text-[#A8A29C] text-sm">&copy; 2026 Infinity Tech. Wszelkie prawa zastrzeżone.</p>
+            <p className="text-[#A8A29C]/70 text-xs">
               KRS <span className="font-mono">0001236454</span>
               <span className="mx-2">·</span>
               NIP <span className="font-mono">9223090619</span>
@@ -163,7 +163,7 @@ export default function Footer() {
               REGON <span className="font-mono">544554591</span>
             </p>
           </div>
-          <div className="flex gap-6 text-sm text-[#7B9BDB]">
+          <div className="flex gap-6 text-sm text-[#A8A29C]">
             <a href="/polityka-prywatnosci" className="hover:text-white transition-colors">Polityka Prywatności</a>
             <a href="/regulamin" className="hover:text-white transition-colors">Regulamin</a>
           </div>

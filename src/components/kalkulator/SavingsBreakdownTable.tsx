@@ -11,7 +11,7 @@ export default function SavingsBreakdownTable({ processes }: SavingsBreakdownTab
   const sorted = [...processes].sort((a, b) => b.annualSavings - a.annualSavings);
 
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ background: 'rgba(10,22,40,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}>
+    <div className="rounded-2xl overflow-hidden" style={{ background: 'rgba(20, 16, 14,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}>
       <div className="p-5 pb-3">
         <h3 className="text-lg font-bold" style={{ color: 'var(--fg)' }}>
           Rozbicie oszczędności per proces
@@ -22,7 +22,7 @@ export default function SavingsBreakdownTable({ processes }: SavingsBreakdownTab
       <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr style={{ borderBottom: '2px solid rgba(123,155,219,0.2)' }}>
+            <tr style={{ borderBottom: '2px solid rgba(243, 126, 28,0.2)' }}>
               <th className="text-left px-5 py-3 font-semibold" style={{ color: 'var(--accent-text)' }}>
                 Proces
               </th>
@@ -87,7 +87,7 @@ export default function SavingsBreakdownTable({ processes }: SavingsBreakdownTab
             ))}
           </tbody>
           <tfoot>
-            <tr style={{ borderTop: '2px solid rgba(123,155,219,0.2)' }}>
+            <tr style={{ borderTop: '2px solid rgba(243, 126, 28,0.2)' }}>
               <td className="px-5 py-3 font-bold" style={{ color: 'var(--fg)' }}>
                 Razem
               </td>

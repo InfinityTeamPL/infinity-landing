@@ -26,7 +26,7 @@ const socialItems = [
 
 export default function KalkulatorPage() {
   return (
-    <ClickSpark sparkColor="#7B9BDB" sparkSize={12} sparkRadius={20} sparkCount={8} duration={500}>
+    <ClickSpark sparkColor="#F37E1C" sparkSize={12} sparkRadius={20} sparkCount={8} duration={500}>
       <div className="min-h-screen text-white relative">
         {/* 3D Background */}
         <Background3D />
@@ -43,9 +43,9 @@ export default function KalkulatorPage() {
             menuButtonColor="#ffffff"
             openMenuButtonColor="#ffffff"
             changeMenuColorOnOpen={true}
-            colors={['#0B0F2E', '#1A2461', '#2E4AAD']}
+            colors={['#050505', '#FD2601', '#F37E1C']}
             logoUrl="/logo.png"
-            accentColor="#2E4AAD"
+            accentColor="#F37E1C"
           />
         </div>
 
@@ -64,9 +64,9 @@ export default function KalkulatorPage() {
             <div className="flex items-center justify-center gap-3 mb-4">
               <div
                 className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                style={{ backgroundColor: 'rgba(46,74,173,0.3)' }}
+                style={{ backgroundColor: 'rgba(243, 126, 28,0.3)' }}
               >
-                <Calculator className="w-6 h-6 text-[#7B9BDB]" />
+                <Calculator className="w-6 h-6 text-[#A8A29C]" />
               </div>
             </div>
 
@@ -82,19 +82,19 @@ export default function KalkulatorPage() {
 
             <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
               <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-[#7B9BDB]" />
+                <Clock className="w-5 h-5 text-[#A8A29C]" />
                 <span className="text-white/60 text-sm">
                   <strong className="text-white">2 minuty</strong> na wypełnienie
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-[#7B9BDB]" />
+                <TrendingUp className="w-5 h-5 text-[#A8A29C]" />
                 <span className="text-white/60 text-sm">
                   Wynik <strong className="text-white">w złotówkach i godzinach</strong>
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Shield className="w-5 h-5 text-[#7B9BDB]" />
+                <Shield className="w-5 h-5 text-[#A8A29C]" />
                 <span className="text-white/60 text-sm">
                   <strong className="text-white">Bez zapisu</strong> i bez e-maila
                 </span>
@@ -170,7 +170,7 @@ export default function KalkulatorPage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/#kontakt"
-                  className="px-6 py-3 rounded-full font-semibold bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors"
+                  className="px-6 py-3 rounded-full font-semibold bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
                   /* Przycisk ma własne granatowe tło w obu motywach, więc napis
                      zostaje biały — var(--fg) dałby tu ciemny atrament, 2,16:1. */
                   style={{ color: '#fff' }}
@@ -192,7 +192,7 @@ export default function KalkulatorPage() {
         </main>
 
         {/* Footer */}
-        <footer className="text-center py-8 print:hidden relative" style={{ zIndex: 1, borderTop: '1px solid rgba(123,155,219,0.1)' }}>
+        <footer className="text-center py-8 print:hidden relative" style={{ zIndex: 1, borderTop: '1px solid rgba(243, 126, 28,0.1)' }}>
           <p className="text-sm text-white/60">
             &copy; {new Date().getFullYear()} Infinity Tech. Dane: GUS, ZUS, Eurostat, badania branżowe PL 2026.
           </p>
@@ -200,10 +200,10 @@ export default function KalkulatorPage() {
               musi mieć własny. Bez niego była to jedyna strona serwisu, na której
               czytnik ekranu nie miał się czego złapać. */}
           <nav aria-label="Nawigacja w stopce" className="flex items-center justify-center gap-4 mt-3">
-            <Link href="/" className="text-sm text-[#7B9BDB] hover:text-white transition-colors">
+            <Link href="/" className="text-sm text-[#F37E1C] hover:text-white transition-colors">
               Strona główna
             </Link>
-            <Link href="/#kontakt" className="text-sm text-[#7B9BDB] hover:text-white transition-colors">
+            <Link href="/#kontakt" className="text-sm text-[#F37E1C] hover:text-white transition-colors">
               Kontakt
             </Link>
           </nav>

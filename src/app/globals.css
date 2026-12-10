@@ -12,10 +12,10 @@
    Klasa .dark-scope przywraca ciemny kontekst (hero na wideo, terminal, kafle brandowe). */
 :root {
   color-scheme: dark;
-  --foreground-rgb: 15, 23, 42;
-  --background-rgb: 5, 11, 31;
-  --ink-rgb: 255, 255, 255;
-  --bg-page: #050B1F;
+  --foreground-rgb: 20, 5, 0;
+  --background-rgb: 5, 5, 5;
+  --ink-rgb: 247, 241, 234;           /* kość #F7F1EA, jak na stronie głównej */
+  --bg-page: #050505;
 
   /* DRABINKA PRZEZROCZYSTOŚCI TEKSTU.
      Trzyma się w osobnych zmiennych, bo ta sama alfa daje w obu motywach
@@ -46,29 +46,30 @@
   --fg-65: rgba(var(--ink-rgb), var(--a-65));
   --fg-70: rgba(var(--ink-rgb), var(--a-70));
   --fg-80: rgba(var(--ink-rgb), var(--a-80));
-  --accent: #2E4AAD;
-  --accent-strong: #1A2461;
-  --accent-text-rgb: 123, 155, 219;   /* #7B9BDB w dark */
+  --accent: #F37E1C;
+  --accent-strong: #FD2601;
+  --accent-text-rgb: 243, 126, 28;    /* pomarańcz #F37E1C na czerni: 7,58:1 */
+  --on-accent: #140500;               /* tekst na pomarańczu: 7,43:1 (biały dawałby 2,6:1) */
   --accent-text: rgb(var(--accent-text-rgb));
-  --surface-1: rgba(15, 20, 45, 0.9);
-  --surface-2: rgba(10, 22, 40, 0.8);
-  --surface-3: rgba(15, 20, 45, 0.6);
-  --surface-tile: linear-gradient(135deg, #0f1729, #1a1f3a);
-  --card-gradient: linear-gradient(145deg, #0A1628 0%, #152040 100%);
-  --border-soft: rgba(123, 155, 219, 0.15);
-  --scrollbar-track: #0A1628;
+  --surface-1: rgba(13, 11, 10, 0.9);
+  --surface-2: rgba(20, 16, 14, 0.8);
+  --surface-3: rgba(13, 11, 10, 0.6);
+  --surface-tile: linear-gradient(135deg, #0D0B0A, #1A1410);
+  --card-gradient: linear-gradient(145deg, #0D0B0A 0%, #1C1511 100%);
+  --border-soft: rgba(247, 241, 234, 0.12);
+  --scrollbar-track: #0D0B0A;
 }
 
-/* APPLE CLEAR — jasny motyw jest domyślną tożsamością marki:
-   neutralna szarość #F5F5F7, białe karty, włoskowate ramki,
-   miękkie cienie, jeden granatowy akcent. */
+/* Motyw jasny w palecie strony głównej: tło kości, tekst atramentowy,
+   ciepłe białe karty, akcent przyciemniony do czytelności na jasnym tle.
+   Domyślny jest motyw ciemny (jak strona główna). */
 :root[data-theme='light'] {
   color-scheme: light;
-  --ink-rgb: 29, 29, 31;              /* #1D1D1F */
-  --bg-page: #F5F5F7;
+  --ink-rgb: 20, 5, 0;                /* atrament #140500 */
+  --bg-page: #F7F1EA;
 
   /* Własna drabinka alfy — patrz komentarz przy :root.
-     Stopnie od 50 w górę muszą przechodzić próg 4,5:1 na tle #F5F5F7,
+     Stopnie od 50 w górę muszą przechodzić próg 4,5:1 na tle #F7F1EA,
      a to zaczyna się dopiero przy alfie ~0,62. Cała skala jest więc
      przesunięta w górę, żeby zachować kolejność stopni. Zmierzone
      kontrasty: 50 → 4,6:1, 55 → 5,0:1, 60 → 5,4:1, 70 → 6,8:1.
@@ -86,22 +87,22 @@
   --a-35: 0.50;
   --a-30: 0.45;
   --a-20: 0.32;
-  --accent-text-rgb: 46, 74, 173;     /* brand navy #2E4AAD na bieli */
-  --surface-1: #ffffff;
-  --surface-2: #ffffff;
-  --surface-3: rgba(255, 255, 255, 0.92);
-  --surface-tile: #ffffff;
-  --card-gradient: linear-gradient(180deg, #ffffff 0%, #F7F8FA 100%);
-  --border-soft: rgba(0, 0, 0, 0.08);
-  --scrollbar-track: #E8E8ED;
+  --accent-text-rgb: 169, 58, 0;      /* #A93A00 na kości: 5,69:1 */
+  --surface-1: #FFFBF6;
+  --surface-2: #FFFBF6;
+  --surface-3: rgba(255, 251, 246, 0.92);
+  --surface-tile: #FFFBF6;
+  --card-gradient: linear-gradient(180deg, #FFFBF6 0%, #FBF5EE 100%);
+  --border-soft: rgba(20, 5, 0, 0.1);
+  --scrollbar-track: #EDE4D8;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
   --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.05), 0 20px 44px rgba(0, 0, 0, 0.10);
   --fog-opacity: 0.35;                 /* mgły hero wyciszone w light */
 }
 
 .dark-scope {
-  --ink-rgb: 255, 255, 255;
-  --accent-text-rgb: 123, 155, 219;
+  --ink-rgb: 247, 241, 234;
+  --accent-text-rgb: 243, 126, 28;
 
   /* Ciemna wyspa na jasnej stronie wraca do skali ciemnej. Bez tego
      odziedziczyłaby przesuniętą drabinkę motywu jasnego i biały tekst
@@ -130,12 +131,12 @@
   --fg-70: rgba(var(--ink-rgb), var(--a-70));
   --fg-80: rgba(var(--ink-rgb), var(--a-80));
   --accent-text: rgb(var(--accent-text-rgb));
-  --surface-1: rgba(15, 20, 45, 0.9);
-  --surface-2: rgba(10, 22, 40, 0.8);
-  --surface-3: rgba(15, 20, 45, 0.6);
-  --surface-tile: linear-gradient(135deg, #0f1729, #1a1f3a);
-  --card-gradient: linear-gradient(145deg, #0A1628 0%, #152040 100%);
-  --border-soft: rgba(123, 155, 219, 0.15);
+  --surface-1: rgba(13, 11, 10, 0.9);
+  --surface-2: rgba(20, 16, 14, 0.8);
+  --surface-3: rgba(13, 11, 10, 0.6);
+  --surface-tile: linear-gradient(135deg, #0D0B0A, #1A1410);
+  --card-gradient: linear-gradient(145deg, #0D0B0A 0%, #1C1511 100%);
+  --border-soft: rgba(247, 241, 234, 0.12);
 }
 
 html {
@@ -165,7 +166,7 @@ html {
   padding: 0.75rem 1.25rem;
   border-radius: 0.75rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
@@ -288,8 +289,8 @@ section {
 
 /* Bento cards - dark gradient with border glow */
 .bento-card {
-  background: linear-gradient(135deg, #1a1f3a, #0f1729);
-  border: 1px solid rgba(123, 155, 219, 0.1);
+  background: linear-gradient(135deg, #1A1410, #0D0B0A);
+  border: 1px solid rgba(243, 126, 28, 0.1);
   border-radius: 16px;
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -302,7 +303,7 @@ section {
 
 .bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(123, 155, 219, 0.2);
+  border-color: rgba(243, 126, 28, 0.2);
   box-shadow: 0 8px 30px rgba(79, 106, 232, 0.15);
 }
 
@@ -313,7 +314,7 @@ section {
   padding: 6px;
   background: radial-gradient(
     var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-    rgba(123, 155, 219, calc(var(--glow-intensity) * 0.7)) 0%,
+    rgba(243, 126, 28, calc(var(--glow-intensity) * 0.7)) 0%,
     rgba(79, 106, 232, calc(var(--glow-intensity) * 0.3)) 30%,
     transparent 60%
   );
@@ -425,14 +426,14 @@ section {
 /* Channel tiles */
 .channel-tile {
   background: linear-gradient(135deg, #d0d8ed, #bec8e0);
-  border: 1px solid rgba(46, 74, 173, 0.12);
+  border: 1px solid rgba(243, 126, 28, 0.12);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .channel-tile:hover {
   transform: scale(1.05);
-  border-color: rgba(46, 74, 173, 0.3);
-  box-shadow: 0 4px 16px rgba(46, 74, 173, 0.12);
+  border-color: rgba(243, 126, 28, 0.3);
+  box-shadow: 0 4px 16px rgba(243, 126, 28, 0.12);
 }
 
 /* OpenClaw blob drift */
@@ -452,7 +453,7 @@ section {
   width: 8px; height: 8px;
   margin: -4px 0 0 -4px;
   border-radius: 50%;
-  background: #2E4AAD;
+  background: #F37E1C;
 }
 
 @keyframes pingRing {
@@ -465,7 +466,7 @@ section {
   top: 50%; left: 50%;
   width: 24px; height: 24px;
   border-radius: 50%;
-  border: 2px solid #2E4AAD;
+  border: 2px solid #F37E1C;
   animation: pingRing 2s ease-out infinite;
 }
 
@@ -556,7 +557,7 @@ section {
 
 /* Stat number gradient */
 .rc-num {
-  background: linear-gradient(180deg, #FFFFFF, #7B9AFF) !important;
+  background: linear-gradient(180deg, #FFFFFF, #F37E1C) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;
@@ -666,7 +667,7 @@ section {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #2E4AAD 0%, #7B9BDB 100%);
+  background: linear-gradient(135deg, #F37E1C 0%, #F37E1C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -682,7 +683,7 @@ section {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2E4AAD;
+  background: #F37E1C;
   border-radius: 4px;
 }
 
@@ -830,22 +831,22 @@ section {
    w jasnym), więc mimo nazwy klasy renderujemy go na stopniu 55. */
 [data-theme] .placeholder\:text-white\/30::placeholder { color: rgba(var(--ink-rgb), var(--a-55)); }
 
-/* Akcentowy tekst — #7B9BDB czytelny w dark, przyciemniany w light */
-[data-theme] .text-\[\#7B9BDB\] { color: rgb(var(--accent-text-rgb)); }
-/* #2E4AAD to kolor wypełnień (przyciski, ramki), nie tekstu. Jako tekst
+/* Akcentowy tekst — #F37E1C czytelny w dark, przyciemniany w light */
+[data-theme] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
+/* #F37E1C to kolor wypełnień (przyciski, ramki), nie tekstu. Jako tekst
    działa na jasnym tle (7,15:1), ale na ciemnym daje 2,33:1. Przepinamy go
    na token akcentu, który w każdym motywie jest po właściwej stronie. */
-[data-theme] .text-\[\#2E4AAD\] { color: rgb(var(--accent-text-rgb)); }
+[data-theme] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
 /* To samo dotyczy jaśniejszego wariantu marki: jako tekst na ciemnej
    powierzchni daje 3,94:1, więc też idzie na token akcentu. */
-[data-theme] .text-\[\#4F6AE8\] { color: rgb(var(--accent-text-rgb)); }
+[data-theme] .text-\[\#FD2601\] { color: rgb(var(--accent-text-rgb)); }
 /* 0,7 nie wystarcza w żadnym motywie dla drobnego tekstu: 3,62:1 na jasnym
    i 3,97:1 na ciemnym, a tak złożone są numery KRS, NIP i REGON w stopce.
    Przy 0,85 wychodzi odpowiednio 5,01:1 i 5,31:1. */
-[data-theme] .text-\[\#7B9BDB\]\/70 { color: rgba(var(--accent-text-rgb), 0.85); }
-[data-theme='light'] .text-\[\#D6E4FF\] { color: rgb(var(--accent-text-rgb)); }
+[data-theme] .text-\[\#F37E1C\]\/70 { color: rgba(var(--accent-text-rgb), 0.85); }
+[data-theme='light'] .text-\[\#F7F1EA\] { color: rgb(var(--accent-text-rgb)); }
 [data-theme='light'] .text-slate-300 { color: rgba(var(--ink-rgb), 0.75); }
-[data-theme='light'] .text-\[\#7B9AFF\] { color: rgb(var(--accent-text-rgb)); }
+[data-theme='light'] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
 
 /* Metryka kategorii w kalkulatorze. Kolor kategorii bywa nieczytelny jako
    tekst — raz na jasnym tle, raz na ciemnym — więc komponent podaje oba
@@ -857,13 +858,16 @@ section {
 .dark-scope .metryka-kategorii { color: var(--kat-ciemny); }
 
 /* Ciemne granatowe tło stron statycznych przechodzi na tło strony */
-[data-theme='light'] .bg-\[\#0B0F2E\] { background-color: var(--bg-page); }
-[data-theme='light'] .bg-\[\#0B0F2E\]\/60 { background-color: rgba(243, 246, 252, 0.6); }
+[data-theme='light'] .bg-\[\#050505\] { background-color: var(--bg-page); }
+[data-theme='light'] .bg-\[\#050505\]\/60 { background-color: rgba(243, 246, 252, 0.6); }
 
-/* Elementy na pełnych akcentowych tłach zawsze mają biały tekst */
-.bg-\[\#2E4AAD\], .bg-\[\#1A2461\], .bg-\[\#1A2461\]\/70, .hover\:bg-\[\#1A2461\]:hover, .btn-grain {
-  --ink-rgb: 255, 255, 255;
-  --accent-text-rgb: 123, 155, 219;
+/* Elementy na pełnych pomarańczowych tłach mają ciemny (atramentowy) tekst:
+   biały na #F37E1C daje tylko 2,6:1. Atrament: 7,43:1 na pomarańczu, 5,3:1 na czerwieni. */
+.bg-\[\#F37E1C\], .bg-\[\#FD2601\], .hover\:bg-\[\#FD2601\]:hover, .btn-grain {
+  --ink-rgb: 20, 5, 0;
+  --a-90: 1; --a-85: 1; --a-80: 1; --a-70: 1; --a-65: 1; --a-60: 1; --a-55: 1; --a-50: 1;
+  --accent-text-rgb: 20, 5, 0;
+  color: #140500;
 }
 
 /* Przełącznik motywu — wyśrodkowany w pasku nawigacji */
@@ -925,7 +929,7 @@ body:has([data-strona-glowna]) .theme-toggle {
 [data-theme='light'] .bento-card::after {
   background: radial-gradient(
     var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-    rgba(46, 74, 173, calc(var(--glow-intensity) * 0.12)) 0%,
+    rgba(243, 126, 28, calc(var(--glow-intensity) * 0.12)) 0%,
     transparent 55%
   );
 }
@@ -957,7 +961,7 @@ body:has([data-strona-glowna]) .theme-toggle {
 
 /* Stat number — pełny granat, bez gradientowej łuny */
 [data-theme='light'] .rc-num {
-  background: linear-gradient(180deg, #1D1D1F, #2E4AAD) !important;
+  background: linear-gradient(180deg, #140500, #F37E1C) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
@@ -980,7 +984,7 @@ body:has([data-strona-glowna]) .theme-toggle {
   border-color: transparent !important;
 }
 [data-theme='light'] .btn-grain:hover {
-  box-shadow: 0 4px 14px rgba(46, 74, 173, 0.32);
+  box-shadow: 0 4px 14px rgba(243, 126, 28, 0.32);
 }
 
 /* Sekcje w light oddychają — subtelnie większe światło między blokami */
@@ -1002,13 +1006,13 @@ body:has([data-strona-glowna]) .theme-toggle {
 /* Hero jest w pełni theme-aware (wideo z kulą usunięte 2026-07-25 —
    pierwszym wrażeniem jest AgentDemoCard, „agent w akcji").
    Tagline: jasnoniebieski w dark, ciemniejszy akcent w light. */
-[data-theme='light'] .text-\[\#8BB8E8\] { color: rgb(var(--accent-text-rgb)); }
+[data-theme='light'] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
 
 /* =========================================================
    Tło "siatka Vercel" — OBA motywy (WebGL usunięty 2026-07-25):
    statyczna kratka z włoskowatych linii + spotlight podążający
    za scrollem (--spot-y ustawia Background3D). Kolory z tokenów:
-   dark = białe linie na granacie, light = grafitowe na #F5F5F7.
+   dark = białe linie na granacie, light = grafitowe na #F7F1EA.
    ========================================================= */
 .bg-grid-light {
   display: block;
@@ -1033,4 +1037,117 @@ body:has([data-strona-glowna]) .theme-toggle {
 }
 [data-theme='dark'] .site-logo {
   filter: brightness(0) invert(1);
+}
+
+/* =========================================================
+   STYL STRONY GŁÓWNEJ NA PODSTRONACH (12.2026)
+   Tekst w Space Grotesk, nagłówki h1/h2 w Antonie wersalikami.
+   Strona główna ma własne klasy modułowe, więc ją pomijamy
+   (jej <main> siedzi w [data-strona-glowna]). W treści artykułów
+   h2 zostają w kroju tekstowym: długie wersaliki w środku
+   artykułu czyta się źle.
+   ========================================================= */
+body {
+  font-family: var(--font-sg-tekst), system-ui, sans-serif;
+}
+
+:not([data-strona-glowna]) > main h1 {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  letter-spacing: -0.005em !important;
+  text-wrap: balance;
+}
+
+:not([data-strona-glowna]) > main h2:not(article h2) {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.05;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  letter-spacing: 0 !important;
+}
+
+:not([data-strona-glowna]) > main article h2 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Etykiety i drobne dane monospace, jak na stronie głównej */
+:not([data-strona-glowna]) > main code,
+:not([data-strona-glowna]) > main kbd {
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+}
+
+/* Zaznaczenie tekstu w kolorze marki */
+::selection {
+  background: #F37E1C;
+  color: #140500;
+}
+
+/* Tekst pomocniczy (dawny jasnoniebieski #7B9BDB poza linkami) jest teraz
+   szary jak na stronie głównej. Przez drabinkę alfy działa w obu motywach:
+   0,65 daje ok. 7,6:1 na czerni i 6,3:1 na kości. */
+[data-theme] .text-\[\#A8A29C\] { color: rgba(var(--ink-rgb), var(--a-65)); }
+[data-theme] .text-\[\#A8A29C\]\/70 { color: rgba(var(--ink-rgb), var(--a-60)); }
+
+/* Nagłówki kart (h2 w zaokrąglonych kafelkach) mniejsze niż nagłówki sekcji */
+:not([data-strona-glowna]) > main [class*="rounded"] h2:not(article h2) {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  line-height: 1.08;
+}
+
+/* Pasek marki na podstronach (PasekMarki.tsx) */
+.pasek-marki {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem clamp(1.25rem, 4vw, 3rem) 0.6rem;
+}
+.pasek-marki__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgb(var(--ink-rgb));
+  text-decoration: none;
+}
+.pasek-marki__znak {
+  width: 30px;
+  height: 28px;
+  background: currentColor;
+  -webkit-mask: url(/znak.png) center / contain no-repeat;
+  mask: url(/znak.png) center / contain no-repeat;
+}
+.pasek-marki__napis {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.pasek-marki__cta {
+  padding: 0.65rem 1.2rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--on-accent, #140500);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
+}
+.pasek-marki__cta:hover { background: var(--accent-strong); }
+.pasek-marki__cta:active { transform: scale(0.97); }
+[data-theme='light'] .pasek-marki__cta { --on-accent: #140500; }
+@media (max-width: 520px) {
+  .pasek-marki__cta { padding: 0.55rem 0.9rem; font-size: 0.8rem; }
+  .pasek-marki__napis { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pasek-marki__cta { transition: none; }
 }

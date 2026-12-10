@@ -10,7 +10,7 @@ interface AnimatedGradientProps {
 }
 
 export default function AnimatedGradient({
-  colors = ['#6366f1', '#a855f7', '#ec4899', '#6366f1'],
+  colors = ['#F37E1C', '#a855f7', '#ec4899', '#F37E1C'],
   speed = 8,
   className = '',
 }: AnimatedGradientProps) {

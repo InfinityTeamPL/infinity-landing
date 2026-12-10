@@ -166,7 +166,7 @@ export default function CaseStudiesPage() {
         <div className="flex flex-wrap gap-4 mb-14">
           <Link
             href="/#kontakt"
-            className="px-7 py-3.5 rounded-full font-semibold text-white bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors inline-flex items-center gap-2"
+            className="px-7 py-3.5 rounded-full font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
             style={{ color: '#fff' }}
           >
             Umów bezpłatną konsultację
@@ -195,7 +195,7 @@ export default function CaseStudiesPage() {
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span
                     className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: 'rgba(46, 74, 173, 0.12)', color: 'var(--accent-text)' }}
+                    style={{ background: 'rgba(243, 126, 28, 0.12)', color: 'var(--accent-text)' }}
                   >
                     <Icon className="w-5 h-5" />
                   </span>
@@ -237,7 +237,7 @@ export default function CaseStudiesPage() {
                       href={r.demo.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
                       style={{ color: '#fff' }}
                     >
                       {r.demo.label}
@@ -330,7 +330,7 @@ export default function CaseStudiesPage() {
           </p>
           <Link
             href="/#kontakt"
-            className="px-8 py-4 rounded-full font-semibold text-white bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors inline-flex items-center gap-2"
+            className="px-8 py-4 rounded-full font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
             style={{ color: '#fff' }}
           >
             Porozmawiajmy o Twojej firmie

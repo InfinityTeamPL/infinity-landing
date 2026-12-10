@@ -12,7 +12,7 @@ interface BeamsProps {
 
 export default function Beams({
   className = '',
-  color = '#6366f1',
+  color = '#F37E1C',
   speed = 5,
   density = 15,
 }: BeamsProps) {

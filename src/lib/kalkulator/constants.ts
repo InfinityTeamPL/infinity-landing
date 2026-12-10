@@ -379,7 +379,7 @@ export const PROCESS_CATEGORIES: ProcessCategory[] = [
     salaryRange: { min: 7_500, max: 20_000 },
     overallAutomationRate: 0.50,
     keyMetric: { label: 'MTTR szybciej', value: '-70%' },
-    color: '#6366F1',
+    color: '#F37E1C',
     tasks: [
       {
         id: 'it-monitoring',

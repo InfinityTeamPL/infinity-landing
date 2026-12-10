@@ -32,7 +32,7 @@ export default function ResultsChart({ processes }: ResultsChartProps) {
     <div
       ref={ref}
       className="rounded-2xl p-5 md:p-6"
-      style={{ background: 'rgba(10,22,40,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}
+      style={{ background: 'rgba(20, 16, 14,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}
     >
       <h3 className="text-lg font-bold mb-1" style={{ color: 'var(--fg)' }}>
         Obecne koszty vs. po automatyzacji
@@ -75,7 +75,7 @@ export default function ResultsChart({ processes }: ResultsChartProps) {
                     className="h-full rounded-md transition-all duration-1000 ease-out flex items-center justify-end pr-2"
                     style={{
                       width: `${currentWidth}%`,
-                      backgroundColor: '#7B9BDB',
+                      backgroundColor: '#F37E1C',
                       minWidth: currentWidth > 0 ? '60px' : '0',
                     }}
                   >
@@ -96,7 +96,7 @@ export default function ResultsChart({ processes }: ResultsChartProps) {
                     className="h-full rounded-md transition-all duration-1000 ease-out delay-300 flex items-center justify-end pr-2"
                     style={{
                       width: `${afterWidth}%`,
-                      backgroundColor: '#2E4AAD',
+                      backgroundColor: '#F37E1C',
                       minWidth: afterWidth > 0 ? '60px' : '0',
                     }}
                   >
@@ -111,13 +111,13 @@ export default function ResultsChart({ processes }: ResultsChartProps) {
         })}
       </div>
 
-      <div className="flex items-center gap-4 mt-6 pt-4" style={{ borderTop: '1px solid rgba(123,155,219,0.2)' }}>
+      <div className="flex items-center gap-4 mt-6 pt-4" style={{ borderTop: '1px solid rgba(243, 126, 28,0.2)' }}>
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#7B9BDB' }} />
+          <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#F37E1C' }} />
           <span className="text-xs" style={{ color: 'var(--accent-text)' }}>Obecne koszty</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#2E4AAD' }} />
+          <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: '#F37E1C' }} />
           <span className="text-xs" style={{ color: 'var(--accent-text)' }}>Po automatyzacji AI</span>
         </div>
       </div>

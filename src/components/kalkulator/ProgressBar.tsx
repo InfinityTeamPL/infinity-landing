@@ -22,7 +22,7 @@ export default function ProgressBar({ currentStep, onStepClick }: ProgressBarPro
           className="absolute top-5 left-0 h-0.5 transition-all duration-500 ease-out"
           style={{
             width: `${(currentStep / (STEPS.length - 1)) * 100}%`,
-            backgroundColor: '#4F6AE8',
+            backgroundColor: '#FD2601',
           }}
         />
 
@@ -43,9 +43,9 @@ export default function ProgressBar({ currentStep, onStepClick }: ProgressBarPro
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300"
                 style={{
-                  backgroundColor: isActive || isCompleted ? '#2E4AAD' : 'rgba(10,22,40,0.8)',
-                  color: isActive || isCompleted ? '#fff' : 'rgba(123,155,219,0.5)',
-                  border: isActive || isCompleted ? '2px solid #4F6AE8' : '2px solid rgba(123,155,219,0.15)',
+                  backgroundColor: isActive || isCompleted ? '#F37E1C' : 'rgba(20, 16, 14,0.8)',
+                  color: isActive || isCompleted ? '#fff' : 'rgba(243, 126, 28,0.5)',
+                  border: isActive || isCompleted ? '2px solid #FD2601' : '2px solid rgba(243, 126, 28,0.15)',
                   transform: isActive ? 'scale(1.15)' : 'scale(1)',
                   boxShadow: isActive ? '0 0 20px rgba(79,106,232,0.4)' : 'none',
                 }}
@@ -60,7 +60,7 @@ export default function ProgressBar({ currentStep, onStepClick }: ProgressBarPro
               </div>
               <span
                 className="text-xs font-medium hidden sm:block transition-colors"
-                style={{ color: isActive ? '#7B9BDB' : isCompleted ? '#7B9BDB' : 'rgba(255,255,255,0.3)' }}
+                style={{ color: isActive ? '#F37E1C' : isCompleted ? '#F37E1C' : 'rgba(255,255,255,0.3)' }}
               >
                 {step.label}
               </span>

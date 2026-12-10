@@ -141,7 +141,7 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
                   <li key={i} className="flex gap-4">
                     <span
                       className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm"
-                      style={{ background: '#2E4AAD', color: '#fff' }}
+                      style={{ background: '#F37E1C', color: '#140500' }}
                     >
                       {i + 1}
                     </span>
@@ -206,7 +206,7 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
             <p className="text-white/60 mb-6 max-w-lg mx-auto">{c.ctaSub}</p>
             <Link
               href="/#kontakt"
-              className="px-7 py-3.5 rounded-full font-semibold bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-full font-semibold bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
               style={{ color: '#fff' }}
             >
               Umów bezpłatną konsultację

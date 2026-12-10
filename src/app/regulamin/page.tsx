@@ -1,8 +1,6 @@
 import { Metadata } from 'next';
 import Okruszki from '@/components/Okruszki';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft } from 'lucide-react';
 import Footer from '@/components/Footer';
 import dynamic from 'next/dynamic';
 
@@ -22,22 +20,9 @@ export default function TermsPage() {
       <Okruszki nazwa="Regulamin" sciezka="/regulamin" />
       <Background3D />
 
-      <nav className="relative z-20 bg-transparent">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 md:gap-3">
-            <Image src="/logo.png" alt="Infinity Tech" width={32} height={32} className="object-contain site-logo md:w-[42px] md:h-[42px]" />
-            <span className="text-lg md:text-2xl font-bold text-white">INFINITY TECH</span>
-          </Link>
-          <Link href="/" className="flex items-center gap-2 text-[#7B9BDB] hover:text-white transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Powrót</span>
-          </Link>
-        </div>
-      </nav>
-
       <main id="tresc" tabIndex={-1} className="relative z-10 max-w-4xl mx-auto px-6 py-12 md:py-20">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Regulamin</h1>
-        <p className="text-[#7B9BDB] mb-12">Ostatnia aktualizacja: 13 kwietnia 2026 r.</p>
+        <p className="text-[#A8A29C] mb-12">Ostatnia aktualizacja: 13 kwietnia 2026 r.</p>
 
         <article className="space-y-12 text-white/85 leading-relaxed text-[15px] md:text-base">
 
@@ -47,7 +32,7 @@ export default function TermsPage() {
             <p className="mb-4">
               Niniejszy Regulamin określa zasady i warunki korzystania z serwisu internetowego
               dostępnego pod adresem{' '}
-              <a href="https://www.infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">infinityteam.io</a>{' '}
+              <a href="https://www.infinityteam.io" className="text-[#F37E1C] underline hover:text-white">infinityteam.io</a>{' '}
               (dalej: &bdquo;Serwis&rdquo;). Regulamin stanowi regulamin świadczenia usług drogą
               elektroniczną w rozumieniu art. 8 ustawy z dnia 18 lipca 2002 r. o świadczeniu
               usług drogą elektroniczną (Dz.U. 2002 nr 144, poz. 1204 ze zm.).
@@ -56,10 +41,10 @@ export default function TermsPage() {
               <p className="text-white font-semibold mb-2">Usługodawca:</p>
               <p>Infinity Tech</p>
               <p>ul. Rynek Solny 1 lok. 6, 22-400 Zamość, woj. lubelskie, Polska</p>
-              <p>KRS: <span className="text-[#7B9BDB]">0001236454</span></p>
-              <p>NIP: <span className="text-[#7B9BDB]">9223090619</span></p>
-              <p>REGON: <span className="text-[#7B9BDB]">544554591</span></p>
-              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a></p>
+              <p>KRS: <span className="text-[#A8A29C]">0001236454</span></p>
+              <p>NIP: <span className="text-[#A8A29C]">9223090619</span></p>
+              <p>REGON: <span className="text-[#A8A29C]">544554591</span></p>
+              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a></p>
             </div>
             <p>
               Korzystanie z Serwisu oznacza akceptację niniejszego Regulaminu. Jeśli nie zgadzasz się
@@ -173,7 +158,7 @@ export default function TermsPage() {
               Użytkownik może przesłać zapytanie poprzez formularz kontaktowy, podając swoje imię,
               adres e-mail, numer telefonu (opcjonalnie) oraz treść wiadomości. Wysłanie formularza
               oznacza zapoznanie się z niniejszym Regulaminem oraz{' '}
-              <Link href="/polityka-prywatnosci" className="text-[#7B9BDB] underline hover:text-white">Polityką Prywatności</Link>.
+              <Link href="/polityka-prywatnosci" className="text-[#F37E1C] underline hover:text-white">Polityką Prywatności</Link>.
             </p>
             <p className="mb-4">
               Usługodawca dołoży starań, aby odpowiedzieć na zapytanie w ciągu 3 dni roboczych
@@ -195,7 +180,7 @@ export default function TermsPage() {
             <p>
               Użytkownik może w każdej chwili cofnąć zgodę i zrezygnować z subskrypcji,
               kontaktując się pod adresem{' '}
-              <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a>.
+              <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a>.
               Cofnięcie zgody nie wpływa na zgodność z prawem przetwarzania dokonanego
               przed jej cofnięciem.
             </p>
@@ -204,7 +189,7 @@ export default function TermsPage() {
           {/* 9 */}
           <section>
             <h2 className="text-white text-xl md:text-2xl font-bold mb-4">9. Chat AI (Asystent) — informacja o sztucznej inteligencji</h2>
-            <div className="bg-[#1A2461]/30 rounded-xl p-5 mb-6 border border-[#2E4AAD]/30">
+            <div className="bg-[#FD2601]/30 rounded-xl p-5 mb-6 border border-[#F37E1C]/30">
               <p className="text-white font-semibold mb-2">Informacja wymagana przez Rozporządzenie UE w sprawie sztucznej inteligencji (AI Act), art. 50</p>
               <p className="text-sm">
                 Chat AI dostępny w Serwisie jest systemem sztucznej inteligencji. Rozmawiając z chatbotem,
@@ -282,7 +267,7 @@ export default function TermsPage() {
             <h2 className="text-white text-xl md:text-2xl font-bold mb-4">12. Ochrona danych osobowych</h2>
             <p>
               Zasady przetwarzania danych osobowych Użytkowników opisane są szczegółowo
-              w{' '}<Link href="/polityka-prywatnosci" className="text-[#7B9BDB] underline hover:text-white">Polityce Prywatności</Link>,
+              w{' '}<Link href="/polityka-prywatnosci" className="text-[#F37E1C] underline hover:text-white">Polityce Prywatności</Link>,
               stanowiącej integralną część niniejszego Regulaminu. Korzystając z Serwisu,
               Użytkownik potwierdza zapoznanie się z Polityką Prywatności.
             </p>
@@ -294,7 +279,7 @@ export default function TermsPage() {
             <p className="mb-4">
               Reklamacje dotyczące funkcjonowania Serwisu lub świadczonych usług można zgłaszać
               na adres e-mail:{' '}
-              <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a>.
+              <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a>.
             </p>
             <p className="mb-4">
               Reklamacja powinna zawierać opis problemu, okoliczności jego wystąpienia
@@ -341,10 +326,10 @@ export default function TermsPage() {
             <p>
               Szczegółowe informacje o pozasądowych sposobach rozwiązywania sporów dostępne są
               na stronie Urzędu Ochrony Konkurencji i Konsumentów:{' '}
-              <a href="https://www.uokik.gov.pl" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">uokik.gov.pl</a>.
+              <a href="https://www.uokik.gov.pl" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">uokik.gov.pl</a>.
               Użytkownik może również skorzystać z platformy ODR (Online Dispute Resolution)
               Komisji Europejskiej dostępnej pod adresem:{' '}
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">ec.europa.eu/consumers/odr</a>.
+              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">ec.europa.eu/consumers/odr</a>.
             </p>
           </section>
 
@@ -396,7 +381,7 @@ export default function TermsPage() {
               o kontakt:
             </p>
             <div className="bg-white/5 rounded-xl p-5 border border-white/10 text-sm space-y-1">
-              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a></p>
+              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a></p>
               <p>Adres: ul. Rynek Solny 1 lok. 6, 22-400 Zamość, woj. lubelskie, Polska</p>
             </div>
           </section>

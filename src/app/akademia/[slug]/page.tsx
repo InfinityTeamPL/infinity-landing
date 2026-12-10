@@ -256,7 +256,7 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
           </p>
           <Link
             href="/#kontakt"
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
             style={{ color: '#fff' }}
           >
             Umów bezpłatną konsultację

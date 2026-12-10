@@ -148,7 +148,7 @@ export default function KalkulatorWizard() {
   return (
     /*
       Kreator jest zbudowany z granatowych kart z półprzezroczystym tłem
-      (rgba(10,22,40,·)). Na jasnej stronie te tła kompozytowały się do
+      (rgba(20, 16, 14,·)). Na jasnej stronie te tła kompozytowały się do
       szarości, a tokeny tekstu szły za motywem strony i robiły się ciemne —
       stąd napisy nieczytelne albo wręcz niewidoczne. Klasa dark-scope
       przywraca tu jasną drabinkę tekstu, a własne ciemne tło sprawia, że
@@ -157,7 +157,7 @@ export default function KalkulatorWizard() {
     <div
       ref={containerRef}
       className="dark-scope w-full max-w-7xl mx-auto px-4 md:px-6 py-8 rounded-3xl"
-      style={{ background: '#050B1F' }}
+      style={{ background: '#050505' }}
     >
       <ProgressBar
         currentStep={state.currentStep}
@@ -183,9 +183,9 @@ export default function KalkulatorWizard() {
             onClick={() => goTo(state.currentStep - 1)}
             className="px-6 py-3 rounded-xl text-sm font-semibold transition-all"
             style={{
-              backgroundColor: 'rgba(123,155,219,0.1)',
+              backgroundColor: 'rgba(243, 126, 28,0.1)',
               color: 'var(--fg)',
-              border: '1px solid rgba(123,155,219,0.2)',
+              border: '1px solid rgba(243, 126, 28,0.2)',
             }}
           >
             Wstecz
@@ -211,12 +211,12 @@ export default function KalkulatorWizard() {
             disabled={!canGoNext()}
             className="px-8 py-3 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed"
             style={{
-              backgroundColor: canGoNext() ? '#2E4AAD' : '#ccc',
+              backgroundColor: canGoNext() ? '#F37E1C' : '#ccc',
               /* Kolor idzie za własnym tłem przycisku, nie za motywem strony:
                  biel na granacie daje 7,4:1, ciemny atrament na szarości 10,5:1.
                  var(--fg) dawałby ciemny napis na granacie, czyli 2,16:1. */
-              color: canGoNext() ? '#fff' : '#1D1D1F',
-              boxShadow: canGoNext() ? '0 4px 20px rgba(46,74,173,0.3)' : 'none',
+              color: canGoNext() ? '#fff' : '#140500',
+              boxShadow: canGoNext() ? '0 4px 20px rgba(243, 126, 28,0.3)' : 'none',
             }}
           >
             {state.currentStep === 2 ? 'Oblicz ROI' : 'Dalej'}
