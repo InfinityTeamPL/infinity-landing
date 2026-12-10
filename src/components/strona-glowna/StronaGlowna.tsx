@@ -8,7 +8,7 @@ import { handleMailto } from '@/lib/mailto';
 import Footer from '@/components/Footer';
 import ChatWidget from '@/components/ChatWidget';
 import {
-  AWATARY, CYTATY, FAQ, HERO, KANALY, KIEDY_NIE, KROKI, MENU, OPENCLAW_LICZBY,
+  FAQ, HERO, KANALY, KIEDY_NIE, KROKI, MENU,
   REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
   TERMINAL_START, USLUGI, WYROZNIKI,
 } from './tresc';
@@ -194,7 +194,7 @@ function Realizacje() {
         <h2 id="realizacje-g" className={s.h2}>
           Co zbudowaliśmy
         </h2>
-        <p className={s.opisSekcji}>Dwa własne produkty, wdrożenie u klienta i demo, z którym możesz porozmawiać</p>
+        <p className={s.opisSekcji}>Własne produkty i projekty dla klientów. Większość otworzysz i sprawdzisz sam</p>
       </div>
       <div className={s.moduly}>
         {REALIZACJE.map((r) => (
@@ -263,9 +263,9 @@ function Stos() {
       <div className={s.dwieKolumny}>
         <div>
           <h2 id="stos-g" className={s.h2}>
-            OpenClaw, ElevenLabs i 23+ kanałów komunikacji
+            Na czym budujemy
           </h2>
-          <p className={s.opisSekcji}>Nic z tego nie jest nasze. Nasza jest robota, żeby to zagrało razem</p>
+          <p className={s.opisSekcji}>Dobieramy narzędzie do zadania. Nic z tej listy nie jest nasze, nasza jest robota, żeby to razem działało</p>
         </div>
         <dl className={s.spec}>
           {STOS.map((t) => (
@@ -278,8 +278,8 @@ function Stos() {
       </div>
 
       <div className={s.kanaly}>
-        <h3 className={s.h3}>23+ kanałów komunikacji</h3>
-        <p className={s.modulOpis}>Twój agent AI działa tam, gdzie Ty i Twoi klienci</p>
+        <h3 className={s.h3}>Kanały, w których odpisze agent</h3>
+        <p className={s.modulOpis}>Najczęściej WhatsApp i telefon, ale nie tylko</p>
         <ul className={s.kanalyLista} aria-label="Przykładowe kanały">
           {KANALY.map((k) => (
             <li key={k.name} className={s.srOnly}>
@@ -304,86 +304,6 @@ function Stos() {
   );
 }
 
-function OpenClaw({ ograniczony }: { ograniczony: boolean }) {
-  const [aktywny, setAktywny] = useState(0);
-  const [wstrzymany, setWstrzymany] = useState(false);
-
-  useEffect(() => {
-    if (ograniczony || wstrzymany) return;
-    const t = setInterval(() => setAktywny((p) => (p + 1) % CYTATY.length), 6000);
-    return () => clearInterval(t);
-  }, [ograniczony, wstrzymany]);
-
-  const c = CYTATY[aktywny];
-  const inicjaly = c.autor.split(' ').map((w) => w[0]).join('').slice(0, 2);
-
-  return (
-    <section className={s.sekcja} aria-labelledby="openclaw-g">
-      <div className={s.naglowekSekcji}>
-        <h2 id="openclaw-g" className={s.h2}>
-          Stoimy na cudzej robocie i mówimy o tym wprost
-        </h2>
-        <p className={s.opisSekcji}>Jedna z tych technologii to OpenClaw. Od weekendowego projektu do #1 na GitHubie w 60 dni</p>
-      </div>
-
-      <dl className={s.liczby}>
-        {OPENCLAW_LICZBY.map((l) => (
-          <div key={l.opis} className={s.liczba}>
-            <dt className={s.mono}>{l.opis}</dt>
-            <dd>{l.wartosc}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div
-        className={s.cytat}
-        onMouseEnter={() => setWstrzymany(true)}
-        onMouseLeave={() => setWstrzymany(false)}
-        onFocus={() => setWstrzymany(true)}
-        onBlur={() => setWstrzymany(false)}
-      >
-        <figure key={aktywny} className={s.cytatTresc} aria-live="polite">
-          <blockquote>
-            <p>„{c.cytat}”</p>
-          </blockquote>
-          <figcaption className={s.cytatAutor}>
-            {AWATARY[c.autor] ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={AWATARY[c.autor]} alt="" width={44} height={44} className={s.awatar} />
-            ) : (
-              <span className={s.awatarInicjaly} aria-hidden="true">
-                {inicjaly}
-              </span>
-            )}
-            <span>
-              <strong>{c.autor}</strong>
-              <span className={s.mono}>{c.rola}</span>
-            </span>
-          </figcaption>
-        </figure>
-        <div className={s.kropki}>
-          {CYTATY.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setAktywny(i)}
-              aria-label={`Pokaż cytat ${i + 1} z ${CYTATY.length}`}
-              aria-current={aktywny === i ? 'true' : undefined}
-              className={s.kropka}
-            />
-          ))}
-        </div>
-      </div>
-
-      <p className={s.przypis}>
-        Budujemy na OpenClaw, ale nie jesteśmy jego oficjalnym partnerem i nie mamy z tym projektem żadnej umowy. Używamy go
-        obok ElevenLabs i modeli językowych, bo jest otwarty i kod zostaje po stronie klienta. Dobieramy technologię do
-        zadania, nie odwrotnie.
-      </p>
-    </section>
-  );
-}
-
 function Silnik({ ograniczony }: { ograniczony: boolean }) {
   return (
     <section className={s.silnik} aria-labelledby="silnik-g">
@@ -397,8 +317,8 @@ function Silnik({ ograniczony }: { ograniczony: boolean }) {
             Jak działają nasi agenci
           </h2>
           <p className={s.opisSekcji}>
-            Pod spodem siedzą model językowy, silnik głosowy i otwarty framework agentowy. Nasza robota polega na tym, żeby
-            to trzymało się kupy: agent ma pamiętać kontekst rozmowy, sięgać do Twoich danych i wiedzieć, kiedy przestać
+            Pod spodem siedzą model językowy, silnik głosowy i Twoje dane. Nasza robota polega na tym, żeby
+            to trzymało się kupy: agent ma pamiętać kontekst rozmowy, sięgać do właściwych dokumentów i wiedzieć, kiedy przestać
             i oddać sprawę człowiekowi.
           </p>
           <ul className={s.cechy}>
@@ -417,7 +337,7 @@ function Silnik({ ograniczony }: { ograniczony: boolean }) {
               </p>
             ))}
             <div className={s.terminalRozmowa}>
-              <p className={s.terminalNaglowek}>Przebieg rozmowy · demo PKS Gryfice</p>
+              <p className={s.terminalNaglowek}>Przebieg rozmowy · demo infolinii przewoźnika</p>
               {TERMINAL_ROZMOWA.map((r, i) => (
                 <p key={i} className={r.przygaszony ? s.przygaszony : undefined}>
                   <span className={s.kto}>{r.kto} ›</span> {r.tekst}
@@ -723,7 +643,6 @@ export default function StronaGlowna({ fontClass }: { fontClass: string }) {
           <ONas />
         </div>
         <Stos />
-        <OpenClaw ograniczony={ograniczony} />
         <Silnik ograniczony={ograniczony} />
         <Roi />
         <div id="wspolpraca">
