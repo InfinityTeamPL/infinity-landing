@@ -61,6 +61,12 @@ export const USLUGI = [
     href: '/uslugi/automatyzacja-procesow-ai',
   },
   {
+    tytul: 'Systemy wieloagentowe',
+    etykieta: 'Multi-agent',
+    opis: 'Jeden agent odbiera zgłoszenie, drugi szuka w dokumentach, trzeci liczy, czwarty pisze odpowiedź albo zakłada sprawę w CRM. Nad nimi koordynator, który dzieli pracę i sprawdza wynik, zanim cokolwiek wyjdzie do klienta. Tak da się zautomatyzować cały proces, a nie jedną rozmowę. Każdy agent ma tylko te uprawnienia, których potrzebuje, a każdy krok zostaje w logu.',
+    href: '/uslugi/automatyzacja-procesow-ai',
+  },
+  {
     tytul: 'Aplikacje na miarę',
     etykieta: 'Web · mobile · desktop',
     opis: 'Czasem gotowe narzędzie nie pasuje i trzeba napisać własne. Robimy panele analityczne w przeglądarce, aplikacje mobilne na iOS i Androida (React Native, Expo), aplikacje desktopowe (Electron) i integracje z Waszymi systemami, w tym płatności przez Stripe. AI wchodzi tam, gdzie ma sens, a nie wszędzie.',
@@ -83,6 +89,24 @@ export const SKROTY = [
   { label: 'Voicebot dla hotelu', href: '/branze/voicebot-dla-hotelu' },
   { label: 'Wszystkie branże', href: '/branze' },
   { label: 'Akademia Głosowa: bezpłatny kurs', href: '/akademia' },
+];
+
+// Zastosowania AI, o które firmy pytają najczęściej (frazy z wyszukiwarki
+// i raportów o wdrożeniach AI w Polsce, 2026). Wszystko z tej listy
+// da się zbudować z klocków, które mamy już na produkcji.
+export const ZASTOSOWANIA = [
+  { tytul: 'Obsługa klienta 24/7', tresc: 'Chatbot i voicebot odpowiadają na powtarzalne pytania, umawiają wizyty, przyjmują reklamacje. Trudniejsze sprawy trafiają do człowieka razem z całą historią rozmowy.' },
+  { tytul: 'Faktury, KSeF i księgowość', tresc: 'Odczyt faktur i paragonów, dopasowanie płatności, przypomnienia o zaległościach, paczki przelewów do banku. Księgowa sprawdza wyjątki, a nie każdy dokument.' },
+  { tytul: 'Obieg dokumentów i OCR', tresc: 'Umowy, wnioski, skany i maile czytane automatycznie. Agent wyciąga dane do systemu, nadaje kategorię i kieruje do właściwej osoby.' },
+  { tytul: 'Sprzedaż i CRM', tresc: 'Kwalifikacja leadów, szkice ofert, notatki po rozmowie wpisane do CRM, follow-up wysłany na czas. Handlowiec dostaje gotową listę, do kogo zadzwonić.' },
+  { tytul: 'Asystent wiedzy dla zespołu', tresc: 'Pytanie na Slacku albo w Teams i odpowiedź z Waszych procedur, instrukcji i umów, ze wskazaniem dokumentu. Nowa osoba nie musi pytać wszystkich o wszystko.' },
+  { tytul: 'Raporty i analiza danych', tresc: 'Excel, eksport z ERP albo baza danych zamienione w raport, który sam się odświeża. Pytanie zadajesz po polsku, a liczby liczy program, nie model.' },
+  { tytul: 'HR, kadry i rekrutacja', tresc: 'Selekcja CV, umawianie rozmów, onboarding, pytania z prawa pracy, dokumenty kadrowe i terminy ZUS. Na tym działa nasza Janina.' },
+  { tytul: 'Poczta i zgłoszenia', tresc: 'Agent czyta skrzynkę, streszcza maile, odpowiada na proste, zakłada zgłoszenia w helpdesku i pilnuje, żeby nic nie przeleżało tygodnia.' },
+  { tytul: 'Spotkania i notatki', tresc: 'Transkrypcja rozmów i spotkań, podsumowanie, lista zadań z nazwiskami i terminami, wysłana do uczestników albo wpisana do narzędzia.' },
+  { tytul: 'Marketing i treści', tresc: 'Opisy produktów, posty, newslettery i artykuły w Waszym stylu, a do tego widoczność w wyszukiwarkach i w odpowiedziach ChatGPT czy Perplexity.' },
+  { tytul: 'Integracje i API', tresc: 'Agent łączy się z ERP, CRM, sklepem, bankiem, kalendarzem albo własną bazą przez API lub MCP. Bez przepisywania danych między systemami.' },
+  { tytul: 'AI u Was, nie w chmurze', tresc: 'Dla danych, które nie mogą wyjść z firmy: lokalny model (Bielik, Llama) na Waszym serwerze albo komputerze, z tymi samymi agentami na wierzchu.' },
 ];
 
 export const REALIZACJE = [
@@ -125,7 +149,7 @@ export const REALIZACJE = [
   {
     sektor: 'Platforma · ClawLabs',
     tytul: 'Własny agent AI w chmurze UE',
-    opis: 'Platforma na otwartym silniku OpenClaw, żeby nikt nie musiał sam stawiać serwera i Dockera. Każdy agent dostaje osobną maszynę w UE, odpisuje w jednym z 13 kanałów, od WhatsAppa po Slacka i Teams, i działa na wybranym modelu (Claude, GPT, Gemini, MiniMax) albo na Waszym kluczu API. Rozliczenie przez Stripe, za zużycie albo w kredytach. Jest też wersja na komputer z polskim modelem Bielik uruchamianym lokalnie.',
+    opis: 'Platforma na otwartym silniku OpenClaw, żeby nikt nie musiał sam stawiać serwera i Dockera. Każdy agent dostaje osobną maszynę w UE, odpisuje w jednym z 13 kanałów, od WhatsAppa po Slacka i Teams, i działa na jednym z ponad 35 modeli (Claude, GPT, Gemini, MiniMax i kolejne) albo na Waszym kluczu API. Rozliczenie przez Stripe, za zużycie albo w kredytach. Jest też wersja na komputer z polskim modelem Bielik uruchamianym lokalnie.',
     tagi: ['OpenClaw', '13 kanałów', 'Hosting w UE'],
     link: 'https://clawlabs.pro',
     linkEtykieta: 'Odwiedź clawlabs.pro',
@@ -193,7 +217,8 @@ export const KANALY: { name: string; path: string }[] = [
 
 export const SILNIK_CECHY = [
   'Telefon, WhatsApp i czat na stronie, całą dobę',
-  'Modele Claude, GPT i Gemini, dobierane do zadania i kosztu',
+  'Ponad 35 modeli (Claude, GPT, Gemini i inne), dobieranych do zadania i kosztu',
+  'Kilku agentów w jednym procesie: każdy robi swoje, a koordynator pilnuje całości',
   'Głos po polsku (ElevenLabs), godziny czytane słownie',
   'Odpowiedzi z Twojej bazy wiedzy, ze wskazaniem źródła',
   'Przekazanie rozmowy człowiekowi, gdy agent nie ma pewności',
