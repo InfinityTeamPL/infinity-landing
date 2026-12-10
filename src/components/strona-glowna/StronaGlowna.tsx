@@ -550,7 +550,7 @@ function Kontakt() {
             <div>
               <dt>Telefon</dt>
               <dd>
-                <a href="tel:+48735170957">+48 735 170 957</a>
+                <a href="tel:+48735170951">+48 735 170 951</a>
               </dd>
             </div>
             <div>

@@ -81,7 +81,7 @@ const organizationJsonLd = {
   url: 'https://www.infinityteam.io',
   logo: 'https://www.infinityteam.io/logo.png',
   email: 'contact@infinityteam.io',
-  telephone: '+48 735 170 957',
+  telephone: '+48 735 170 951',
   description:
     'Budujemy agentów AI, głosowych (voice AI) i tekstowych, oraz automatyzacje procesów dla firm. Obsługa klienta 24/7, kadry, sprzedaż, integracja z 23+ kanałami, hosting w Polsce.',
   address: {
@@ -112,7 +112,7 @@ const organizationJsonLd = {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: 'contact@infinityteam.io',
-    telephone: '+48 735 170 957',
+    telephone: '+48 735 170 951',
     availableLanguage: ['pl', 'en'],
     areaServed: 'PL',
   },
