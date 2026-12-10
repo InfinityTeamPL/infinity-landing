@@ -8,7 +8,7 @@ import "./reel.css";
 const assets = "/projekty-reel";
 const projects = [
   ["invopay", "InvoPay.pl"], ["requests", "Zleć Mi To"], ["cloud", "ClawLabs"],
-  ["agri", "AgriClaw"], ["jasiel", "PGZK-Jasiel"], ["wave", "Asystenci głosowi"], ["hr", "Superkadrowa.pl"],
+  ["agri", "AgriClaw"], ["jasiel", "Transport"], ["wave", "Asystenci głosowi"], ["hr", "Superkadrowa.pl"],
 ];
 
 // Reel projektów przeniesiony z aisoftware-landing (te same sceny i animacje),
@@ -48,12 +48,12 @@ export default function ReelProjektow() {
           <div className="scene recorded-app agri-video" data-scene="agri" hidden>
             <div className="video-layout">
               <video muted playsInline preload="none" src={`${assets}/agriclaw-film.mp4`} poster={`${assets}/agriclaw-film-poster.webp`} />
-              <div className="video-caption"><span>AgriClaw / film produktu</span><strong>Cyfrowy agronom na WhatsApp.</strong></div>
+              <div className="video-caption"><span>AgriClaw / film produktu</span><strong>Cyfrowy agronom w telefonie.</strong></div>
             </div>
           </div>
           <div className="scene transport" data-scene="jasiel" hidden>
             <div className="scene-content">
-              <div className="scene-heading"><span>PGZK-Jasiel / transport</span><strong>Tankowanie poza normą.</strong></div>
+              <div className="scene-heading"><span>Demo dla przewoźników / transport</span><strong>Tankowanie poza normą.</strong></div>
               <div className="transport-layout">
                 <div className="fuel">
                   <header>Kontrola tankowania</header>

@@ -154,7 +154,7 @@ function Uslugi() {
         <h2 id="uslugi-g" className={s.h2}>
           Co robimy
         </h2>
-        <p className={s.opisSekcji}>Agenci głosowi, chatboty i automatyzacja procesów dla firm</p>
+        <p className={s.opisSekcji}>Agenci głosowi i wielokanałowi, automatyzacja dokumentów i aplikacje na miarę</p>
       </div>
       <ul className={s.uslugiLista}>
         {USLUGI.map((u) => (
