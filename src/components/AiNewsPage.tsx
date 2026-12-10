@@ -135,7 +135,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
   if (!news.length) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <p className="text-[#7B9BDB] text-lg">Brak newsów do wyświetlenia. Spróbuj ponownie później.</p>
+        <p className="text-[#A8A29C] text-lg">Brak newsów do wyświetlenia. Spróbuj ponownie później.</p>
       </div>
     );
   }
@@ -196,10 +196,10 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                 href={heroItem.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-[2] backdrop-blur-2xl p-5 md:p-8 rounded-2xl border border-[#7B9BDB]/20 relative overflow-hidden group shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#4F6AE8]/50 hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-500"
+                className="flex-[2] backdrop-blur-2xl p-5 md:p-8 rounded-2xl border border-[#F37E1C]/20 relative overflow-hidden group shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#FD2601]/50 hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-500"
                 style={{ background: 'var(--surface-1)' }}
               >
-                <div className="absolute top-0 right-0 w-40 h-40 bg-[#4F6AE8]/10 rounded-full blur-3xl" />
+                <div className="absolute top-0 right-0 w-40 h-40 bg-[#FD2601]/10 rounded-full blur-3xl" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-4">
                     <span
@@ -213,7 +213,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                       {React.createElement(getMeta(heroItem.source).Icon, { className: 'w-3 h-3' })}
                       {getMeta(heroItem.source).label}
                     </span>
-                    <span className="text-[#4F6AE8] text-xs">
+                    <span className="text-[#FD2601] text-xs">
                       {new Date(heroItem.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}
                     </span>
                   </div>
@@ -223,7 +223,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                   <p className="text-sm md:text-base leading-relaxed mb-4 md:mb-6 max-w-2xl" style={{ color: 'var(--fg-70)' }}>
                     {heroItem.excerpt}
                   </p>
-                  <span className="text-[#4F6AE8] text-sm font-medium group-hover:text-white transition-colors">
+                  <span className="text-[#FD2601] text-sm font-medium group-hover:text-white transition-colors">
                     Czytaj oryginał →
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                     <button
                       key={i}
                       onClick={(e) => { e.preventDefault(); setHeroIndex(i); }}
-                      className={`h-1 rounded-full transition-all ${i === heroIndex ? 'w-5 bg-[#4F6AE8]' : 'w-2 bg-[#2E4AAD]'}`}
+                      className={`h-1 rounded-full transition-all ${i === heroIndex ? 'w-5 bg-[#FD2601]' : 'w-2 bg-[#F37E1C]'}`}
                     />
                   ))}
                 </div>
@@ -249,7 +249,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 backdrop-blur-xl p-5 rounded-xl border border-[#7B9BDB]/20 hover:border-[#4F6AE8]/50 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25)] hover:-translate-y-1 transition-all duration-400 group flex flex-col justify-between"
+                      className="flex-1 backdrop-blur-xl p-5 rounded-xl border border-[#F37E1C]/20 hover:border-[#FD2601]/50 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25)] hover:-translate-y-1 transition-all duration-400 group flex flex-col justify-between"
                       style={{ background: 'var(--surface-1)' }}
                     >
                       <div>
@@ -260,16 +260,16 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                           >
                             {meta.label}
                           </span>
-                          <span className="text-[#2E4AAD] text-[10px]">
+                          <span className="text-[#F37E1C] text-[10px]">
                             {new Date(item.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}
                           </span>
                         </div>
                         <h3 className="text-sm font-bold text-white leading-snug mb-2 group-hover:text-[color:var(--fg-80)] transition-colors line-clamp-2">
                           {item.title}
                         </h3>
-                        <p className="text-xs text-[#7B9BDB] leading-relaxed line-clamp-3">{item.excerpt}</p>
+                        <p className="text-xs text-[#A8A29C] leading-relaxed line-clamp-3">{item.excerpt}</p>
                       </div>
-                      <span className="text-[#4F6AE8] text-xs mt-3 group-hover:text-white transition-colors">Czytaj →</span>
+                      <span className="text-[#FD2601] text-xs mt-3 group-hover:text-white transition-colors">Czytaj →</span>
                     </a>
                   );
                 })}
@@ -283,13 +283,13 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
       <div className="border-y py-3 md:py-4 px-4 md:px-6" style={{ borderColor: 'var(--border-soft)' }}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center justify-between">
           <div className="relative w-full md:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7B9BDB]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A8A29C]" />
             <input
               type="text"
               placeholder="Szukaj newsów..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#2E4AAD]/40 text-white text-sm placeholder-[#7B9BDB] focus:border-[#4F6AE8] focus:ring-1 focus:ring-[#4F6AE8] outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#F37E1C]/40 text-white text-sm placeholder-[#F37E1C] focus:border-[#FD2601] focus:ring-1 focus:ring-[#FD2601] outline-none transition-all"
               style={{ background: 'var(--surface-2)' }}
             />
           </div>
@@ -300,8 +300,8 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                 onClick={() => setActiveFilter(filter)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                   activeFilter === filter
-                    ? 'bg-[#2E4AAD] text-white shadow-lg shadow-[#2E4AAD]/30'
-                    : 'bg-[color:var(--surface-2)] border border-[#2E4AAD]/40 hover:bg-[#1A2461] hover:border-[#4F6AE8]'
+                    ? 'bg-[#F37E1C] text-white shadow-lg shadow-[#F37E1C]/30'
+                    : 'bg-[color:var(--surface-2)] border border-[#F37E1C]/40 hover:bg-[#FD2601] hover:border-[#FD2601]'
                 }`}
                 style={activeFilter === filter ? {} : { color: filter === 'Wszystkie' ? 'var(--fg-80)' : getMeta(filter).color ?? 'var(--fg-80)' }}
               >
@@ -319,9 +319,9 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
           {/* Grid */}
           <div className="xl:w-3/4">
             <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 flex items-center gap-2 text-white">
-              <Tag className="w-6 h-6 text-[#7B9BDB]" />
+              <Tag className="w-6 h-6 text-[#A8A29C]" />
               {activeFilter === 'Wszystkie' ? 'Wszystkie newsy' : getMeta(activeFilter).label ?? activeFilter}
-              <span className="text-sm font-normal text-[#7B9BDB]">({filtered.length})</span>
+              <span className="text-sm font-normal text-[#A8A29C]">({filtered.length})</span>
             </h2>
 
             {visibleItems.length > 0 ? (
@@ -332,12 +332,12 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                     const Icon = meta.Icon;
                     return (
                       <FadeIn key={item.id} delay={index * 0.03}>
-                        <GlareHover glareColor="#4F6AE8" glareOpacity={0.12} glareAngle={-30} glareSize={300} transitionDuration={800} className="rounded-2xl h-full">
+                        <GlareHover glareColor="#FD2601" glareOpacity={0.12} glareAngle={-30} glareSize={300} transitionDuration={800} className="rounded-2xl h-full">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group relative flex flex-col h-full rounded-2xl backdrop-blur-xl border border-[#7B9BDB]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#4F6AE8]/50 hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-400 overflow-hidden"
+                          className="group relative flex flex-col h-full rounded-2xl backdrop-blur-xl border border-[#F37E1C]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#FD2601]/50 hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-400 overflow-hidden"
                           style={{ background: 'var(--surface-1)' }}
                         >
                           {/* Cover image or placeholder graphic */}
@@ -348,7 +348,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                               loading="lazy"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F2E]/60 via-transparent to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/60 via-transparent to-transparent" />
                             <div className="absolute top-3 left-3 flex items-center gap-2">
                               <span
                                 className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full backdrop-blur-sm"
@@ -358,16 +358,16 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                                 {meta.label}
                               </span>
                             </div>
-                            <ExternalLink className="absolute top-3 right-3 w-3.5 h-3.5 text-[#7B9BDB] opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <ExternalLink className="absolute top-3 right-3 w-3.5 h-3.5 text-[#F37E1C] opacity-0 group-hover:opacity-100 transition-opacity" />
                           </div>
                           <div className="p-5 flex flex-col flex-1">
                             <h3 className="text-sm font-bold text-white mb-2 line-clamp-2 group-hover:text-[color:var(--fg-80)] transition-colors">
                               {item.title}
                             </h3>
-                            <p className="text-xs text-[#7B9BDB] leading-relaxed line-clamp-3 flex-1">
+                            <p className="text-xs text-[#A8A29C] leading-relaxed line-clamp-3 flex-1">
                               {item.excerpt}
                             </p>
-                            <p className="text-[10px] text-[#2E4AAD] mt-3 pt-3 border-t border-[#2E4AAD]/25">
+                            <p className="text-[10px] text-[#F37E1C] mt-3 pt-3 border-t border-[#F37E1C]/25">
                               {new Date(item.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' })}
                             </p>
                           </div>
@@ -382,7 +382,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                   <div className="text-center mt-6 md:mt-8">
                     <button
                       onClick={() => setShowAll(true)}
-                      className="dark-scope inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#2E4AAD] to-[#4F6AE8] text-white w-full md:w-auto px-8 py-3 rounded-full text-sm font-bold hover:shadow-lg hover:shadow-[#2E4AAD]/40 transition-all"
+                      className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#F37E1C] to-[#FD2601] text-[#140500] w-full md:w-auto px-8 py-3 rounded-full text-sm font-bold hover:shadow-lg hover:shadow-[#F37E1C]/40 transition-all"
                     >
                       Pokaż więcej newsów <ChevronDown className="w-4 h-4" />
                     </button>
@@ -390,11 +390,11 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                 )}
               </>
             ) : (
-              <div className="text-center py-16 rounded-2xl border border-[#2E4AAD]/30" style={{ background: 'rgba(var(--ink-rgb), 0.04)' }}>
-                <p className="text-[#7B9BDB] text-lg">Nie znaleziono newsów spełniających kryteria.</p>
+              <div className="text-center py-16 rounded-2xl border border-[#F37E1C]/30" style={{ background: 'rgba(var(--ink-rgb), 0.04)' }}>
+                <p className="text-[#A8A29C] text-lg">Nie znaleziono newsów spełniających kryteria.</p>
                 <button
                   onClick={() => { setActiveFilter('Wszystkie'); setSearchQuery(''); }}
-                  className="mt-4 text-[#4F6AE8] font-medium hover:underline"
+                  className="mt-4 text-[#FD2601] font-medium hover:underline"
                 >
                   Wyczyść filtry
                 </button>
@@ -406,9 +406,9 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
           <div className="xl:w-1/4 flex flex-col gap-4 md:gap-6">
 
             {/* Popularne */}
-            <div className="w-full h-fit backdrop-blur-xl rounded-2xl p-5 border border-[#7B9BDB]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)]" style={{ background: 'var(--surface-1)' }}>
-              <div className="flex items-center gap-2 mb-3 pb-3 border-b border-[#2E4AAD]/25">
-                <div className="dark-scope w-7 h-7 rounded-md bg-gradient-to-br from-[#2E4AAD] to-[#4F6AE8] flex items-center justify-center">
+            <div className="w-full h-fit backdrop-blur-xl rounded-2xl p-5 border border-[#F37E1C]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)]" style={{ background: 'var(--surface-1)' }}>
+              <div className="flex items-center gap-2 mb-3 pb-3 border-b border-[#F37E1C]/25">
+                <div className="dark-scope w-7 h-7 rounded-md bg-gradient-to-br from-[#F37E1C] to-[#FD2601] flex items-center justify-center">
                   <TrendingUp className="w-3.5 h-3.5 text-white" />
                 </div>
                 <h3 className="font-bold text-white text-sm">Popularne</h3>
@@ -416,12 +416,12 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
               <div className="space-y-2.5">
                 {popularItems.map((item, i) => (
                   <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className="flex gap-2.5 group items-start">
-                    <span className="text-[#2E4AAD] font-bold text-xs mt-0.5 w-4 flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-[#F37E1C] font-bold text-xs mt-0.5 w-4 flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-[11px] text-[#D6E4FF] group-hover:text-white transition-colors line-clamp-2 leading-snug">
+                      <h4 className="font-medium text-[11px] text-[#F7F1EA] group-hover:text-white transition-colors line-clamp-2 leading-snug">
                         {item.title}
                       </h4>
-                      <p className="text-[9px] text-[#7B9BDB] mt-0.5">{getMeta(item.source).label}</p>
+                      <p className="text-[9px] text-[#A8A29C] mt-0.5">{getMeta(item.source).label}</p>
                     </div>
                   </a>
                 ))}
@@ -429,12 +429,12 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
             </div>
 
             {/* Newsletter */}
-            <div className="w-full h-fit backdrop-blur-xl rounded-2xl p-6 border border-[#7B9BDB]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] text-white" style={{ background: 'var(--surface-1)' }}>
-              <div className="w-10 h-10 rounded-lg bg-[#2E4AAD]/40 flex items-center justify-center mb-3">
-                <Mail className="w-5 h-5 text-[#7B9BDB]" />
+            <div className="w-full h-fit backdrop-blur-xl rounded-2xl p-6 border border-[#F37E1C]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] text-white" style={{ background: 'var(--surface-1)' }}>
+              <div className="w-10 h-10 rounded-lg bg-[#F37E1C]/40 flex items-center justify-center mb-3">
+                <Mail className="w-5 h-5 text-[#A8A29C]" />
               </div>
               <h3 className="text-lg font-bold mb-1">Newsletter</h3>
-              <p className="text-[#7B9BDB] text-xs mb-5">Bądź na bieżąco z nowinkami AI. Zero spamu.</p>
+              <p className="text-[#A8A29C] text-xs mb-5">Bądź na bieżąco z nowinkami AI. Zero spamu.</p>
               {emailStatus === 'sent' ? (
                 <p className="text-green-400 text-sm font-medium">Zapisano! Sprawdź email.</p>
               ) : (
@@ -444,12 +444,12 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                     placeholder="Twój adres email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#0B0F2E]/60 border border-[#2E4AAD]/40 text-white text-sm placeholder-[#7B9BDB] focus:outline-none focus:border-[#4F6AE8] transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#050505]/60 border border-[#F37E1C]/40 text-white text-sm placeholder-[#F37E1C] focus:outline-none focus:border-[#FD2601] transition-colors"
                   />
                   <button
                     onClick={handleNewsletter}
                     disabled={emailStatus === 'sending' || !newsletterConsent}
-                    className="w-full py-2.5 bg-[#2E4AAD] hover:bg-[#4F6AE8] disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors"
+                    className="w-full py-2.5 bg-[#F37E1C] hover:bg-[#FD2601] disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors"
                   >
                     {emailStatus === 'sending' ? 'Wysyłanie...' : 'Zapisz się'}
                   </button>
@@ -458,11 +458,11 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                       type="checkbox"
                       checked={newsletterConsent}
                       onChange={e => setNewsletterConsent(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded border-[#2E4AAD] bg-[#0B0F2E]/60 accent-[#4F6AE8] flex-shrink-0"
+                      className="mt-0.5 w-4 h-4 rounded border-[#F37E1C] bg-[#050505]/60 accent-[#FD2601] flex-shrink-0"
                     />
-                    <span className="text-[10px] text-[#7B9BDB] leading-snug">
+                    <span className="text-[10px] text-[#A8A29C] leading-snug">
                       Wyrażam zgodę na otrzymywanie informacji handlowych drogą elektroniczną od Infinity Tech. Zapoznałem/am się z{' '}
-                      <a href="/polityka-prywatnosci" className="text-[#4F6AE8] hover:underline">Polityką Prywatności</a>.
+                      <a href="/polityka-prywatnosci" className="text-[#FD2601] hover:underline">Polityką Prywatności</a>.
                     </span>
                   </label>
                   {emailStatus === 'error' && <p className="text-red-400 text-xs">Błąd. Spróbuj ponownie.</p>}
@@ -471,18 +471,18 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
             </div>
 
             {/* Obserwuj nas */}
-            <div className="w-full h-fit backdrop-blur-xl rounded-2xl p-6 border border-[#7B9BDB]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] text-white text-center" style={{ background: 'var(--surface-1)' }}>
+            <div className="w-full h-fit backdrop-blur-xl rounded-2xl p-6 border border-[#F37E1C]/20 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] text-white text-center" style={{ background: 'var(--surface-1)' }}>
               <h3 className="font-bold text-sm mb-1">Bądźmy w kontakcie</h3>
-              <p className="text-[#7B9BDB] text-xs mb-4">Obserwuj nas lub napisz</p>
+              <p className="text-[#A8A29C] text-xs mb-4">Obserwuj nas lub napisz</p>
               <div className="flex justify-center gap-3">
-                <a href="https://www.linkedin.com/company/infinitytechgroup/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#0B0F2E]/60 border border-[#2E4AAD]/40 flex items-center justify-center hover:border-[#4F6AE8] hover:bg-[#2E4AAD]/20 transition-all">
-                  <Linkedin className="w-4 h-4 text-[#7B9BDB]" />
+                <a href="https://www.linkedin.com/company/infinitytechgroup/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
+                  <Linkedin className="w-4 h-4 text-[#A8A29C]" />
                 </a>
-                <a href="https://x.com/InfinityTech_PL" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#0B0F2E]/60 border border-[#2E4AAD]/40 flex items-center justify-center hover:border-[#4F6AE8] hover:bg-[#2E4AAD]/20 transition-all">
-                  <XIcon className="w-4 h-4 text-[#7B9BDB]" />
+                <a href="https://x.com/InfinityTech_PL" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
+                  <XIcon className="w-4 h-4 text-[#A8A29C]" />
                 </a>
-                <a href="mailto:contact@infinityteam.io" onClick={handleMailto} className="w-10 h-10 rounded-full bg-[#0B0F2E]/60 border border-[#2E4AAD]/40 flex items-center justify-center hover:border-[#4F6AE8] hover:bg-[#2E4AAD]/20 transition-all">
-                  <Mail className="w-4 h-4 text-[#7B9BDB]" />
+                <a href="mailto:contact@infinityteam.io" onClick={handleMailto} className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
+                  <Mail className="w-4 h-4 text-[#A8A29C]" />
                 </a>
               </div>
             </div>

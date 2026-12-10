@@ -51,7 +51,7 @@ export default function ResultsDashboard({ results, companyProfile }: ResultsDas
       {/* Redukcja błędów */}
       <div
         className="rounded-2xl p-5 md:p-6"
-        style={{ background: 'rgba(10,22,40,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}
+        style={{ background: 'rgba(20, 16, 14,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}
       >
         <h3 className="text-lg font-bold mb-2" style={{ color: 'var(--fg)' }}>
           Redukcja błędów dzięki AI
@@ -121,14 +121,14 @@ export default function ResultsDashboard({ results, companyProfile }: ResultsDas
       <div
         className="rounded-2xl p-6 relative overflow-hidden"
         style={{
-          background: 'linear-gradient(135deg, rgba(46,74,173,0.05), rgba(46,74,173,0.12))',
-          border: '2px solid rgba(46,74,173,0.2)',
+          background: 'linear-gradient(135deg, rgba(243, 126, 28,0.05), rgba(243, 126, 28,0.12))',
+          border: '2px solid rgba(243, 126, 28,0.2)',
         }}
       >
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
           <div
             className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-            style={{ backgroundColor: 'rgba(46,74,173,0.15)' }}
+            style={{ backgroundColor: 'rgba(243, 126, 28,0.15)' }}
           >
             <Shield className="w-6 h-6" style={{ color: 'var(--accent-text)' }} />
           </div>
@@ -161,7 +161,7 @@ export default function ResultsDashboard({ results, companyProfile }: ResultsDas
       {/* Zastrzeżenia do liczb */}
       <div
         className="rounded-2xl p-5 md:p-6 space-y-4"
-        style={{ background: 'rgba(10,22,40,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}
+        style={{ background: 'rgba(20, 16, 14,0.6)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.06)' }}
       >
         <h3 className="text-lg font-bold" style={{ color: 'var(--fg)' }}>
           Zanim potraktujesz to jako budżet
@@ -207,7 +207,7 @@ export default function ResultsDashboard({ results, companyProfile }: ResultsDas
       <div
         className="dark-scope rounded-2xl p-6 md:p-8 text-center"
         style={{
-          background: 'linear-gradient(135deg, #0B0F2E 0%, #1A2461 100%)',
+          background: 'linear-gradient(135deg, #050505 0%, #FD2601 100%)',
         }}
       >
         <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
@@ -226,9 +226,9 @@ export default function ResultsDashboard({ results, companyProfile }: ResultsDas
             href="/#kontakt"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-xl text-sm font-bold transition-all hover:scale-105"
             style={{
-              backgroundColor: '#2E4AAD',
+              backgroundColor: '#F37E1C',
               color: 'var(--fg)',
-              boxShadow: '0 4px 20px rgba(46,74,173,0.3)',
+              boxShadow: '0 4px 20px rgba(243, 126, 28,0.3)',
             }}
           >
             Umów bezpłatną konsultację

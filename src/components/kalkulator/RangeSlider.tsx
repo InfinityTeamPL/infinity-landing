@@ -41,8 +41,8 @@ export default function RangeSlider({
           onChange={(e) => onChange(Number(e.target.value))}
           className="w-full h-2 rounded-lg appearance-none cursor-pointer"
           style={{
-            background: `linear-gradient(to right, #2E4AAD 0%, #2E4AAD ${percentage}%, rgba(123,155,219,0.2) ${percentage}%, rgba(123,155,219,0.2) 100%)`,
-            accentColor: '#2E4AAD',
+            background: `linear-gradient(to right, #F37E1C 0%, #F37E1C ${percentage}%, rgba(243, 126, 28,0.2) ${percentage}%, rgba(243, 126, 28,0.2) 100%)`,
+            accentColor: '#F37E1C',
           }}
         />
         <div className="flex justify-between text-xs mt-1" style={{ color: 'var(--accent-text)' }}>

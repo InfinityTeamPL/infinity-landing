@@ -1,8 +1,5 @@
 import { Metadata } from 'next';
 import Okruszki from '@/components/Okruszki';
-import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft } from 'lucide-react';
 import Footer from '@/components/Footer';
 import dynamic from 'next/dynamic';
 
@@ -21,22 +18,9 @@ export default function PrivacyPolicyPage() {
       <Okruszki nazwa="Polityka prywatności" sciezka="/polityka-prywatnosci" />
       <Background3D />
 
-      <nav className="relative z-20 bg-transparent">
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 md:gap-3">
-            <Image src="/logo.png" alt="Infinity Tech" width={32} height={32} className="object-contain site-logo md:w-[42px] md:h-[42px]" />
-            <span className="text-lg md:text-2xl font-bold text-white">INFINITY TECH</span>
-          </Link>
-          <Link href="/" className="flex items-center gap-2 text-[#7B9BDB] hover:text-white transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Powrót</span>
-          </Link>
-        </div>
-      </nav>
-
       <main id="tresc" tabIndex={-1} className="relative z-10 max-w-4xl mx-auto px-6 py-12 md:py-20">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Polityka Prywatności</h1>
-        <p className="text-[#7B9BDB] mb-12">Ostatnia aktualizacja: 13 kwietnia 2026 r.</p>
+        <p className="text-[#A8A29C] mb-12">Ostatnia aktualizacja: 13 kwietnia 2026 r.</p>
 
         <article className="space-y-12 text-white/85 leading-relaxed text-[15px] md:text-base">
 
@@ -49,10 +33,10 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="bg-white/5 rounded-xl p-5 mb-4 border border-white/10 text-sm space-y-1">
               <p>Adres siedziby: ul. Rynek Solny 1 lok. 6, 22-400 Zamość, woj. lubelskie, Polska</p>
-              <p>KRS: <span className="text-[#7B9BDB]">0001236454</span></p>
-              <p>NIP: <span className="text-[#7B9BDB]">9223090619</span></p>
-              <p>REGON: <span className="text-[#7B9BDB]">544554591</span></p>
-              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a></p>
+              <p>KRS: <span className="text-[#A8A29C]">0001236454</span></p>
+              <p>NIP: <span className="text-[#A8A29C]">9223090619</span></p>
+              <p>REGON: <span className="text-[#A8A29C]">544554591</span></p>
+              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a></p>
             </div>
             <p>
               W sprawach dotyczących ochrony danych osobowych możesz kontaktować się z nami
@@ -90,7 +74,7 @@ export default function PrivacyPolicyPage() {
               wysyłania Ci informacji o nowościach, usługach i produktach Infinity Tech. Podanie
               adresu e-mail jest dobrowolne, lecz niezbędne do realizacji usługi newslettera.
               Możesz zrezygnować z subskrypcji w każdej chwili, kontaktując się z nami na adres{' '}
-              <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a>.
+              <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a>.
             </p>
 
             <h3 className="text-white text-lg font-semibold mb-3">2.3. Chat AI (Asystent)</h3>
@@ -183,7 +167,7 @@ export default function PrivacyPolicyPage() {
               e-mail z newslettera są przekazywane do Resend w celu doręczenia wiadomości e-mail.
               Resend przetwarza dane na podstawie umowy powierzenia przetwarzania danych i standardowych
               klauzul umownych (SCC). Siedziba: Stany Zjednoczone.{' '}
-              <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">Polityka prywatności Resend</a>.
+              <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">Polityka prywatności Resend</a>.
             </p>
 
             <h3 className="text-white text-lg font-semibold mb-3">OpenAI, LLC (sztuczna inteligencja)</h3>
@@ -191,7 +175,7 @@ export default function PrivacyPolicyPage() {
               Treść wiadomości z chatbota jest przesyłana do API OpenAI w celu wygenerowania odpowiedzi.
               Dane przesyłane przez API nie są wykorzystywane przez OpenAI do trenowania modeli
               sztucznej inteligencji. Siedziba: Stany Zjednoczone.{' '}
-              <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">Polityka prywatności OpenAI</a>.
+              <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">Polityka prywatności OpenAI</a>.
             </p>
 
             <h3 className="text-white text-lg font-semibold mb-3">Google LLC (mapy)</h3>
@@ -201,7 +185,7 @@ export default function PrivacyPolicyPage() {
               pliki cookies w ramach działania tej usługi. Czcionki używane w Serwisie są
               hostowane lokalnie i nie wymagają połączenia z serwerami Google.
               Siedziba: Stany Zjednoczone.{' '}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">Polityka prywatności Google</a>.
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">Polityka prywatności Google</a>.
             </p>
 
             <h3 className="text-white text-lg font-semibold mb-3">Vercel, Inc. (hosting)</h3>
@@ -209,7 +193,7 @@ export default function PrivacyPolicyPage() {
               Serwis jest hostowany na platformie Vercel. W ramach świadczenia usługi hostingowej
               Vercel może przetwarzać dane techniczne, takie jak adres IP, informacje o przeglądarce
               oraz logi dostępu. Siedziba: Stany Zjednoczone.{' '}
-              <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">Polityka prywatności Vercel</a>.
+              <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">Polityka prywatności Vercel</a>.
             </p>
           </section>
 
@@ -339,7 +323,7 @@ export default function PrivacyPolicyPage() {
             <p className="mb-6">
               Na podstawie RODO przysługuje Ci szereg praw dotyczących Twoich danych osobowych.
               Możesz z nich skorzystać w dowolnym momencie, kontaktując się z nami na adres{' '}
-              <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a>.
+              <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a>.
               Odpowiemy na Twoje żądanie bez zbędnej zwłoki, nie później niż w terminie miesiąca.
             </p>
 
@@ -374,13 +358,13 @@ export default function PrivacyPolicyPage() {
               </div>
             </div>
 
-            <div className="mt-6 bg-[#1A2461]/30 rounded-xl p-5 border border-[#2E4AAD]/30">
+            <div className="mt-6 bg-[#FD2601]/30 rounded-xl p-5 border border-[#F37E1C]/30">
               <p className="text-white font-semibold mb-2">Prawo do wniesienia skargi</p>
               <p className="text-sm">
                 Jeśli uważasz, że przetwarzanie Twoich danych osobowych narusza przepisy RODO,
                 masz prawo wniesienia skargi do organu nadzorczego — <strong className="text-white">Prezesa
                 Urzędu Ochrony Danych Osobowych</strong> (ul. Stawki 2, 00-193 Warszawa,{' '}
-                <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer" className="text-[#7B9BDB] underline hover:text-white">uodo.gov.pl</a>).
+                <a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer" className="text-[#F37E1C] underline hover:text-white">uodo.gov.pl</a>).
               </p>
             </div>
           </section>
@@ -405,7 +389,7 @@ export default function PrivacyPolicyPage() {
               Serwis nie jest kierowany do osób poniżej 16. roku życia. Nie zbieramy świadomie
               danych osobowych od dzieci. Jeśli jesteś rodzicem lub opiekunem prawnym i uważasz,
               że Twoje dziecko przekazało nam swoje dane osobowe, skontaktuj się z nami na
-              adres <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a>,
+              adres <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a>,
               a niezwłocznie podejmiemy kroki w celu ich usunięcia.
             </p>
           </section>
@@ -431,7 +415,7 @@ export default function PrivacyPolicyPage() {
               się z nami:
             </p>
             <div className="bg-white/5 rounded-xl p-5 border border-white/10 text-sm space-y-1">
-              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#7B9BDB] underline hover:text-white">contact@infinityteam.io</a></p>
+              <p>E-mail: <a href="mailto:contact@infinityteam.io" className="text-[#F37E1C] underline hover:text-white">contact@infinityteam.io</a></p>
               <p>Adres: ul. Rynek Solny 1 lok. 6, 22-400 Zamość, woj. lubelskie, Polska</p>
             </div>
           </section>

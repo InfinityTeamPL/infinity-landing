@@ -54,7 +54,7 @@ we would like to join the AI Chamber. Infinity Tech Group sp. z o.o. is a Polish
 We are a team under five people, so the BASIC tier looks right. Before we submit the form, could you confirm the registration fee and the annual fee for that tier?
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Best regards,
 [imię i nazwisko]
@@ -98,7 +98,7 @@ piszę w sprawie przystąpienia do SoDA. Infinity Tech Group sp. z o.o. z Zamoś
 Zanim wypełnię formularz, chciałbym dopytać o dwie rzeczy: jaka jest składka dla firmy naszej wielkości i czy do przyjęcia potrzebna jest rekomendacja obecnego członka.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Pozdrawiam,
 [imię i nazwisko]
@@ -142,7 +142,7 @@ chcielibyśmy przystąpić do PIIT. Infinity Tech Group sp. z o.o. (KRS 00012364
 Z regulaminu wynika, że potrzebne są rekomendacje dwóch członków Izby. Jako nowa firma takich kontaktów jeszcze nie mamy, więc pytam wprost: czy Izba pomaga w skojarzeniu z członkami rekomendującymi, czy musimy załatwić to sami? Proszę też o aktualną wysokość wpisowego i progi składki rocznej.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 [imię i nazwisko], Infinity Tech Group sp. z o.o.
 ul. Rynek Solny 1 lok. 6, 22-400 Zamość
@@ -196,7 +196,7 @@ chcemy dołączyć do Izby. Infinity Tech Group sp. z o.o. ma siedzibę w Zamoś
 Pobrałem ankietę i deklarację ze strony. Zanim je odeślę, proszę o informację o wysokości składki dla spółki naszej wielkości i o tym, gdzie składa się komplet dokumentów, mailem czy papierowo.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Pozdrawiam,
 [imię i nazwisko]
@@ -215,7 +215,7 @@ chcemy przystąpić do Regionalnej Izby Gospodarczej w Lublinie. Infinity Tech G
 Proszę o komplet dokumentów do wypełnienia (ankieta, deklaracja) i o informację o wysokości składki dla spółki z o.o. naszej wielkości. Widziałem, że Izba prowadzi listę członków, proszę też o potwierdzenie, że wpis obejmuje adres naszej strony.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Pozdrawiam,
 [imię i nazwisko]
@@ -264,7 +264,7 @@ jesteśmy firmą z Zamościa i chcemy dołączyć do Unii. Infinity Tech Group s
 Proszę o informację, jak wygląda przyjęcie nowego członka i jaka jest składka. Chętnie przyjdziemy na najbliższe spotkanie.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Pozdrawiam,
 [imię i nazwisko]
@@ -304,7 +304,7 @@ zgłaszam firmę do Klastra. Infinity Tech Group sp. z o.o., siedziba w Zamości
 W załączniku deklaracja członkowska i odpis z KRS. Składka dla mikroprzedsiębiorcy to 100 zł rocznie, proszę o numer konta i dane do przelewu.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Pozdrawiam,
 [imię i nazwisko]
@@ -337,7 +337,7 @@ interesuje nas członkostwo we Wschodnim Klastrze ICT. Infinity Tech Group sp. z
 Na stronie nie znalazłem warunków przystąpienia. Proszę o informację o składce, formie członkostwa i o to, czy firmy członkowskie są wymienione publicznie na stronie klastra.
 
 www.infinityteam.io
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 Pozdrawiam,
 [imię i nazwisko]
@@ -415,7 +415,7 @@ Stan na 26 lipca 2026. Wszystko sprawdzone na żywo, przy każdej pozycji zaznac
 > **Opis (ok. 600 znaków):**
 > Infinity Tech buduje agentów AI, którzy wykonują konkretną robotę w firmie. Agenci głosowi odbierają telefony przez całą dobę i mówią naturalną polszczyzną, silnik głosu to ElevenLabs. Chatboty działają jako jeden agent w ponad 23 kanałach, od WhatsAppa po Slacka i Teams. Automatyzujemy procesy w kadrach, sprzedaży i obiegu dokumentów. Pracujemy na otwartym frameworku OpenClaw i własnej platformie hostingowej ClawLabs. Dane trzymamy na serwerach w Polsce i UE, zgodnie z RODO, według standardów zgodnych z ISO 27001. Wdrożenie od 5 000 zł netto, utrzymanie 249 do 799 zł netto miesięcznie. Małe wdrożenie zajmuje 2 do 4 tygodni, większe od miesiąca do trzech. Pierwsza konsultacja bez opłat.
 >
-> **Kontakt:** contact@infinityteam.io, +48 735 170 957
+> **Kontakt:** contact@infinityteam.io, +48 735 170 951
 > **Adres:** ul. Rynek Solny 1 lok. 6, 22-400 Zamość
 > **KRS:** 0001236454, **NIP:** 9223090619
 
@@ -819,7 +819,7 @@ Draft przyślę w tydzień. Napiszcie, czy temat Was interesuje.
 
 Pozdrawiam
 Imię Nazwisko, Infinity Tech Group sp. z o.o.
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 www.infinityteam.io
 
 ---
@@ -842,7 +842,7 @@ Odpisuję tego samego dnia, mogę też przez telefon.
 
 Pozdrawiam
 Imię Nazwisko, Infinity Tech Group sp. z o.o.
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 
 ---
 
@@ -865,7 +865,7 @@ Projekt zaczyna się od 5 000 zł netto, utrzymanie kosztuje od 249 do 799 zł n
 
 Kontakt dla mediów
 Infinity Tech Group sp. z o.o., ul. Rynek Solny 1 lok. 6, 22-400 Zamość
-contact@infinityteam.io, +48 735 170 957
+contact@infinityteam.io, +48 735 170 951
 www.infinityteam.io
 
 ---
@@ -1007,7 +1007,7 @@ Legal name: Infinity Tech Group sp. z o.o.
 Brand name: Infinity Tech
 Website: https://www.infinityteam.io
 Email: contact@infinityteam.io
-Phone: +48 735 170 957
+Phone: +48 735 170 951
 Address: ul. Rynek Solny 1 lok. 6, 22-400 Zamosc, Lublin Voivodeship, Poland
 Company registry: KRS 0001236454, NIP 9223090619, REGON 544554591
 LinkedIn: https://www.linkedin.com/company/infinitytechgroup
@@ -1071,7 +1071,7 @@ GoodFirms podaje dokładną listę wymaganych informacji:
 | Year founded | do potwierdzenia |
 | Number of employees | `2 - 9` |
 | Business email address | `contact@infinityteam.io` |
-| Phone number | `+48 735 170 957` |
+| Phone number | `+48 735 170 951` |
 | Social profiles (opcjonalne) | LinkedIn i X z sekcji danych firmowych |
 | Certification (jeśli są) | zostaw puste, nie mamy certyfikacji |
 | Company summary | opis długi (876 znaków) |
@@ -1131,7 +1131,7 @@ Dla Bot Development, jeśli lista podpozycji na to pozwoli: `Chatbot 60%`, `Voic
 | Employees | `2 - 9` |
 | Year founded | do potwierdzenia |
 | Locations | `Zamosc, Poland` z pełnym adresem |
-| Contact | `contact@infinityteam.io`, `+48 735 170 957` |
+| Contact | `contact@infinityteam.io`, `+48 735 170 951` |
 | Service lines (2 do 6, żadna powyżej 70%) | poniżej |
 | Focus areas | podpozycje w ramach AI Expertise |
 | Industries | tabela branż powyżej |
@@ -1171,7 +1171,7 @@ Struktura profilu DesignRush (odtworzona z żywego profilu):
 | Agency name | `Infinity Tech` |
 | Website | `https://www.infinityteam.io` |
 | Email | `contact@infinityteam.io` |
-| Phone | `+48 735 170 957` |
+| Phone | `+48 735 170 951` |
 | Number of Employees | `2 - 10` (do potwierdzenia, DesignRush używa własnych progów, np. "1000 & Up") |
 | Minimal Budget | `$1,000 - $10,000` |
 | Average Hourly Rate | `$35/hr` (do potwierdzenia) |
@@ -1232,7 +1232,7 @@ Bez tego kompletu profil jest niewidoczny. To najbardziej pracochłonne zgłosze
 | Agency name | `Infinity Tech` |
 | Website | `https://www.infinityteam.io` |
 | Email | `contact@infinityteam.io` |
-| Phone (do weryfikacji) | `+48 735 170 957` |
+| Phone (do weryfikacji) | `+48 735 170 951` |
 | Headquarter | `Zamosc, Poland`, ul. Rynek Solny 1 lok. 6, 22-400 |
 | Target markets / prospection area | Poland plus EU, jeśli chcecie zapytania spoza kraju |
 | Team size | `15`? nie, wpisz realną liczbę, patrz sekcja do potwierdzenia |

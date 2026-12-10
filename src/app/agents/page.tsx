@@ -188,7 +188,7 @@ function HeroSection() {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
       <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-purple-50" />
-      <Beams color="#6366f1" density={20} speed={4} />
+      <Beams color="#F37E1C" density={20} speed={4} />
       <Particles quantity={25} color="#818cf8" speed={0.8} />
       
       <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
@@ -198,7 +198,7 @@ function HeroSection() {
           </div>
         </FadeIn>
 
-        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-[#0B0F2E]">
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-[#050505]">
           <SplitText
             text="Agent bierze powtarzalną robotę"
             tag="span"
@@ -214,7 +214,7 @@ function HeroSection() {
         </h1>
 
         <FadeIn delay={0.5}>
-          <p className="text-xl text-[#1A2461] mb-8 max-w-3xl mx-auto">
+          <p className="text-xl text-[#FD2601] mb-8 max-w-3xl mx-auto">
             Trzy działy i w każdym to samo: co agent AI naprawdę zrobi, czego nie zrobi
             i kiedy nie warto go w ogóle stawiać. Bez liczb, których nie zmierzyliśmy u ciebie.
           </p>
@@ -225,7 +225,7 @@ function HeroSection() {
             <Ripple className="dark-scope px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white text-lg">
               Zobacz, co agent robi
             </Ripple>
-            <button className="px-8 py-4 bg-white border-2 border-[#D6E4FF] rounded-full font-semibold text-lg hover:border-indigo-300 transition-all flex items-center justify-center gap-2 text-slate-700">
+            <button className="px-8 py-4 bg-white border-2 border-[#F7F1EA] rounded-full font-semibold text-lg hover:border-indigo-300 transition-all flex items-center justify-center gap-2 text-slate-700">
               Napisz do nas
               <ArrowRight className="w-5 h-5" />
             </button>
@@ -242,7 +242,7 @@ function HeroSection() {
               <div key={i} className={`p-6 rounded-2xl bg-${dept.color}-50 border border-${dept.color}-200`}>
                 <dept.icon className={`w-8 h-8 mx-auto mb-2 text-${dept.color}-600`} />
                 <div className={`text-2xl font-bold text-${dept.color}-600`}>{dept.value}</div>
-                <div className="text-sm text-[#1A2461]">{dept.title}</div>
+                <div className="text-sm text-[#FD2601]">{dept.title}</div>
               </div>
             ))}
           </div>
@@ -287,7 +287,7 @@ function StatsOverview() {
                       <div className="text-2xl font-bold" style={{ color: dept.color }}>
                         {stat.value}{stat.suffix}
                       </div>
-                      <div className="text-xs text-[#7B9BDB]">{stat.label}</div>
+                      <div className="text-xs text-[#A8A29C]">{stat.label}</div>
                     </div>
                   ))}
                 </div>
@@ -311,8 +311,8 @@ function HRSection() {
               <UsersRound className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#0B0F2E]">Agent AI w dziale HR</h2>
-              <p className="text-[#7B9BDB]">Papiery, CV, terminy. To, co zjada dzień, a nikt tego nie liczy</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#050505]">Agent AI w dziale HR</h2>
+              <p className="text-[#A8A29C]">Papiery, CV, terminy. To, co zjada dzień, a nikt tego nie liczy</p>
             </div>
           </div>
         </FadeIn>
@@ -344,7 +344,7 @@ function HRSection() {
                     {HR_AUTOMATION.map((item, i) => (
                       <tr key={i} className="border-t border-red-100">
                         <td className="p-3 text-slate-700">{item.area}</td>
-                        <td className="p-3 text-center text-[#1A2461]">{item.time}</td>
+                        <td className="p-3 text-center text-[#FD2601]">{item.time}</td>
                         <td className="p-3 text-center">
                           <span className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-semibold">
                             {item.potential}
@@ -398,7 +398,7 @@ function HRSection() {
 
         {/* HR Features Grid */}
         <FadeIn>
-          <h3 className="text-xl font-bold text-[#0B0F2E] mb-6">Sześć rzeczy, które agent robi w kadrach</h3>
+          <h3 className="text-xl font-bold text-[#050505] mb-6">Sześć rzeczy, które agent robi w kadrach</h3>
         </FadeIn>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
@@ -414,7 +414,7 @@ function HRSection() {
                   {i === 5 && <BarChart className="w-6 h-6 text-blue-600" />}
                 </div>
                 <h4 className="font-bold text-slate-800 mb-2">{feature.title}</h4>
-                <p className="text-[#1A2461] text-sm mb-3">{feature.desc}</p>
+                <p className="text-[#FD2601] text-sm mb-3">{feature.desc}</p>
                 <div className="flex items-center gap-2 text-xs">
                   {feature.stats.map((stat, j) => (
                     <span key={j} className="bg-blue-100 text-blue-700 px-2 py-1 rounded-full">{stat}</span>
@@ -427,7 +427,7 @@ function HRSection() {
 
         {/* Timeline */}
         <FadeIn>
-          <div className="bg-[#D6E4FF] rounded-2xl p-6 mb-8">
+          <div className="bg-[#F7F1EA] rounded-2xl p-6 mb-8">
             <h3 className="font-bold text-slate-800 mb-6 flex items-center gap-2">
               <Zap className="w-5 h-5 text-blue-600" />
               Rekrutacja rozpisana na godziny. Scenariusz, nie wdrożenie
@@ -474,7 +474,7 @@ function HRSection() {
           <FadeIn>
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6">
               <h4 className="font-semibold text-blue-800 mb-2">Co zmierzyć, zanim cokolwiek wdrożysz</h4>
-              <p className="text-[#1A2461] text-sm mb-4">
+              <p className="text-[#FD2601] text-sm mb-4">
                 Cztery liczby. Zbierzesz je w dwa tygodnie, a potem masz z czym porównać.
                 Bez tego dyskusja o wynikach kończy się na wrażeniach.
               </p>
@@ -482,7 +482,7 @@ function HRSection() {
                 {HR_MEASURE.map((result, i) => (
                   <div key={i}>
                     <div className="text-slate-800 text-sm font-semibold">{result.label}</div>
-                    <div className="text-xs text-[#1A2461] mt-1">{result.how}</div>
+                    <div className="text-xs text-[#FD2601] mt-1">{result.how}</div>
                   </div>
                 ))}
               </div>
@@ -492,7 +492,7 @@ function HRSection() {
           <FadeIn delay={0.2}>
             <div className="bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl p-6">
               <h4 className="font-semibold text-blue-800 mb-2">Odzyskany czas trzeba komuś przypisać</h4>
-              <p className="text-[#1A2461] text-sm mb-4">
+              <p className="text-[#FD2601] text-sm mb-4">
                 Sam z siebie nie zamieni się w strategię. Wsiąknie w bieżączkę i po kwartale nikt
                 nie będzie umiał powiedzieć, czy wdrożenie miało sens. Zapisz przed startem, na co
                 ma pójść.
@@ -508,7 +508,7 @@ function HRSection() {
                   <div key={i} className="flex items-center gap-3 p-3 bg-white rounded-lg">
                     <div>
                       <div className="font-semibold text-slate-800">{item.title}</div>
-                      <div className="text-xs text-[#7B9BDB]">{item.desc}</div>
+                      <div className="text-xs text-[#A8A29C]">{item.desc}</div>
                     </div>
                   </div>
                 ))}
@@ -541,7 +541,7 @@ function HRSection() {
               <tbody className="bg-white">
                 {HR_SPLIT.map((item, i) => (
                   <tr key={i} className={i % 2 === 0 ? 'border-b border-blue-100' : 'border-b border-blue-100 bg-blue-50'}>
-                    <td className="p-4 text-[#1A2461]">{item.before}</td>
+                    <td className="p-4 text-[#FD2601]">{item.before}</td>
                     <td className="p-4 text-center text-blue-500">→</td>
                     <td className="p-4 text-slate-800 font-semibold">{item.after}</td>
                   </tr>
@@ -558,7 +558,7 @@ function HRSection() {
 // Marketing Section
 function MarketingSection() {
   return (
-    <section className="py-24 bg-[#D6E4FF]">
+    <section className="py-24 bg-[#F7F1EA]">
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
           <div className="flex items-center gap-4 mb-8">
@@ -566,8 +566,8 @@ function MarketingSection() {
               <Megaphone className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#0B0F2E]">Agent AI w marketingu</h2>
-              <p className="text-[#7B9BDB]">Więcej wersji roboczych. Redakcja i tak zostaje u was</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#050505]">Agent AI w marketingu</h2>
+              <p className="text-[#A8A29C]">Więcej wersji roboczych. Redakcja i tak zostaje u was</p>
             </div>
           </div>
         </FadeIn>
@@ -582,7 +582,7 @@ function MarketingSection() {
             <FadeIn key={i} delay={i * 0.1}>
               <div className={`bg-gradient-to-br from-pink-100 to-purple-100 rounded-xl p-4 text-center`}>
                 <div className={`text-3xl font-bold text-${stat.color}-600`}>{stat.value}</div>
-                <div className="text-sm text-[#1A2461]">{stat.title}</div>
+                <div className="text-sm text-[#FD2601]">{stat.title}</div>
               </div>
             </FadeIn>
           ))}
@@ -602,11 +602,11 @@ function MarketingSection() {
               ].map((feature, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0"></span>
-                  <span className="text-[#1A2461]">{feature}</span>
+                  <span className="text-[#FD2601]">{feature}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-[#1A2461] text-sm mt-4">
+            <p className="text-[#FD2601] text-sm mt-4">
               Czego nie przejmie: pomysłu. Agent dobrze pisze piątą wersję czegoś, co już istnieje,
               i miernie pierwszą wersję czegoś, czego nie ma. Jeśli nie macie ani jednego dobrego
               tekstu, na którym da się go oprzeć, wyjdą ogólniki i będziecie je przepisywać.
@@ -625,7 +625,7 @@ function MarketingSection() {
                 ].map((step, i) => (
                   <div key={i} className="flex items-center gap-3 p-2 bg-white rounded-lg">
                     <span className="text-purple-600 font-mono">{step.time}</span>
-                    <span className="text-[#1A2461]">{step.event}</span>
+                    <span className="text-[#FD2601]">{step.event}</span>
                   </div>
                 ))}
               </div>
@@ -655,7 +655,7 @@ function MarketingSection() {
                 {MARKETING_TASKS.map((row, i) => (
                   <tr key={i} className={i % 2 === 0 ? 'border-b border-purple-100' : 'border-b border-purple-100 bg-purple-50'}>
                     <td className="p-4 text-slate-700">{row.metric}</td>
-                    <td className="p-4 text-center text-[#7B9BDB]">{row.agent}</td>
+                    <td className="p-4 text-center text-[#A8A29C]">{row.agent}</td>
                     <td className="p-4 text-center text-slate-700">{row.human}</td>
                     <td className="p-4 text-center font-bold text-green-600">{row.verdict}</td>
                   </tr>
@@ -705,8 +705,8 @@ function SalesSection() {
               <Target className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#0B0F2E]">Agent AI w sprzedaży</h2>
-              <p className="text-[#7B9BDB]">Zapytanie z nocy nie czeka do rana</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-[#050505]">Agent AI w sprzedaży</h2>
+              <p className="text-[#A8A29C]">Zapytanie z nocy nie czeka do rana</p>
             </div>
           </div>
         </FadeIn>
@@ -737,7 +737,7 @@ function SalesSection() {
                 ].map((step, i) => (
                   <div key={i} className={`flex items-center gap-3 p-3 rounded-lg ${step.highlight ? 'bg-green-100 rounded-lg border-2 border-green-300' : 'bg-green-50'}`}>
                     <span className="text-green-600 font-mono text-sm">{step.time}</span>
-                    <span className={`text-sm ${step.highlight ? 'text-slate-700 font-semibold' : 'text-[#1A2461]'}`}>{step.event}</span>
+                    <span className={`text-sm ${step.highlight ? 'text-slate-700 font-semibold' : 'text-[#FD2601]'}`}>{step.event}</span>
                   </div>
                 ))}
               </div>
@@ -756,7 +756,7 @@ function SalesSection() {
                 ].map((item, i) => (
                   <div key={i} className="p-3 bg-white rounded-lg">
                     <div className="font-semibold text-slate-800 text-sm">{item.title}</div>
-                    <div className="text-xs text-[#1A2461] mt-1">{item.desc}</div>
+                    <div className="text-xs text-[#FD2601] mt-1">{item.desc}</div>
                   </div>
                 ))}
               </div>
@@ -792,11 +792,11 @@ function SalesSection() {
 // Before you start
 function BeforeStartSection() {
   return (
-    <section className="py-24 bg-[#D6E4FF]">
+    <section className="py-24 bg-[#F7F1EA]">
       <div className="max-w-6xl mx-auto px-6">
         <FadeIn>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0B0F2E] mb-3">Zanim zamówisz agenta</h2>
-          <p className="text-[#1A2461] mb-10 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#050505] mb-3">Zanim zamówisz agenta</h2>
+          <p className="text-[#FD2601] mb-10 max-w-3xl">
             Ta część jest nudna i dlatego zwykle jej nie ma na stronach o AI. A to ona decyduje,
             czy wdrożenie skończy się narzędziem, z którego ktoś korzysta, czy fakturą i zapomnianym
             czatem w rogu ekranu.
@@ -811,7 +811,7 @@ function BeforeStartSection() {
                 {BEFORE_START.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-[#1A2461] text-sm">{item}</span>
+                    <span className="text-[#FD2601] text-sm">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -825,11 +825,11 @@ function BeforeStartSection() {
                 {NOT_WORTH_IT.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-[#1A2461] text-sm">{item}</span>
+                    <span className="text-[#FD2601] text-sm">{item}</span>
                   </li>
                 ))}
               </ul>
-              <p className="text-[#1A2461] text-sm mt-4">
+              <p className="text-[#FD2601] text-sm mt-4">
                 Odradzamy wtedy wprost. Wolimy stracić jedno zlecenie niż mieć klienta, który po pół
                 roku płaci za coś, czego nikt nie włącza.
               </p>
@@ -844,7 +844,7 @@ function BeforeStartSection() {
               {OBJECTIONS.map((item, i) => (
                 <div key={i}>
                   <div className="font-semibold text-slate-800">{item.q}</div>
-                  <p className="text-[#1A2461] text-sm mt-1">{item.a}</p>
+                  <p className="text-[#FD2601] text-sm mt-1">{item.a}</p>
                 </div>
               ))}
             </div>
@@ -854,12 +854,12 @@ function BeforeStartSection() {
         <FadeIn>
           <div className="bg-white rounded-2xl p-6">
             <h3 className="font-bold text-slate-800 mb-4">Ile to kosztuje</h3>
-            <p className="text-[#1A2461] text-sm mb-3">
+            <p className="text-[#FD2601] text-sm mb-3">
               Wdrożenie agencyjne zaczyna się od 5 000 zł netto. Do tego utrzymanie: 249, 499
               albo 799 zł netto miesięcznie, czyli pakiety Start, Standard i Premium. Konsultacja
               jest bezpłatna i nie kończy się ofertą na siłę.
             </p>
-            <p className="text-[#1A2461] text-sm">
+            <p className="text-[#FD2601] text-sm">
               Jeśli budżet jest mniejszy, a chcesz sam sobie coś poskładać, mamy do tego osobny
               produkt. ClawLabs, 399 zł miesięcznie, stawiasz agenta samodzielnie, bez naszej pracy
               wdrożeniowej. Dla jednego prostego zadania to zwykle rozsądniejszy start niż projekt
@@ -912,19 +912,19 @@ function SummarySection() {
 // Footer
 function Footer() {
   return (
-    <footer className="py-12 bg-[#0B0F2E] text-white">
+    <footer className="py-12 bg-[#050505] text-white">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Infinity Tech</div>
-          <div className="flex gap-6 text-[#7B9BDB]">
+          <div className="flex gap-6 text-[#A8A29C]">
             <a href="/polityka-prywatnosci" className="hover:text-white">Polityka Prywatności</a>
             <a href="/regulamin" className="hover:text-white">Regulamin</a>
             <a href="mailto:contact@infinityteam.io" className="hover:text-white">contact@infinityteam.io</a>
           </div>
         </div>
-        <div className="text-center text-[#7B9BDB] mt-8 pt-8 border-t border-slate-800 space-y-1">
+        <div className="text-center text-[#A8A29C] mt-8 pt-8 border-t border-slate-800 space-y-1">
           <p className="text-sm">© 2026 Infinity Tech. Wszelkie prawa zastrzeżone.</p>
-          <p className="text-xs text-[#7B9BDB]/70">
+          <p className="text-xs text-[#A8A29C]/70">
             KRS <span className="font-mono">0001236454</span>
             <span className="mx-2">·</span>
             NIP <span className="font-mono">9223090619</span>
@@ -941,9 +941,9 @@ export default function AgentsPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-[#0B0F2E]">
+    <div className="min-h-screen bg-white text-[#050505]">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-[#D6E4FF]">
+      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-[#F7F1EA]">
         <div className="max-w-6xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <a href="/" className="flex items-center gap-3 py-1">

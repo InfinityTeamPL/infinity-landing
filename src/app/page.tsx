@@ -1,15 +1,12 @@
-import { Anton, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import StronaGlowna from '@/components/strona-glowna/StronaGlowna';
 import { FAQ } from '@/components/strona-glowna/tresc';
+import { fontyMarki } from './fonty';
 
-const display = Anton({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-sg-display', display: 'swap' });
-const tekst = Space_Grotesk({ subsets: ['latin', 'latin-ext'], variable: '--font-sg-tekst', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-sg-mono', display: 'swap' });
 
 export default function LandingPage() {
   return (
     <>
-      <StronaGlowna fontClass={`${display.variable} ${tekst.variable} ${mono.variable}`} />
+      <StronaGlowna fontClass={fontyMarki} />
 
       <script
         type="application/ld+json"

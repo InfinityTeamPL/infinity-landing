@@ -240,12 +240,12 @@ export default function TiltedCard({
                     disabled={waitlistStep === 'submitting'}
                     aria-label="Zapisz się"
                     className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-all hover:brightness-125 disabled:cursor-not-allowed"
-                    style={{ backgroundColor: accentColor, color: '#0A1628' }}
+                    style={{ backgroundColor: accentColor, color: '#0D0B0A' }}
                   >
                     {waitlistStep === 'submitting' ? (
                       <span
                         className="w-4 h-4 rounded-full border-2 border-t-transparent animate-spin"
-                        style={{ borderColor: '#0A1628', borderTopColor: 'transparent' }}
+                        style={{ borderColor: '#0D0B0A', borderTopColor: 'transparent' }}
                       />
                     ) : (
                       <Send className="w-4 h-4" />

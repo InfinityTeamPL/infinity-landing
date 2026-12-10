@@ -57,7 +57,7 @@ export default function ProcessConfigStep({
               key={category.id}
               className="rounded-2xl overflow-hidden transition-all"
               style={{
-                background: isExpanded ? 'rgba(10,22,40,0.8)' : 'rgba(10,22,40,0.4)',
+                background: isExpanded ? 'rgba(20, 16, 14,0.8)' : 'rgba(20, 16, 14,0.4)',
                 backdropFilter: 'blur(12px)',
                 border: isExpanded
                   ? `1px solid ${category.color}40`
@@ -100,7 +100,7 @@ export default function ProcessConfigStep({
 
               {/* Treść rozwinięta */}
               {isExpanded && (
-                <div className="px-4 pb-5 space-y-5 border-t" style={{ borderColor: 'rgba(123,155,219,0.2)' }}>
+                <div className="px-4 pb-5 space-y-5 border-t" style={{ borderColor: 'rgba(243, 126, 28,0.2)' }}>
                   {/* Liczba pracowników */}
                   <div className="pt-4">
                     <div className="flex items-center gap-2 mb-3">
@@ -118,7 +118,7 @@ export default function ProcessConfigStep({
                           })
                         }
                         className="w-8 h-8 rounded-lg flex items-center justify-center text-lg font-bold border"
-                        style={{ borderColor: 'rgba(123,155,219,0.2)', color: 'var(--accent-text)' }}
+                        style={{ borderColor: 'rgba(243, 126, 28,0.2)', color: 'var(--accent-text)' }}
                       >
                         −
                       </button>
@@ -133,7 +133,7 @@ export default function ProcessConfigStep({
                           })
                         }
                         className="w-20 text-center py-1.5 rounded-lg text-sm font-bold border bg-transparent"
-                        style={{ borderColor: 'rgba(123,155,219,0.2)', color: 'var(--fg)' }}
+                        style={{ borderColor: 'rgba(243, 126, 28,0.2)', color: 'var(--fg)' }}
                       />
                       <button
                         type="button"
@@ -143,7 +143,7 @@ export default function ProcessConfigStep({
                           })
                         }
                         className="w-8 h-8 rounded-lg flex items-center justify-center text-lg font-bold border"
-                        style={{ borderColor: 'rgba(123,155,219,0.2)', color: 'var(--accent-text)' }}
+                        style={{ borderColor: 'rgba(243, 126, 28,0.2)', color: 'var(--accent-text)' }}
                       >
                         +
                       </button>
@@ -228,7 +228,7 @@ export default function ProcessConfigStep({
         <div
           className="dark-scope sticky top-24 rounded-2xl p-6"
           style={{
-            background: 'linear-gradient(135deg, #0B0F2E 0%, #1A2461 100%)',
+            background: 'linear-gradient(135deg, #050505 0%, #FD2601 100%)',
           }}
         >
           <h3 className="text-white font-bold text-lg mb-4">Szacowane oszczędności</h3>

@@ -16,7 +16,7 @@ export default function ShinyText({ text, className = '', speed = 5 }: ShinyText
         className
       )}
       style={{
-        backgroundImage: 'linear-gradient(to right, #2E4AAD, var(--accent-text), #2E4AAD)',
+        backgroundImage: 'linear-gradient(to right, #F37E1C, var(--accent-text), #F37E1C)',
         backgroundSize: '200% auto',
         animation: `shiny ${speed}s linear infinite`,
       }}

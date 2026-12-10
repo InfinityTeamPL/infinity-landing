@@ -11,7 +11,7 @@ interface GlowBorderProps {
 export default function GlowBorder({
   children,
   className = '',
-  color = '#6366f1',
+  color = '#F37E1C',
 }: GlowBorderProps) {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);

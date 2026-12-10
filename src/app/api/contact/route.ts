@@ -87,7 +87,7 @@ export async function POST(request: Request) {
       // Lepiej powiedzieć wprost, że się nie udało, i dać adres zapasowy.
       console.error('[contact] RESEND_API_KEY missing — zgłoszenie NIE zostało dostarczone');
       return NextResponse.json(
-        { error: 'Formularz nam w tej chwili nie działa. Napisz wprost na contact@infinityteam.io albo zadzwoń: +48 735 170 957.' },
+        { error: 'Formularz nam w tej chwili nie działa. Napisz wprost na contact@infinityteam.io albo zadzwoń: +48 735 170 951.' },
         { status: 503 },
       );
     }

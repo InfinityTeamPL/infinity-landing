@@ -4,6 +4,8 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
 import ThemeToggle from "@/components/ThemeToggle";
+import PasekMarki from "@/components/PasekMarki";
+import { fontyMarki } from "./fonty";
 
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', weight: ['400', '700'] });
@@ -81,7 +83,7 @@ const organizationJsonLd = {
   url: 'https://www.infinityteam.io',
   logo: 'https://www.infinityteam.io/logo.png',
   email: 'contact@infinityteam.io',
-  telephone: '+48 735 170 957',
+  telephone: '+48 735 170 951',
   description:
     'Budujemy agentów AI, głosowych (voice AI) i tekstowych, oraz automatyzacje procesów dla firm. Obsługa klienta 24/7, kadry, sprzedaż, integracja z 23+ kanałami, hosting w Polsce.',
   address: {
@@ -112,7 +114,7 @@ const organizationJsonLd = {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: 'contact@infinityteam.io',
-    telephone: '+48 735 170 957',
+    telephone: '+48 735 170 951',
     availableLanguage: ['pl', 'en'],
     areaServed: 'PL',
   },
@@ -150,15 +152,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pl" data-theme="light" suppressHydrationWarning style={{ '--font-geist': GeistSans.style.fontFamily, '--font-jakarta': plusJakarta.style.fontFamily, '--font-jetbrains': jetbrainsMono.style.fontFamily } as React.CSSProperties}>
+    <html lang="pl" data-theme="dark" suppressHydrationWarning style={{ '--font-geist': GeistSans.style.fontFamily, '--font-jakarta': plusJakarta.style.fontFamily, '--font-jetbrains': jetbrainsMono.style.fontFamily } as React.CSSProperties}>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();",
+              "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();",
           }}
         />
-        <meta name="theme-color" content="#F5F5F7" />
+        <meta name="theme-color" content="#050505" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <script
@@ -170,7 +172,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
         />
       </head>
-      <body className={`antialiased ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+      <body className={`antialiased ${plusJakarta.variable} ${jetbrainsMono.variable} ${fontyMarki}`}>
         {/*
           Link pomijający nawigację (WCAG 2.4.1). Niewidoczny, dopóki nie
           dostanie fokusu — wtedy zjeżdża na wierzch. Musi być pierwszym
@@ -180,6 +182,7 @@ export default function RootLayout({
         <a href="#tresc" className="skip-link">
           Przejdź do treści
         </a>
+        <PasekMarki />
         {children}
         <ThemeToggle />
         <CookieConsent />

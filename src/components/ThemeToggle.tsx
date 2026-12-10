@@ -3,15 +3,15 @@
 import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-const THEME_COLORS: Record<string, string> = { dark: '#050B1F', light: '#F5F5F7' };
+const THEME_COLORS: Record<string, string> = { dark: '#050505', light: '#F7F1EA' };
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    if (document.documentElement.getAttribute('data-theme') === 'dark') {
-      setTheme('dark');
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+      setTheme('light');
     }
   }, []);
 

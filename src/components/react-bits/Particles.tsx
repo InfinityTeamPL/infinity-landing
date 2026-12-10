@@ -13,7 +13,7 @@ interface ParticlesProps {
 export default function Particles({
   className = '',
   quantity = 50,
-  color = '#6366f1',
+  color = '#F37E1C',
   speed = 1,
 }: ParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

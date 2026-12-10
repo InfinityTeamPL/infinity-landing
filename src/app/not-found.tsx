@@ -54,7 +54,7 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center gap-4">
           <Link
             href="/"
-            className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 bg-[#2E4AAD] hover:bg-[#1A2461] transition-colors"
+            className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
             style={{ color: '#fff' }}
           >
             Wróć na stronę główną
