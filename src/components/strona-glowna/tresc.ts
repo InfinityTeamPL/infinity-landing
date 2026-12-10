@@ -141,7 +141,7 @@ export const REALIZACJE = [
   {
     sektor: 'Głos · Asystenci Głosowi',
     tytul: 'Infolinie, z którymi porozmawiasz w przeglądarce',
-    opis: 'Pięć asystentów dla różnych branż: przewoźnik, przychodnia, nieruchomości, salon, urząd. Każdy mówi, że jest AI. Osobno zbudowaliśmy asystenta rozkładu jazdy na publicznych danych PKS Gryfice: 276 kursów, godziny czytane słownie i brane z wyszukiwarki w rozkładzie, nie z pamięci modelu.',
+    opis: 'Pięć asystentów dla różnych branż: przewoźnik, przychodnia, nieruchomości, salon, urząd. Każdy mówi, że jest AI. Osobno zbudowaliśmy asystenta rozkładu jazdy na publicznych danych regionalnego przewoźnika: 276 kursów, godziny czytane słownie i brane z wyszukiwarki w rozkładzie, nie z pamięci modelu.',
     tagi: ['ElevenLabs', 'Demo', 'Polski głos'],
     link: 'https://www.asystenciglosowi.xyz',
     linkEtykieta: 'Porozmawiaj z asystentem',
