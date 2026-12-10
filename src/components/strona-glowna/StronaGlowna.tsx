@@ -10,7 +10,7 @@ import ChatWidget from '@/components/ChatWidget';
 import {
   FAQ, HERO, KANALY, KIEDY_NIE, KROKI, MENU,
   REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
-  TERMINAL_START, USLUGI, WYROZNIKI,
+  TERMINAL_START, USLUGI, WYROZNIKI, ZASTOSOWANIA,
 } from './tresc';
 import s from './strona-glowna.module.css';
 import ReelProjektow from './reel/ReelProjektow';
@@ -154,7 +154,7 @@ function Uslugi() {
         <h2 id="uslugi-g" className={s.h2}>
           Co robimy
         </h2>
-        <p className={s.opisSekcji}>Agenci głosowi i wielokanałowi, automatyzacja dokumentów i aplikacje na miarę</p>
+        <p className={s.opisSekcji}>Agenci głosowi i wielokanałowi, systemy wieloagentowe, automatyzacja dokumentów i aplikacje na miarę</p>
       </div>
       <ul className={s.uslugiLista}>
         {USLUGI.map((u) => (
@@ -182,6 +182,30 @@ function Uslugi() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+function Zastosowania() {
+  return (
+    <section className={s.sekcja} aria-labelledby="zastosowania-g">
+      <div className={s.naglowekSekcji}>
+        <h2 id="zastosowania-g" className={s.h2}>
+          Co jeszcze da się zrobić z AI w firmie
+        </h2>
+        <p className={s.opisSekcji}>
+          Agenci, kanały i integracje to klocki. Z tych samych klocków, z których zbudowaliśmy nasze produkty, składamy
+          rozwiązanie pod Wasz proces. Poniżej rzeczy, o które firmy pytają najczęściej
+        </p>
+      </div>
+      <div className={s.wyrozniki}>
+        {ZASTOSOWANIA.map((z) => (
+          <div key={z.tytul} className={s.wyroznik}>
+            <h3 className={s.h3}>{z.tytul}</h3>
+            <p>{z.tresc}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -635,6 +659,7 @@ export default function StronaGlowna({ fontClass }: { fontClass: string }) {
         <Statystyki />
         <div id="uslugi">
           <Uslugi />
+          <Zastosowania />
         </div>
         <div id="realizacje">
           <Realizacje />
