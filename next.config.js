@@ -33,6 +33,13 @@ const nextConfig = {
         destination: '/uslugi',
         permanent: true,
       },
+      // OpenClaw pokazujemy tylko przy ClawLabs, które na nim stoi. Stara strona
+      // „OpenClaw Polska” sugerowała, że wdrażamy sam framework.
+      {
+        source: '/openclaw',
+        destination: 'https://clawlabs.pro',
+        permanent: true,
+      },
     ];
   },
 };

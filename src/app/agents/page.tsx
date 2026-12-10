@@ -147,7 +147,7 @@ const OBJECTIONS = [
   },
   {
     q: 'Co z danymi osobowymi?',
-    a: 'Dane kadrowe to dane osobowe, więc przed startem ustalamy, co w ogóle wchodzi do agenta, gdzie to leży i kto ma dostęp. Standardy bezpieczeństwa trzymamy zgodne z normą ISO 27001, ale certyfikatu ISO nie posiadamy i nie będziemy udawać, że jest inaczej.'
+    a: 'Dane kadrowe to dane osobowe, więc przed startem ustalamy, co w ogóle wchodzi do agenta, gdzie to leży i kto ma dostęp.'
   },
   {
     q: 'Ludzie to zbojkotują.',
@@ -159,7 +159,7 @@ const OBJECTIONS = [
   },
   {
     q: 'Na czym to jest zbudowane?',
-    a: 'Agentów budujemy na OpenClaw. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy. Model językowy dobieramy do zadania, bo do przeczytania dwustu CV sprawdza się co innego niż do pisania tekstów.'
+    a: 'Agentów piszemy sami, na Vercel AI SDK i PostgreSQL. Model językowy dobieramy do zadania, bo do przeczytania dwustu CV sprawdza się co innego niż do pisania tekstów.'
   },
   {
     q: 'Ile to trwa?',
@@ -861,7 +861,7 @@ function BeforeStartSection() {
             </p>
             <p className="text-[#FD2601] text-sm">
               Jeśli budżet jest mniejszy, a chcesz sam sobie coś poskładać, mamy do tego osobny
-              produkt. ClawLabs, 399 zł miesięcznie, stawiasz agenta samodzielnie, bez naszej pracy
+              produkt. W ClawLabs (cennik jest na clawlabs.pro) stawiasz agenta samodzielnie, bez naszej pracy
               wdrożeniowej. Dla jednego prostego zadania to zwykle rozsądniejszy start niż projekt
               za pięć tysięcy.
             </p>

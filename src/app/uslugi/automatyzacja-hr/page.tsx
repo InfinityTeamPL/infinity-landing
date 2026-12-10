@@ -74,7 +74,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Dane pracowników, RODO i bezpieczeństwo',
       paragraphs: [
-        'Dane kadrowe to jedne z najwrażliwszych informacji w firmie, więc bezpieczeństwo ustawiamy na początku projektu, nie na końcu. Dane naszych klientów przetwarzamy na serwerach w Polsce, w pełnej zgodności z RODO, a nasze standardy bezpieczeństwa są zgodne z normą ISO 27001. Samego certyfikatu ISO nie posiadamy i nie udajemy, że jest, bo to pytanie i tak pada na każdym audycie.',
+        'Dane kadrowe to jedne z najwrażliwszych informacji w firmie, więc bezpieczeństwo ustawiamy na początku projektu, nie na końcu. Dane naszych klientów przetwarzamy na serwerach w Polsce, w pełnej zgodności z RODO.',
         'Przed wdrożeniem ustalamy, do jakich danych agent ma dostęp i w jakim celu, ograniczamy zakres do minimum niezbędnego dla procesu i podpisujemy umowę powierzenia przetwarzania danych. Dział HR widzi, co agent robi z danymi. Każda operacja zostawia ślad, który można sprawdzić.',
         'Jeśli Twój dział bezpieczeństwa nie zgodzi się na wysyłanie danych osobowych do modelu, też jest wyjście. Można pracować na danych pozbawionych identyfikatorów albo ograniczyć agenta do zadań, w których dane osobowe w ogóle nie występują, na przykład do odpowiadania na pytania o procedury. Zakres zawężamy, ale projekt da się zamknąć.',
       ],
@@ -182,7 +182,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy powierzenie danych pracowników AI jest zgodne z RODO?',
       answer:
-        'Tak, pod warunkiem właściwej konfiguracji, a to bierzemy na siebie. Dane przetwarzamy na serwerach w Polsce, w pełnej zgodności z RODO, a nasze standardy bezpieczeństwa są zgodne z ISO 27001. Ograniczamy dostęp agenta do minimum niezbędnego dla procesu i podpisujemy umowę powierzenia przetwarzania danych.',
+        'Tak, pod warunkiem właściwej konfiguracji, a to bierzemy na siebie. Dane przetwarzamy na serwerach w Polsce, w pełnej zgodności z RODO. Ograniczamy dostęp agenta do minimum niezbędnego dla procesu i podpisujemy umowę powierzenia przetwarzania danych.',
     },
     {
       question: 'Skąd agent AI zna aktualne polskie prawo pracy?',

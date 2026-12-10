@@ -61,7 +61,7 @@ const content: SeoLandingContent = {
       heading: 'Ile kosztuje agent głosowy (voicebot)?',
       paragraphs: [
         'Agent głosowy AI w podstawowym zakresie również zaczyna się od 5 000 zł netto. Budujemy go na technologii ElevenLabs, więc mówi naturalną polszczyzną, bez syntetycznego „robotycznego" brzmienia. Telefon odbiera 24 godziny na dobę, 7 dni w tygodniu.',
-        'Żeby było na czym pokazać, jak to brzmi, zbudowaliśmy własne demo na publicznych rozkładach PKS Gryfice: 6 przystanków, 276 odjazdów, agent podaje godziny i dni kursowania. To nasza prezentacja techniczna, nie wdrożenie dla klienta, i przewoźnik nie jest z nami w żaden sposób związany. Wdzięczny przypadek, bo jeden temat i jedno źródło danych.',
+        'Żeby było na czym pokazać, jak to brzmi, zbudowaliśmy własne demo na publicznych rozkładach regionalnego przewoźnika: 6 przystanków, 276 odjazdów, agent podaje godziny i dni kursowania. To nasza prezentacja techniczna, nie wdrożenie dla klienta, i przewoźnik nie jest z nami w żaden sposób związany. Wdzięczny przypadek, bo jeden temat i jedno źródło danych.',
         'Voicebot zwykle wymaga podpięcia pod firmową telefonię, a często też pod kalendarz, system rezerwacji albo CRM. Dlatego wdrożenia głosowe częściej niż tekstowe kończą się wyceną indywidualną. Przy pracy całodobowej rekomendujemy plan utrzymania Standard lub Premium, żeby agent miał stałą opiekę techniczną.',
         'Głos ma swoje granice i lepiej wiedzieć o nich przed podpisaniem umowy. Przy słabym połączeniu, hałasie w tle albo gdy dzwoniący mówi jednocześnie z agentem, rozpoznanie mowy się myli i agent prosi o powtórzenie. Nazwiska i adresy potrafią wrócić przekręcone, więc przy nich zawsze wpinamy potwierdzenie. W każdym scenariuszu zostawiamy też wyjście do człowieka, bo część osób po prostu nie chce rozmawiać z automatem i to jest w porządku.',
       ],
@@ -98,9 +98,9 @@ const content: SeoLandingContent = {
       ],
     },
     {
-      heading: 'Kiedy wystarczy ClawLabs za 399 zł',
+      heading: 'Kiedy wystarczy ClawLabs',
       paragraphs: [
-        'Nie każdy musi płacić 5 000 zł. Prowadzimy też ClawLabs, własną platformę do hostingu agentów AI w modelu self-serve. Konto zakładacie sami, agent startuje w około minutę, a plany zaczynają się od 399 zł miesięcznie. Konfiguracja też jest po Waszej stronie, bez naszego udziału.',
+        'Nie każdy musi płacić 5 000 zł. Prowadzimy też ClawLabs, własną platformę do hostingu agentów AI w modelu self-serve. Konto zakładacie sami, agent startuje w około minutę, a aktualny cennik planów jest na clawlabs.pro. Konfiguracja też jest po Waszej stronie, bez naszego udziału.',
         'Różnica jest prosta. W ClawLabs płacicie za infrastrukturę i narzędzie, a całą robotę robicie sami. Wdrożenie agencyjne od 5 000 zł to nasza praca: audyt, ułożenie scenariuszy rozmów, integracje z Waszymi systemami, testy na realnym ruchu i szkolenie zespołu. Jeśli macie prosty przypadek i kogoś, kto lubi grzebać w konfiguracji, zacznijcie od ClawLabs. Jeśli nie ma kto tego pilnować, wdrożenie wyjdzie taniej niż trzy miesiące prób i tak zwanego uczenia się narzędzia.',
       ],
     },
@@ -162,7 +162,7 @@ const content: SeoLandingContent = {
       },
       {
         name: 'ClawLabs (bez naszej pracy)',
-        price: 'od 399 zł/mies.',
+        price: 'cennik na clawlabs.pro',
         description: 'Nasza platforma self-serve do hostingu agentów AI. Zakładasz konto i konfigurujesz agenta sam, my nic nie robimy poza utrzymaniem infrastruktury.',
       },
     ],
@@ -176,7 +176,7 @@ const content: SeoLandingContent = {
     {
       question: 'Dlaczego 5 000 zł, skoro w sieci są chatboty w abonamencie?',
       answer:
-        'Bo to dwie różne rzeczy. W abonamencie kupujecie narzędzie i pustą konfigurację, którą ktoś u Was musi wypełnić: spisać scenariusze, wgrać wiedzę, przetestować odpowiedzi, poprawiać je co tydzień. Robota jest ta sama, tylko przechodzi na Wasz zespół. W kwocie od 5 000 zł netto płacicie właśnie za tę robotę, nie za licencję. Jeśli macie kogoś, kto chce i umie to poprowadzić, mówimy uczciwie: weźcie nasz ClawLabs za 399 zł miesięcznie i zróbcie to sami. Nie każdemu potrzebna jest agencja.',
+        'Bo to dwie różne rzeczy. W abonamencie kupujecie narzędzie i pustą konfigurację, którą ktoś u Was musi wypełnić: spisać scenariusze, wgrać wiedzę, przetestować odpowiedzi, poprawiać je co tydzień. Robota jest ta sama, tylko przechodzi na Wasz zespół. W kwocie od 5 000 zł netto płacicie właśnie za tę robotę, nie za licencję. Jeśli macie kogoś, kto chce i umie to poprowadzić, mówimy uczciwie: weźcie nasz ClawLabs (cennik jest na clawlabs.pro) i zróbcie to sami. Nie każdemu potrzebna jest agencja.',
     },
     {
       question: 'Co, jeśli agent odpowie klientowi źle?',
@@ -206,7 +206,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy wdrożenie AI jest zgodne z RODO?',
       answer:
-        'Tak. Dane klientów przetwarzamy na serwerach w Polsce, w zgodzie z RODO i według standardów bezpieczeństwa zgodnych z normą ISO 27001. Samego certyfikatu ISO 27001 nie posiadamy i nie udajemy, że jest inaczej. Podczas audytu ustalamy, jakie dane agent faktycznie musi widzieć, i ścinamy ten zakres do minimum. Powierzenie przetwarzania danych regulujemy w umowie wdrożeniowej.',
+        'Tak. Dane klientów przetwarzamy na serwerach w Polsce, w zgodzie z RODO. Podczas audytu ustalamy, jakie dane agent faktycznie musi widzieć, i ścinamy ten zakres do minimum. Powierzenie przetwarzania danych regulujemy w umowie wdrożeniowej.',
     },
   ],
   cta: {

@@ -124,7 +124,6 @@ const organizationJsonLd = {
     'voicebot',
     'chatbot AI',
     'automatyzacja procesów',
-    'OpenClaw',
     'automatyzacja HR i kadr',
   ],
   makesOffer: [

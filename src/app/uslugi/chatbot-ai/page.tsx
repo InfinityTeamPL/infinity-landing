@@ -39,7 +39,7 @@ const content: SeoLandingContent = {
       heading: 'Chatbot wielokanałowy, czyli jedna wiedza we wszystkich kanałach',
       paragraphs: [
         'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni na WhatsAppie, a zespół wewnętrzny siedzi na Slacku albo w Teams. Utrzymywanie osobnego bota w każdym kanale to podwójna praca i, prędzej czy później, dwie różne odpowiedzi na to samo pytanie. Dlatego budujemy jednego agenta i podpinamy go do ponad 23 kanałów komunikacji (m.in. WhatsApp, Slack, Microsoft Teams, Telegram, Discord) oraz na stronę www jako klasyczny chatbot.',
-        'Agenta budujemy na OpenClaw, otwartym frameworku agentów AI, który zdobył ponad 380 tysięcy gwiazdek na GitHubie i w 60 dni od premiery stał się najpopularniejszym projektem serwisu. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy. Dla Ciebie oznacza to jedną bazę wiedzy i jeden zestaw reguł dla wszystkich kanałów: klient dostaje tę samą odpowiedź niezależnie od tego, gdzie napisze. Nowy kanał dokładasz bez budowania bota od zera.',
+        'Jeden agent obsługuje wszystkie kanały, więc masz jedną bazę wiedzy i jeden zestaw reguł dla wszystkich kanałów: klient dostaje tę samą odpowiedź niezależnie od tego, gdzie napisze. Nowy kanał dokładasz bez budowania bota od zera.',
         'Wielokanałowość ma jeden mniej oczywisty skutek uboczny. Każdy kanał ma własne ograniczenia, na przykład WhatsApp trzyma reguły dotyczące tego, kiedy firma może odezwać się pierwsza, a formatowanie odpowiedzi wygląda inaczej w Teams niż na czacie na stronie. To nie blokuje wdrożenia, ale wymaga decyzji na starcie, które kanały naprawdę są potrzebne. Zwykle wychodzi, że dwa lub trzy, a nie dwadzieścia.',
       ],
     },
@@ -92,7 +92,7 @@ const content: SeoLandingContent = {
       },
       {
         name: 'Budowa i integracje',
-        text: 'Konfigurujemy agenta na frameworku OpenClaw, podpinamy wybrane kanały (strona www, WhatsApp, Slack, Teams i inne) oraz systemy firmowe: CRM, helpdesk, sklep.',
+        text: 'Konfigurujemy agenta, podpinamy wybrane kanały (strona www, WhatsApp, Slack, Teams i inne) oraz systemy firmowe: CRM, helpdesk, sklep.',
       },
       {
         name: 'Testy na realnych pytaniach',
@@ -175,7 +175,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy chatbot AI jest zgodny z RODO?',
       answer:
-        'Tak. Dane klientów przetwarzamy na serwerach zlokalizowanych w Polsce, a wdrożenia projektujemy w pełnej zgodności z RODO, według standardów zgodnych z ISO 27001. Wspólnie ustalamy, jakie dane agent może zbierać, jak długo są przechowywane i kto ma do nich dostęp. Zakres zbieranych danych ograniczamy przy tym do minimum potrzebnego w rozmowie.',
+        'Tak. Dane klientów przetwarzamy na serwerach zlokalizowanych w Polsce, a wdrożenia projektujemy w pełnej zgodności z RODO. Wspólnie ustalamy, jakie dane agent może zbierać, jak długo są przechowywane i kto ma do nich dostęp. Zakres zbieranych danych ograniczamy przy tym do minimum potrzebnego w rozmowie.',
     },
     {
       question: 'Czy chatbot AI zastąpi nasze biuro obsługi klienta?',

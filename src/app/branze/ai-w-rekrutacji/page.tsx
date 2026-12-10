@@ -56,7 +56,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Dane kandydatów i RODO',
       paragraphs: [
-        'CV i nagrania rozmów rekrutacyjnych to dane osobowe, często wrażliwe. Wszystkie dane kandydatów przetwarzane przez naszych agentów przechowujemy na serwerach zlokalizowanych w Polsce, w pełnej zgodności z RODO i według standardów zgodnych z ISO 27001. Z pracodawcą lub agencją podpisujemy umowę powierzenia przetwarzania danych.',
+        'CV i nagrania rozmów rekrutacyjnych to dane osobowe, często wrażliwe. Wszystkie dane kandydatów przetwarzane przez naszych agentów przechowujemy na serwerach zlokalizowanych w Polsce, w pełnej zgodności z RODO. Z pracodawcą lub agencją podpisujemy umowę powierzenia przetwarzania danych.',
         'Retencję ustawiamy zgodnie z polityką klienta: dane kandydatów z zakończonych rekrutacji są usuwane po zdefiniowanym okresie, a zgody na przyszłe procesy obsługujemy oddzielnie. Kandydat na początku rozmowy z voicebotem dowiaduje się, że rozmawia z asystentem automatycznym i w jakim celu zbierane są odpowiedzi.',
         'W automatyzacji HR mamy praktyczne doświadczenie: zbudowaliśmy m.in. agentkę AI dla obszaru kadr i płac, która korzysta z bazy aktualnego polskiego prawa pracy, pilnuje terminów ZUS i PIT oraz wypełnia dokumenty kadrowe. Ta sama dyscyplina, czyli praca na źródłach i kontrola człowieka nad wynikiem, obowiązuje w naszych wdrożeniach rekrutacyjnych.',
       ],
@@ -148,7 +148,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy dane kandydatów są przetwarzane zgodnie z RODO?',
       answer:
-        'Tak. CV, nagrania rozmów i notatki ze screeningu przechowujemy na serwerach w Polsce, w pełnej zgodności z RODO i według standardów zgodnych z ISO 27001. Podpisujemy umowę powierzenia przetwarzania danych, a okresy przechowywania konfigurujemy według Twojej polityki, więc dane z zakończonych rekrutacji są usuwane po zdefiniowanym czasie. Kandydaci są informowani, że rozmawiają z asystentem automatycznym.',
+        'Tak. CV, nagrania rozmów i notatki ze screeningu przechowujemy na serwerach w Polsce, w pełnej zgodności z RODO. Podpisujemy umowę powierzenia przetwarzania danych, a okresy przechowywania konfigurujemy według Twojej polityki, więc dane z zakończonych rekrutacji są usuwane po zdefiniowanym czasie. Kandydaci są informowani, że rozmawiają z asystentem automatycznym.',
     },
     {
       question: 'Czy AI odrzuca kandydatów?',

@@ -34,7 +34,7 @@ const WITH_PAGE = [
     icon: Bus,
     href: '/branze/voicebot-dla-transportu',
     title: 'Transport i przewozy',
-    lead: 'Infolinia z rozkładami jazdy, statusami kursów i reklamacjami. Nasze demo na publicznych danych rozkładowych PKS Gryfice pokazuje, jak to brzmi.',
+    lead: 'Infolinia z rozkładami jazdy, statusami kursów i reklamacjami. Nasze demo na publicznych danych rozkładowych regionalnego przewoźnika pokazuje, jak to brzmi.',
   },
   {
     icon: Store,
@@ -183,12 +183,12 @@ const FAQ = [
   {
     question: 'Co się dzieje, gdy agent czegoś nie wie?',
     answer:
-      'Mówi, że nie wie, i przekazuje sprawę dalej. To nie awaria, tylko ustawienie. Agent odpowiada z podpiętego źródła, a nie z ogólnej wiedzy modelu, więc poza tym źródłem woli zamilknąć niż zgadywać. Najlepiej słychać to w naszym demie na danych rozkładowych PKS Gryfice, gdzie przy każdej odpowiedzi widać, skąd wzięła się godzina. Uczciwie: przez pierwsze tygodnie agent odsyła do człowieka częściej, niż byśmy chcieli. Wtedy siadamy do nagrań i dopisujemy brakujące odpowiedzi.',
+      'Mówi, że nie wie, i przekazuje sprawę dalej. To nie awaria, tylko ustawienie. Agent odpowiada z podpiętego źródła, a nie z ogólnej wiedzy modelu, więc poza tym źródłem woli zamilknąć niż zgadywać. Najlepiej słychać to w naszym demie na danych rozkładowych regionalnego przewoźnika, gdzie przy każdej odpowiedzi widać, skąd wzięła się godzina. Uczciwie: przez pierwsze tygodnie agent odsyła do człowieka częściej, niż byśmy chcieli. Wtedy siadamy do nagrań i dopisujemy brakujące odpowiedzi.',
   },
   {
     question: 'Czy nie uzależnimy się od Was na zawsze?',
     answer:
-      'Agentów budujemy na OpenClaw, frameworku open source. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy, a dla Was liczy się to, że kod da się zaudytować, a wdrożenie przenieść. Model językowy może działać na Waszych kluczach API, więc rachunek i historia zapytań zostają po Waszej stronie. Platformę ClawLabs udostępniamy również w wariancie self-hosted. Wolelibyśmy oczywiście, żebyście zostali. Tylko że przewagę chcemy budować na robocie, a nie na tym, że nie da się od nas wyjść.',
+      'Model językowy może działać na Waszych kluczach API, więc rachunek i historia zapytań zostają po Waszej stronie. Platformę ClawLabs udostępniamy również w wariancie self-hosted. Wolelibyśmy oczywiście, żebyście zostali. Tylko że przewagę chcemy budować na robocie, a nie na tym, że nie da się od nas wyjść.',
   },
 ];
 
@@ -334,7 +334,7 @@ export default function BranzeHub() {
           </h2>
           <p className="leading-relaxed mb-4 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
             Zamiast opisywać, jak to brzmi, wolimy pokazać. Demo głosowe zbudowaliśmy sami, na publicznie dostępnych
-            danych rozkładowych PKS Gryfice. To nasza prezentacja techniczna. PKS Gryfice nie jest naszym klientem i
+            danych rozkładowych regionalnego przewoźnika. To nasza prezentacja techniczna. Przewoźnik nie jest naszym klientem i
             nie będziemy tego sugerować. Agent zna 6 przystanków i 276 odjazdów, a przy każdej odpowiedzi podaje
             źródło, z którego wziął godzinę. To ważniejsze, niż się wydaje: agenta, który pokazuje dane, można
             sprawdzić. Adres: pks-gryfice-demo.vercel.app.
@@ -353,7 +353,7 @@ export default function BranzeHub() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors"
               style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
             >
-              Demo głosowe na danych PKS Gryfice
+              Demo głosowe na rozkładach jazdy
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a

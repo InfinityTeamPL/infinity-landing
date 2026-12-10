@@ -102,7 +102,7 @@ const FAQ = [
   {
     question: 'Co z RODO i naszymi danymi?',
     answer:
-      'Dane trzymamy na serwerach w Polsce i Unii Europejskiej, a wdrożenia projektujemy zgodnie z RODO, według standardów zgodnych z ISO 27001. Przed startem ustalamy, jakie dane agent w ogóle widzi, jak długo są przechowywane i kto ma do nich dostęp. Zakres ograniczamy do tego, co jest potrzebne do obsłużenia sprawy.',
+      'Dane trzymamy na serwerach w Polsce i Unii Europejskiej, a wdrożenia projektujemy zgodnie z RODO. Przed startem ustalamy, jakie dane agent w ogóle widzi, jak długo są przechowywane i kto ma do nich dostęp. Zakres ograniczamy do tego, co jest potrzebne do obsłużenia sprawy.',
   },
   {
     question: 'Jak długo trwa wdrożenie?',

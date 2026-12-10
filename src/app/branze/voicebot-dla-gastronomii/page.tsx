@@ -66,8 +66,7 @@ const content: SeoLandingContent = {
         'Telefon potwierdzający dzień wcześniej albo kilka godzin przed terminem robi tę robotę, której w lokalu nikt nie chce robić ręcznie. Bot dzwoni, pyta, czy rezerwacja aktualna, i przyjmuje odwołanie bez robienia z tego sprawy. Część gości korzysta z okazji i odwołuje. To dobra wiadomość. Stolik wraca do puli wtedy, kiedy jest jeszcze komu go dać.',
         'Procentów spadku no-show nie podajemy i nie zamierzamy. Nie mamy własnych danych z gastronomii, a przepisywanie cudzych badań do oferty uważamy za nieuczciwe. Policzyć da się to u siebie: notujcie niewykorzystane rezerwacje przez miesiąc przed uruchomieniem bota i przez miesiąc po. Jeśli różnica nie pokrywa abonamentu, ten argument odpada i wdrożenie trzeba uzasadnić czymś innym.',
         'Duże grupy zostawiamy ludziom. Rezerwacja na dwadzieścia osób z ustalonym menu, komunia, osiemnastka, firmowa wigilia, poprawiny: w takich rozmowach trzeba dogadać ustawienie stołów, salę i możliwości kuchni na dany termin. Bot zbiera podstawowe informacje, sprawdza wstępnie dostępność i przekazuje sprawę managerowi razem z notatką. Gość nie opowiada wszystkiego drugi raz od początku.',
-        'Przy rezerwacji i dowozie padają dane osobowe: imię, numer telefonu, czasem adres, godzina odbioru. Nagrania rozmów, transkrypcje, numery kontaktowe i adresy trzymamy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO, według standardów bezpieczeństwa zgodnych z normą ISO 27001. Z lokalem podpisujemy umowę powierzenia przetwarzania danych i ustalamy w niej, jak długo żyją nagrania oraz kto ma do nich dostęp.',
-        'Samych agentów budujemy na OpenClaw, otwartym projekcie z ponad 380 tysiącami gwiazdek na GitHubie. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy. Dla lokalu ma to jeden praktyczny skutek. Warstwa agentowa nie jest zamkniętym pudełkiem jednego dostawcy, więc wdrożenia da się w razie czego przenieść.',
+        'Przy rezerwacji i dowozie padają dane osobowe: imię, numer telefonu, czasem adres, godzina odbioru. Nagrania rozmów, transkrypcje, numery kontaktowe i adresy trzymamy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO. Z lokalem podpisujemy umowę powierzenia przetwarzania danych i ustalamy w niej, jak długo żyją nagrania oraz kto ma do nich dostęp.',
       ],
     },
     {
@@ -192,12 +191,12 @@ const content: SeoLandingContent = {
     {
       question: 'Ile trwa wdrożenie i czy da się posłuchać, jak to brzmi?',
       answer:
-        'Pojedynczy lokal to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie karty, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać można od ręki, bez umawiania się: pod asystenci-glosowi.vercel.app udostępniamy pięciu asystentów branżowych. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych PKS Gryfice (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
+        'Pojedynczy lokal to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie karty, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać można od ręki, bez umawiania się: pod asystenci-glosowi.vercel.app udostępniamy pięciu asystentów branżowych. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych regionalnego przewoźnika (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
     },
     {
       question: 'Co dzieje się z danymi gości i nagraniami rozmów?',
       answer:
-        'Nagrania, transkrypcje, numery telefonów i adresy dostawy przechowujemy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO, według standardów bezpieczeństwa zgodnych z normą ISO 27001. Z restauracją podpisujemy umowę powierzenia przetwarzania danych i ustalamy w niej okres przechowywania nagrań oraz dostęp do nich. Zbieramy minimum potrzebne do obsługi sprawy: przy pytaniu o godziny otwarcia bot nie potrzebuje żadnych danych osobowych i żadnych nie zapisuje.',
+        'Nagrania, transkrypcje, numery telefonów i adresy dostawy przechowujemy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO. Z restauracją podpisujemy umowę powierzenia przetwarzania danych i ustalamy w niej okres przechowywania nagrań oraz dostęp do nich. Zbieramy minimum potrzebne do obsługi sprawy: przy pytaniu o godziny otwarcia bot nie potrzebuje żadnych danych osobowych i żadnych nie zapisuje.',
     },
   ],
   cta: {

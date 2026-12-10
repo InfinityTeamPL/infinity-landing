@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 
 /* =========================================================
    /case-studies — „Realizacje": prawdziwe wdrożenia i produkty.
-   Trzy z publicznymi demami (PKS Gryfice, Superkadrowa, ClawLabs),
+   Trzy z publicznymi demami (demo transportowe, Superkadrowa, ClawLabs),
    jedno wdrożenie pod NDA. Server component, zero zdjęć stockowych,
    zero zmyślonych metryk. Style w 100% na tokenach motywu (light + dark).
    ========================================================= */
@@ -31,13 +31,13 @@ const REALIZACJE: Realizacja[] = [
     id: 'pks-gryfice',
     icon: Mic,
     sector: 'Transport autobusowy',
-    client: 'Nasze własne demo. PKS Gryfice nie jest naszym klientem',
+    client: 'Nasze własne demo. Przewoźnik nie jest naszym klientem',
     badge: 'Nasze demo',
     title: 'Głosowy asystent AI na publicznych rozkładach jazdy',
     problem:
-      'Chcieliśmy pokazać agenta głosowego na czymś, co każdy może kliknąć i od razu sprawdzić, czy odpowiedź jest prawdziwa. Rozkłady jazdy pasowały idealnie: dane są publiczne, pytanie proste, a kłamstwo widać w sekundę. Wzięliśmy więc jawne rozkłady PKS Gryfice.',
+      'Chcieliśmy pokazać agenta głosowego na czymś, co każdy może kliknąć i od razu sprawdzić, czy odpowiedź jest prawdziwa. Rozkłady jazdy pasowały idealnie: dane są publiczne, pytanie proste, a kłamstwo widać w sekundę. Wzięliśmy więc jawne rozkłady regionalnego przewoźnika.',
     solution:
-      'Głosowy asystent AI działający w przeglądarce w trybie push-to-talk (stack: ElevenLabs Conversational AI). Zna rozkłady z 6 przystanków w Gryficach, łącznie 276 odjazdów. Podaje godziny i dni kursowania, przy każdej odpowiedzi cytuje źródło i mówi wprost, gdy czegoś nie wie. To nasza prezentacja techniczna, zbudowana z własnej inicjatywy. Przewoźnik jej nie zamawiał i nie jest z nami związany.',
+      'Głosowy asystent AI działający w przeglądarce w trybie push-to-talk (stack: ElevenLabs Conversational AI). Zna rozkłady z 6 przystanków, łącznie 276 odjazdów. Podaje godziny i dni kursowania, przy każdej odpowiedzi cytuje źródło i mówi wprost, gdy czegoś nie wie. To nasza prezentacja techniczna, zbudowana z własnej inicjatywy. Przewoźnik jej nie zamawiał i nie jest z nami związany.',
     result:
       'Demo jest publiczne. Wystarczy wejść na stronę, przytrzymać przycisk i zapytać o kurs własnymi słowami. Odpowiedź głosem przychodzi w kilka sekund, bez czekania na połączenie i bez drzewka „wciśnij 1". Zakres jest wąski i lepiej powiedzieć to od razu: dane są statyczne, agent nie zna opóźnień, nie sprzeda biletu i nie obsłuży innych miast. Ma pokazać, jak brzmi taka rozmowa, a nie udawać systemu przewoźnika.',
     demo: { label: 'Zobacz demo', href: 'https://pks-gryfice-demo.vercel.app/' },
@@ -85,9 +85,9 @@ const REALIZACJE: Realizacja[] = [
     problem:
       'Firmy chcą korzystać z agentów AI zbudowanych na open-source OpenClaw, ale samodzielne utrzymanie to serwery, aktualizacje, bezpieczeństwo kluczy API i integracje z kanałami komunikacji. Praca na cały zespół.',
     solution:
-      'ClawLabs to managed hosting agentów AI: agent startuje w ok. 60 sekund, każdy na własnym VPS-ie w izolowanym kontenerze. Do dyspozycji 13 kanałów komunikacji, 35+ modeli AI (Claude, GPT, Gemini, modele lokalne) i BYOK, czyli własne klucze API szyfrowane AES-256-GCM. Do wyboru chmura w UE u Hetznera albo instalacja on-premise. Certyfikaty ISO 27001 i SOC 2 ma tu dostawca infrastruktury, nie my. Budujemy na OpenClaw, ale nie jesteśmy jego oficjalnym partnerem.',
+      'ClawLabs to managed hosting agentów AI: agent startuje w ok. 60 sekund, każdy na własnym VPS-ie w izolowanym kontenerze. Do dyspozycji 13 kanałów komunikacji, 35+ modeli AI (Claude, GPT, Gemini, modele lokalne) i BYOK, czyli własne klucze API szyfrowane AES-256-GCM. Do wyboru chmura w UE u Hetznera albo instalacja on-premise. Certyfikat ISO 27001 ma dostawca infrastruktury, Hetzner, nie my. ClawLabs stoi na otwartym OpenClaw, ale nie jesteśmy oficjalnym partnerem tego projektu.',
     result:
-      'Platforma działa komercyjnie: plany Cloud od 399 zł/mies. (Premium), Pro za 799 zł i Ultra Pro za 1999 zł, z 5-dniowym okresem próbnym, płatnościami Stripe i polską fakturą VAT. Na ClawLabs działa m.in. Superkadrowa. Model BYOK ma jedną konsekwencję, o której warto wiedzieć przed założeniem konta: za zużycie modeli płacisz bezpośrednio ich dostawcom, a nasz abonament pokrywa infrastrukturę i utrzymanie. I jeszcze jedno, bo pytają o to często. ClawLabs to narzędzie do samodzielnej pracy, konfigurację robisz sam. Jeśli wolisz, żeby ktoś poukładał to za Ciebie, mówimy już o wdrożeniu agencyjnym i innej półce cenowej.',
+      'Platforma działa komercyjnie w abonamencie (aktualny cennik jest na clawlabs.pro), z płatnościami Stripe i polską fakturą VAT. Na ClawLabs działa m.in. Superkadrowa. Model BYOK ma jedną konsekwencję, o której warto wiedzieć przed założeniem konta: za zużycie modeli płacisz bezpośrednio ich dostawcom, a nasz abonament pokrywa infrastrukturę i utrzymanie. I jeszcze jedno, bo pytają o to często. ClawLabs to narzędzie do samodzielnej pracy, konfigurację robisz sam. Jeśli wolisz, żeby ktoś poukładał to za Ciebie, mówimy już o wdrożeniu agencyjnym i innej półce cenowej.',
     demo: { label: 'Zobacz stronę', href: 'https://clawlabs.pro' },
     related: { label: 'Zobacz: Cennik wdrożeń AI', href: '/cennik' },
   },
@@ -157,7 +157,7 @@ export default function CaseStudiesPage() {
         <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-3xl">
           Cztery projekty i jedno zastrzeżenie na start. Dwa z nich to nasze własne produkty
           (Superkadrowa i platforma ClawLabs), jeden to wdrożenie u klienta pod NDA, a asystent
-          z rozkładami PKS Gryfice jest naszym demo, nie zleceniem. Przewoźnik nie jest naszym
+          z rozkładami przewoźnika jest naszym demo, nie zleceniem. Przewoźnik nie jest naszym
           klientem i nie chcemy, żeby ktokolwiek wyczytał tu coś innego. Trzy z czterech możesz
           kliknąć i sprawdzić sam. Nie znajdziesz tu wymyślonych procentów ani logotypów firm,
           z którymi nigdy nie pracowaliśmy.
@@ -265,7 +265,7 @@ export default function CaseStudiesPage() {
           </h2>
           <p className="text-white/70 leading-relaxed mb-4">
             Część naszych projektów ma publiczne dema, więc nie musisz wierzyć nam na słowo:
-            linkujemy wprost i możesz je przeklikać, jak asystenta na rozkładach PKS Gryfice,
+            linkujemy wprost i możesz je przeklikać, jak asystenta na rozkładach jazdy,
             Superkadrową czy platformę ClawLabs. Udostępniamy też demo pięciu branżowych
             asystentów głosowych (transport, medycyna, nieruchomości, usługi i rezerwacje,
             administracja):{' '}

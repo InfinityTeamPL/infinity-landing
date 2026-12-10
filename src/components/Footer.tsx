@@ -76,7 +76,6 @@ export default function Footer() {
               <a href="/uslugi/chatbot-ai" className="hover:text-white transition-colors text-sm">Chatbot AI</a>
               <a href="/uslugi/automatyzacja-procesow-ai" className="hover:text-white transition-colors text-sm">Automatyzacja AI</a>
               <a href="/cennik" className="hover:text-white transition-colors text-sm">Cennik</a>
-              <a href="/openclaw" className="hover:text-white transition-colors text-sm">OpenClaw</a>
               <a href="/kalkulator" className="hover:text-white transition-colors text-sm">Kalkulator ROI</a>
               <a href="/#faq" className="hover:text-white transition-colors text-sm">FAQ</a>
               <a href="/#kontakt" className="hover:text-white transition-colors text-sm">Kontakt</a>
@@ -94,7 +93,7 @@ export default function Footer() {
               <a href="https://invopay.pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">InvoPay, płacenie faktur z KSeF</a>
               <a href="https://aisoftware.business/pl" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">AI Software, agenci AI dla firm</a>
               <a href="https://www.asystenciglosowi.xyz" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: asystenci głosowi</a>
-              <a href="https://pks-gryfice-demo.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: PKS Gryfice</a>
+              <a href="https://pks-gryfice-demo.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-sm">Demo: infolinia przewoźnika</a>
             </div>
           </nav>
 

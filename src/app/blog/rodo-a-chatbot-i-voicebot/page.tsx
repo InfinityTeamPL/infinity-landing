@@ -115,7 +115,7 @@ const content: BlogArticleContent = {
     {
       question: 'Gdzie leżą dane przy Waszych wdrożeniach?',
       answer:
-        'Aplikacja, nagrania, transkrypcje i baza wiedzy stoją na serwerach w Polsce lub w Unii Europejskiej, w instancji wydzielonej dla jednego klienta. Stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001; nie posiadamy certyfikatu tej normy i nie twierdzimy inaczej. Kwestię modelu językowego ustalamy osobno, bo tu wybór należy do klienta.',
+        'Aplikacja, nagrania, transkrypcje i baza wiedzy stoją na serwerach w Polsce lub w Unii Europejskiej, w instancji wydzielonej dla jednego klienta. Kwestię modelu językowego ustalamy osobno, bo tu wybór należy do klienta.',
     },
     {
       question: 'Czy agent AI może przetwarzać dane o zdrowiu?',

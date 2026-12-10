@@ -28,7 +28,7 @@ const content: SeoLandingContent = {
       heading: 'Czym agenci AI dla firm różnią się od chatbotów',
       paragraphs: [
         'Większość firm zna AI od strony chatbotów. To narzędzia, które odpowiadają na pytania. Agent AI idzie o krok dalej: dostaje zadanie i je wykonuje. Odbiera e-mail z zamówieniem, wyciąga z niego dane, wprowadza je do systemu, przygotowuje potwierdzenie i zapisuje sprawę w CRM. Chatbot kończy na rozmowie. Agent kończy na rezultacie.',
-        'Nasze wdrożenia budujemy m.in. na OpenClaw, frameworku agentów AI, który w 60 dni od premiery stał się najpopularniejszym projektem na GitHubie i ma dziś ponad 380 tysięcy gwiazdek. Stworzył go Peter Steinberger. My wykorzystujemy go do łączenia agentów z narzędziami, z których Twoja firma już korzysta: pocztą, kalendarzem, CRM-em czy systemem księgowym.',
+        'Agentów piszemy sami, na Vercel AI SDK, i łączymy ich z narzędziami, z których Twoja firma już korzysta: pocztą, kalendarzem, CRM-em czy systemem księgowym.',
         'Jako agencja automatyzacji AI nie sprzedajemy gotowego pudełka. Każde wdrożenie zaczynamy od procesów, które faktycznie zabierają czas Twojemu zespołowi. Dopiero pod nie dobieramy narzędzia oraz zakres samodzielności agenta.',
       ],
     },
@@ -56,7 +56,7 @@ const content: SeoLandingContent = {
       paragraphs: [
         'Realizacje opisujemy anonimowo, bo naszym klientom zależy na dyskrecji. W obszarze kadr i płac zbudowaliśmy agentkę AI z bazą aktualnego polskiego prawa pracy. Pilnuje terminów ZUS i PIT, wypełnia dokumenty kadrowe i odpowiada na pytania pracowników, a specjalista kadrowy zatwierdza efekty jej pracy.',
         'Dla sektora rolniczego stworzyliśmy aplikację AI wspierającą codzienne decyzje operacyjne. Powstała też platforma kojarząca startupy z inwestorami. Różne branże, ten sam schemat: powtarzalny proces przejmuje agent, człowiek pilnuje jakości.',
-        'Osobno, i to nie jest wdrożenie u klienta, zbudowaliśmy własne demo agenta podającego rozkłady jazdy. Działa na publicznych danych PKS Gryfice, obejmuje 6 przystanków i 276 odjazdów. Przewoźnik nie jest naszym klientem, to nasza prezentacja techniczna, którą można sprawdzić bez umawiania rozmowy.',
+        'Osobno, i to nie jest wdrożenie u klienta, zbudowaliśmy własne demo agenta podającego rozkłady jazdy. Działa na publicznych danych regionalnego przewoźnika, obejmuje 6 przystanków i 276 odjazdów. Przewoźnik nie jest naszym klientem, to nasza prezentacja techniczna, którą można sprawdzić bez umawiania rozmowy.',
       ],
     },
   ],
@@ -160,7 +160,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy automatyzacja procesów AI jest zgodna z RODO?',
       answer:
-        'Tak. Dane naszych klientów przetwarzamy na serwerach w Polsce, w pełnej zgodności z RODO, a nasze standardy bezpieczeństwa są zgodne z ISO 27001. Przed wdrożeniem ustalamy, jakie dane agent może przetwarzać, ograniczamy zakres do niezbędnego minimum i podpisujemy umowę powierzenia przetwarzania danych, jeśli proces tego wymaga.',
+        'Tak. Dane naszych klientów przetwarzamy na serwerach w Polsce, w pełnej zgodności z RODO. Przed wdrożeniem ustalamy, jakie dane agent może przetwarzać, ograniczamy zakres do niezbędnego minimum i podpisujemy umowę powierzenia przetwarzania danych, jeśli proces tego wymaga.',
     },
     {
       question: 'Czy agenci AI zastąpią moich pracowników?',
@@ -168,9 +168,9 @@ const content: SeoLandingContent = {
         'Nie, przejmują powtarzalną część ich pracy. Agent przepisuje dane, pilnuje terminów i przygotowuje dokumenty, a ludzie zajmują się tym, czego automatyzacja nie umie: relacjami z klientami, decyzjami i sytuacjami nietypowymi. W praktyce zespoły nie maleją, tylko przestają tonąć w zadaniach odtwórczych.',
     },
     {
-      question: 'Czy zintegrujecie agentów z SAP, Salesforce albo Microsoft 365?',
+      question: 'Czy zintegrujecie agentów z CRM-em albo Microsoft 365?',
       answer:
-        'Tak, integracje to standardowa część wdrożenia. Agenci łączą się z systemami przez API lub gotowe konektory: od pakietów biurowych, przez CRM-y, po systemy ERP. Jeśli Twój system nie udostępnia API, szukamy innej drogi, np. pracy na eksportach plików. Dokładny zakres integracji ustalamy na audycie.',
+        'Zwykle tak, integracje to standardowa część wdrożenia. Agent łączy się z systemem przez API albo eksport danych: pakiety biurowe, CRM-y, KSeF. Jeśli Twój system nie udostępnia API, szukamy innej drogi, np. pracy na eksportach plików. Dokładny zakres integracji ustalamy na audycie.',
     },
     {
       question: 'Jak długo trwa wdrożenie automatyzacji?',
@@ -186,7 +186,6 @@ const content: SeoLandingContent = {
     { label: 'Automatyzacja HR i kadr', href: '/uslugi/automatyzacja-hr' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'AI dla kancelarii prawnej', href: '/branze/ai-dla-kancelarii' },
-    { label: 'OpenClaw Polska', href: '/openclaw' },
     { label: 'Agent AI w HR, marketingu i sprzedaży', href: '/agents' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
   ],

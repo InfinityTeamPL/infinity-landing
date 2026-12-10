@@ -566,7 +566,7 @@ export const LESSONS: Lesson[] = [
       h2: "Niech agent cytuje, zamiast zgadywać",
       paragraphs: [
         "Jest zasada, którą stosujemy w scenariuszach: agent podaje konkret wyłącznie wtedy, gdy dostał go z systemu, i mówi, skąd go ma. Brzmi to zwyczajnie. „Według rozkładu na dziś”, „w kalendarzu widzę wolny termin w czwartek o czternastej”, „w systemie mam zamówienie z dwunastego”. Rozmówca dostaje sygnał, że po drugiej stronie jest odczyt danych, a nie domysł.",
-        "Nasze demo transportowe działa dokładnie tak. Zbudowaliśmy je na publicznych danych rozkładowych PKS Gryfice: sześć przystanków, dwieście siedemdziesiąt sześć odjazdów. PKS Gryfice nie jest naszym klientem, sięgnęliśmy po otwarte dane, żeby pokazać mechanikę na czymś, co każdy może zweryfikować. Agent nie próbuje wnioskować, że pewnie coś jedzie koło południa. Sięga do rekordu, podaje godzinę i kierunek, a gdy rekordu nie ma, przyznaje to wprost.",
+        "Nasze demo transportowe działa dokładnie tak. Zbudowaliśmy je na publicznych danych rozkładowych regionalnego przewoźnika: sześć przystanków, dwieście siedemdziesiąt sześć odjazdów. Przewoźnik nie jest naszym klientem, sięgnęliśmy po otwarte dane, żeby pokazać mechanikę na czymś, co każdy może zweryfikować. Agent nie próbuje wnioskować, że pewnie coś jedzie koło południa. Sięga do rekordu, podaje godzinę i kierunek, a gdy rekordu nie ma, przyznaje to wprost.",
         "Efekt uboczny jest taki, że agent bywa nudny. „Nie mam takiego kursu w rozkładzie, mogę podać najbliższy późniejszy”. Na pokazie robi to mniejsze wrażenie niż płynna improwizacja. W realnej obsłudze jest odwrotnie. Przy odbiorze wdrożenia pytajcie celowo o rzeczy, których w danych nie ma, i sprawdzajcie, czy agent umie się przyznać do braku. Pięć minut testu oszczędza późniejsze tłumaczenia się przed klientem.",
       ],
     },
@@ -672,7 +672,7 @@ export const LESSONS: Lesson[] = [
       paragraphs: [
         "W rozmowie telefonicznej padają dane osobowe, nawet jeśli nikt tego tak nie nazywa. Imię i nazwisko, numer telefonu, adres, numer zamówienia, czasem PESEL. W przychodni prawie zawsze pojawia się informacja o stanie zdrowia, a to kategoria wymagająca ostrożniejszego traktowania niż nazwisko i telefon.",
         "Administratorem tych danych jest Wasza firma. Dostawca voicebota przetwarza je na Wasze zlecenie i dlatego potrzebna jest umowa powierzenia. Nie podpisujcie jej w ciemno.",
-        "Hosting utrzymujemy w Polsce albo w chmurze UE, zgodnie z RODO. Głos opieramy na ElevenLabs, więc ten dostawca występuje w łańcuchu jako podprocesor i nie ma sensu tego chować pod dywan. Stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001, natomiast certyfikatu ISO nie posiadamy i nie będziemy tego przedstawiać inaczej. Jeśli ktoś na rynku obiecuje Wam certyfikat, poproście o numer i jednostkę certyfikującą. Przed podpisem przejdźcie umowę punkt po punkcie i sprawdźcie, czy stoi w niej wszystko, co stać powinno.",
+        "Hosting utrzymujemy w Polsce albo w chmurze UE, zgodnie z RODO. Głos opieramy na ElevenLabs, więc ten dostawca występuje w łańcuchu jako podprocesor i nie ma sensu tego chować pod dywan. Jeśli ktoś na rynku obiecuje Wam certyfikat bezpieczeństwa, poproście o numer i jednostkę certyfikującą. Przed podpisem przejdźcie umowę punkt po punkcie i sprawdźcie, czy stoi w niej wszystko, co stać powinno.",
       ],
       list: [
         "Zakres danych, które trafiają do systemu, i cel ich przetwarzania",
@@ -708,7 +708,7 @@ export const LESSONS: Lesson[] = [
     },
     {
       q: "Gdzie trafiają dane z rozmów?",
-      a: "Hosting utrzymujemy w Polsce lub w chmurze UE, zgodnie z RODO. Głos opieramy na ElevenLabs, więc ten dostawca jest podprocesorem i wpisujemy go do dokumentacji. Stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001, samego certyfikatu ISO nie mamy.",
+      a: "Hosting utrzymujemy w Polsce lub w chmurze UE, zgodnie z RODO. Głos opieramy na ElevenLabs, więc ten dostawca jest podprocesorem i wpisujemy go do dokumentacji.",
     },
     ],
     related: [
@@ -1178,14 +1178,14 @@ export const LESSONS: Lesson[] = [
           "Do firmy transportowej dzwonią dwie osoby o zupełnie różnych potrzebach. Pierwsza chce wiedzieć, o której odjeżdża autobus i czy zdąży na przesiadkę. Druga pyta, gdzie jest jej paleta i czy dojedzie przed weekendem. Jeśli agent zacznie rozmowę od ogólnego „w czym mogę pomóc”, obie osoby zaczną opowiadać po swojemu, a wy dostaniecie transkrypcje, z których niewiele wynika.",
           "Dlatego pierwsze zdanie ma rozdzielić ruch. Brzmi to tak: „Dzień dobry, tu automatyczny asystent [nazwa firmy]. Rozmawia Pan z systemem AI. Dzwoni Pan w sprawie kursu i rozkładu, czy w sprawie przesyłki?”. Informacja o AI nie jest grzecznościowym dodatkiem. Unijny obowiązek informowania rozmówcy, że po drugiej stronie jest sztuczna inteligencja, ma termin stosowania 2 sierpnia 2026, więc lepiej wpisać to zdanie od razu, niż dopisywać je potem w pośpiechu.",
           "Rozdzielenie na starcie daje jeszcze jedną rzecz: dwa osobne zestawy danych. Gałąź pasażerska sięga do rozkładu. Gałąź przesyłkowa sięga do systemu zleceń. Agent, który miesza jedno z drugim, prędzej czy później odpowie na pytanie o paletę godziną odjazdu autobusu.",
-          "Zbudowaliśmy publiczne demo transportowe, żeby pokazać, jak agent zachowuje się na prawdziwych, nierównych danych rozkładowych. Stoi ono na publicznie dostępnym rozkładzie PKS Gryfice: 6 przystanków i 276 odjazdów. Przewoźnik nie jest naszym klientem, a dane pochodzą ze źródła jawnego. Traktujcie to jako poligon, nie jako opis wdrożenia.",
+          "Zbudowaliśmy publiczne demo transportowe, żeby pokazać, jak agent zachowuje się na prawdziwych, nierównych danych rozkładowych. Stoi ono na publicznie dostępnym rozkładzie regionalnego przewoźnika: 6 przystanków i 276 odjazdów. Przewoźnik nie jest naszym klientem, a dane pochodzą ze źródła jawnego. Traktujcie to jako poligon, nie jako opis wdrożenia.",
         ],
       },
       {
         h2: "Pasażer: skąd, dokąd, kiedy",
         paragraphs: [
           "Rozmowa pasażerska ma komplet zmiennych: przystanek początkowy, przystanek docelowy, datę oraz porę dnia. Agent pyta o nie pojedynczo, bo człowiek przez telefon nie odpowiada na listę. „Z którego przystanku Pani wyjeżdża?”, potem „Dokąd Pani jedzie?”, potem „Jedzie Pani dzisiaj czy w inny dzień?”. Dopiero na końcu doprecyzowanie: „Rano czy po południu?”.",
-          "Kiedy agent ma komplet, podaje godziny i od razu mówi, skąd je ma: „Z Gryfic do Trzebiatowa w piątek mam dwa odjazdy przed południem, o 6:40 i 11:05. Godziny czytam z rozkładu obowiązującego od 1 marca”. Ten drugi człon wygląda na zbędny, dopóki rozmowa nie trafi na dzień świąteczny albo objazd. Wtedy ratuje sytuację, bo pasażer wie, na czym opiera się odpowiedź, i sam dopyta.",
+          "Kiedy agent ma komplet, podaje godziny i od razu mówi, skąd je ma: „Z centrum do szpitala w piątek mam dwa odjazdy przed południem, o 6:40 i 11:05. Godziny czytam z rozkładu obowiązującego od 1 marca”. Ten drugi człon wygląda na zbędny, dopóki rozmowa nie trafi na dzień świąteczny albo objazd. Wtedy ratuje sytuację, bo pasażer wie, na czym opiera się odpowiedź, i sam dopyta.",
           "Najważniejsze zdanie w tym scenariuszu jest krótkie: „Nie mam takiego kursu w rozkładzie”. Bez ozdobników, bez „chyba”, bez „raczej nie kursuje”. Model, który w tym miejscu improwizuje, wysyła kogoś na przystanek o godzinie, której nie ma, a taki błąd wraca do was telefonem od zdenerwowanego człowieka. Zaraz po tym zdaniu agent daje wyjście: „Mogę sprawdzić inny dzień albo przełączyć Panią do dyspozytora. Co wybieramy?”.",
           "Zanim agent w ogóle otworzy rozkład, musi mieć zebrane cztery rzeczy, i każda z nich ma własną pułapkę.",
         ],
@@ -1233,7 +1233,7 @@ export const LESSONS: Lesson[] = [
         a: "Powiedzieć wprost: „Nie mam takiego kursu w rozkładzie”. Zaraz potem zaproponować dwie drogi, czyli sprawdzenie innego dnia albo przełączenie do dyspozytora. Improwizacja w tym miejscu kończy się pasażerem na pustym przystanku.",
       },
       {
-        q: "Czy demo transportowe na danych PKS Gryfice oznacza, że przewoźnik jest waszym klientem?",
+        q: "Czy demo transportowe na danych regionalnego przewoźnika oznacza, że przewoźnik jest waszym klientem?",
         a: "Nie. Demo powstało na publicznie dostępnych danych rozkładowych (6 przystanków, 276 odjazdów) i pokazuje zachowanie agenta na realnym zbiorze godzin. Przewoźnik nie jest naszym klientem i nie zamawiał tego wdrożenia.",
       },
       {

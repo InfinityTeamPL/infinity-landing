@@ -60,7 +60,7 @@ const content: SeoLandingContent = {
       paragraphs: [
         'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni w Messengerze pod postem, część na WhatsAppie, reszta mailem, który ląduje w skrzynce sklep@. Utrzymywanie osobnego bota w każdym miejscu to podwójna robota i cztery różne odpowiedzi na to samo pytanie. Budujemy więc jednego agenta z jedną bazą wiedzy i podpinamy go do wybranych kanałów, a obsługujemy ich ponad 23. Może działać w jednym albo w kilku naraz.',
         'Szczyty to drugi powód, dla którego sklepy w ogóle o tym myślą. W tygodniu Black Friday i w grudniu ruch na czacie potrafi się zwielokrotnić z dnia na dzień, a zespół obsługi zostaje ten sam, bo nikt nie zatrudni czterech osób na dziesięć dni. Agent obsługuje wiele rozmów jednocześnie, więc kolejka nie rośnie razem z ruchem. Warto to uruchomić z zapasem, najlepiej miesiąc przed sezonem, żeby zdążyć poprawić odpowiedzi na spokojnie.',
-        'Dane klientów, transkrypcje rozmów i numery zamówień trzymamy na serwerach w Polsce, zgodnie z RODO i według standardów bezpieczeństwa zgodnych z normą ISO 27001. Ze sklepem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres przechowywania rozmów i dostęp do nich. Samego agenta budujemy na OpenClaw, otwartym frameworku z ponad 380 tysiącami gwiazdek na GitHubie. Oficjalnym partnerem projektu nie jesteśmy, po prostu na nim pracujemy, a dla sklepu ważne jest to, że warstwa agentowa nie jest zamkniętym pudełkiem jednego dostawcy.',
+        'Dane klientów, transkrypcje rozmów i numery zamówień trzymamy na serwerach w Polsce, zgodnie z RODO. Ze sklepem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres przechowywania rozmów i dostęp do nich.',
         'Publicznego wdrożenia w e-commerce, którym moglibyśmy się tu pochwalić, nie mamy i nie zamierzamy takiego wymyślać. Kliknąć da się nasze dema głosowe: pod asystenci-glosowi.vercel.app stoi pięciu asystentów branżowych, a pod pks-gryfice-demo.vercel.app agent odpowiadający na pytania o rozkłady jazdy na publicznych danych przewoźnika, który naszym klientem nie jest. Oba zbudowaliśmy sami, do pokazywania. Poza tym prowadzimy własne produkty, platformę ClawLabs i Superkadrową, więc układ „agent, baza wiedzy, integracje" znamy również od strony kogoś, komu ten system musi działać każdego dnia.',
       ],
     },
@@ -180,7 +180,7 @@ const content: SeoLandingContent = {
     {
       question: 'Co z RODO i danymi klientów sklepu?',
       answer:
-        'Transkrypcje rozmów, adresy e-mail i numery zamówień przechowujemy na serwerach w Polsce, zgodnie z RODO i według standardów bezpieczeństwa zgodnych z normą ISO 27001. Ze sklepem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres retencji, dostęp do rozmów i zasady usuwania. Agent zbiera przy tym minimum potrzebne do załatwienia sprawy, a przy pytaniu o czas dostawy nie potrzebuje żadnych danych osobowych.',
+        'Transkrypcje rozmów, adresy e-mail i numery zamówień przechowujemy na serwerach w Polsce, zgodnie z RODO. Ze sklepem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres retencji, dostęp do rozmów i zasady usuwania. Agent zbiera przy tym minimum potrzebne do załatwienia sprawy, a przy pytaniu o czas dostawy nie potrzebuje żadnych danych osobowych.',
     },
     {
       question: 'Czy chatbot wytrzyma Black Friday?',

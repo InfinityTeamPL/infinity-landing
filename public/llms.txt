@@ -2,11 +2,10 @@
 
 > Polska firma budująca agentów AI dla przedsiębiorstw: agentów głosowych odbierających telefony, chatboty wielokanałowe i automatyzację procesów. Siedziba w Zamościu, dane klientów na serwerach w Polsce i UE.
 
-Infinity Tech Group sp. z o.o. wdraża agentów AI w polskich firmach. Budujemy na otwartym frameworku OpenClaw, głos opieramy na ElevenLabs. Prowadzimy też własne produkty: platformę hostingową ClawLabs i Superkadrową, czyli kadrową AI cytującą Kodeks pracy.
+Infinity Tech Group sp. z o.o. wdraża agentów AI w polskich firmach. Agentów piszemy sami (Vercel AI SDK, PostgreSQL), głos opieramy na ElevenLabs. Prowadzimy też własne produkty: platformę hostingową ClawLabs i Superkadrową, czyli kadrową AI cytującą Kodeks pracy.
 
 Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie. Mniejsze projekty zajmują 2–4 tygodnie, większe 1–3 miesiące. Pierwsza konsultacja jest bezpłatna.
 
-Zastrzeżenie: stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001, ale nie posiadamy certyfikatu ISO. Demo transportowe działa na publicznych danych rozkładowych PKS Gryfice, przewoźnik nie jest naszym klientem.
 
 ## Usługi
 
@@ -47,7 +46,6 @@ Zastrzeżenie: stosujemy standardy bezpieczeństwa zgodne z normą ISO 27001, al
 - [KSeF a AI](https://www.infinityteam.io/blog/ksef-a-automatyzacja-faktur-ai): co po KSeF robi zwykły program (odczyt XML, parowanie przelewu po numerze KSeF), a gdzie pomaga agent AI (dekretacja, dopasowanie do zamówień, dokumenty spoza KSeF); terminy na grudzień 2026
 - [Bielik i PLLuM](https://www.infinityteam.io/blog/bielik-i-pllum-polskie-modele-jezykowe): polskie modele językowe w 2026 roku, wersje i licencje (modele PLLuM z „nc” w nazwie są tylko do badań) oraz kiedy model na własnym serwerze ma sens, a kiedy lepszy jest duży model komercyjny
 - [Ile trwa wdrożenie agenta AI](https://www.infinityteam.io/blog/ile-trwa-wdrozenie-agenta-ai): z czego składa się harmonogram, co go wydłuża i przykładowe terminy dla chatbota, voicebota z kalendarzem i automatyzacji wieloetapowej
-- [OpenClaw Polska](https://www.infinityteam.io/openclaw): wdrożenia otwartego frameworka agentów AI
 
 ## Materiały edukacyjne (bezpłatne, bez rejestracji)
 

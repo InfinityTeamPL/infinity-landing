@@ -59,7 +59,7 @@ const content: BlogArticleContent = {
       heading: 'Od czego zacząć z AI w małej firmie',
       paragraphs: [
         'Dwa z powyższych punktów da się naprawić w tydzień: spisać procedurę i policzyć zgłoszenia. Reszta to praca na miesiące i lepiej ją wykonać przed wdrożeniem niż w jego trakcie, kiedy licznik abonamentu już bije. Jeśli natomiast grunt jest w porządku, cała rzecz sprowadza się do wyboru jednego procesu. Nie działu IT, nie budżetu korporacji. Jednego procesu.',
-        'Konkrety z naszego podwórka, żeby nie zostać przy ogólnikach. Zbudowaliśmy publiczne demo agenta głosowego na otwartych danych rozkładowych PKS Gryfice: 6 przystanków, 276 odjazdów, przy każdej odpowiedzi podane źródło godziny. To nasza prezentacja techniczna, a nie wdrożenie u przewoźnika. PKS Gryfice nie jest naszym klientem i nikt nam tej pracy nie zlecał. Zrobiliśmy je sami, żeby dało się kliknąć i posłuchać zamiast czytać slajd.',
+        'Konkrety z naszego podwórka, żeby nie zostać przy ogólnikach. Zbudowaliśmy publiczne demo agenta głosowego na otwartych danych rozkładowych regionalnego przewoźnika: 6 przystanków, 276 odjazdów, przy każdej odpowiedzi podane źródło godziny. To nasza prezentacja techniczna, a nie wdrożenie u przewoźnika. Przewoźnik nie jest naszym klientem i nikt nam tej pracy nie zlecał. Zrobiliśmy je sami, żeby dało się kliknąć i posłuchać zamiast czytać slajd.',
         'Superkadrowa (Janina) to nasz własny produkt, wirtualna kadrowa, która cytuje konkretne artykuły Kodeksu pracy i pilnuje terminów ZUS oraz PIT. Też utrzymujemy ją sami, więc nie jest to referencja klienta. Po stronie klienckiej mamy aplikację AI do zarządzania gospodarstwem rolnym, działającą produkcyjnie pod NDA, oraz platformę kojarzącą startupy z inwestorami.',
         'Wspólny mianownik jest jeden: każdy z tych projektów dotyczy jednego obszaru. Nikt nie wdrażał „AI w całej firmie". W demie transportowym zaczęliśmy od pytań o godziny odjazdów, bo to najbardziej powtarzalny ruch na infolinii przewoźnika. W kadrach od terminów i dokumentów, bo tam pomyłka kosztuje najwięcej. Wybór pierwszego procesu waży więcej niż wybór technologii. I bywa przewrotnie: proces, który boli najbardziej, często jest najgorszym kandydatem, bo jest zbyt nieregularny, żeby dało się go opisać regułami.',
       ],
@@ -106,7 +106,7 @@ const content: BlogArticleContent = {
       heading: 'RODO od pierwszego dnia, nie na końcu',
       paragraphs: [
         'Częsty scenariusz: firma buduje agenta, a o dane osobowe pyta prawnik dwa dni przed startem produkcyjnym. Wtedy okazuje się, że nagrania rozmów lecą na serwery poza Europą, nikt nie podpisał umowy powierzenia, a dzwoniący nie był informowany, że rozmawia z maszyną. Naprawianie tego po fakcie kosztuje więcej niż zrobienie tego porządnie od początku.',
-        'Zgodność z RODO powinna być punktem projektu od pierwszego dnia: gdzie fizycznie są przetwarzane dane, kto ma do nich dostęp, jak długo są przechowywane i skąd klient wie, że po drugiej stronie jest AI. W naszych wdrożeniach dane zostają na serwerach w Polsce, a całość projektujemy według standardów bezpieczeństwa zgodnych z normą ISO 27001. Certyfikatu tej normy nie posiadamy i nie twierdzimy inaczej.',
+        'Zgodność z RODO powinna być punktem projektu od pierwszego dnia: gdzie fizycznie są przetwarzane dane, kto ma do nich dostęp, jak długo są przechowywane i skąd klient wie, że po drugiej stronie jest AI. W naszych wdrożeniach dane zostają na serwerach w Polsce.',
         'Dla części klientów końcowych to nie jest formalność do odhaczenia, tylko warunek, żeby w ogóle chcieli rozmawiać z automatem. Informacja o tym, że rozmówca ma do czynienia z AI, wchodzi u nas w pierwsze zdanie powitania. Ukrywanie tego psuje zaufanie szybciej, niż cokolwiek zyskuje.',
       ],
     },
@@ -174,7 +174,7 @@ const content: BlogArticleContent = {
     {
       question: 'Czy dane naszych klientów zostaną w Polsce?',
       answer:
-        'Tak. Dane przetwarzamy na serwerach w Polsce, zgodnie z RODO, i podpisujemy umowę powierzenia przetwarzania. Pracujemy według standardów bezpieczeństwa zgodnych z normą ISO 27001, ale certyfikatu tej normy nie posiadamy. Osobno ustalamy kwestię modelu językowego, bo tu wybór należy do klienta i ma wpływ na to, dokąd trafiają treści rozmów.',
+        'Tak. Dane przetwarzamy na serwerach w Polsce, zgodnie z RODO, i podpisujemy umowę powierzenia przetwarzania. Osobno ustalamy kwestię modelu językowego, bo tu wybór należy do klienta i ma wpływ na to, dokąd trafiają treści rozmów.',
     },
     {
       question: 'Co jeśli po pilocie uznamy, że to nie dla nas?',

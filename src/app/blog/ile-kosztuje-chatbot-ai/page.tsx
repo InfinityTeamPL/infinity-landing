@@ -46,7 +46,7 @@ const content: BlogArticleContent = {
       paragraphs: [
         'Rynek dzieli się na dwa światy. Pierwszy to gotowe platformy SaaS. Płacisz abonament od kilkuset złotych miesięcznie, dostajesz panel i sam składasz bota z klocków. Sensowne, jeśli masz czas, prostą ofertę i wystarczy Ci bot odpowiadający na kilkanaście typowych pytań. Minus jest taki, że scenariusze, treści i utrzymanie robisz sam, a możliwości kończą się tam, gdzie kończy się szablon. Tę granicę poznaje się zwykle w trzecim miesiącu, przy pierwszej integracji, której nie ma na liście.',
         'Drugi świat to agenci szyci na miarę i tu jesteśmy my. Wdrożenie zaczyna się od 5 000 zł netto przy mniejszym zakresie. Przy rozbudowanych systemach z wieloma integracjami przechodzimy na wycenę indywidualną, bo podanie widełek bez znajomości Waszych systemów byłoby zgadywaniem. Utrzymanie to trzy pakiety: Starter 249 zł, Standard 499 zł i Premium 799 zł netto miesięcznie. Różnią się zakresem opieki i czasem reakcji.',
-        'Czas realizacji jest równie konkretny. Mniejsze wdrożenie zamykamy w 2 do 4 tygodni, większe projekty z integracjami i własną bazą wiedzy trwają od miesiąca do trzech. Budujemy na OpenClaw, otwartym frameworku z ponad 380 tysiącami gwiazdek na GitHubie. Nie jesteśmy jego oficjalnym partnerem, po prostu na nim pracujemy. Dla Ciebie ma to jeden praktyczny skutek: nie płacisz licencji za zamknięty silnik, tylko za pracę i dopasowanie do Twojej firmy.',
+        'Czas realizacji jest równie konkretny. Mniejsze wdrożenie zamykamy w 2 do 4 tygodni, większe projekty z integracjami i własną bazą wiedzy trwają od miesiąca do trzech. Nie sprzedajemy licencji na zamknięty silnik. Płacisz za pracę i dopasowanie agenta do Twojej firmy.',
         'Dla porządku, u innych agencji w Polsce zobaczysz i kwoty podobne do naszych, i wyceny kilkukrotnie wyższe przy projektach korporacyjnych. Pytaj o rozbicie i o to, co konkretnie wchodzi w cenę. Zwłaszcza o jedno: czy w kwocie wdrożenia mieszczą się poprawki po pierwszych tygodniach ruchu. Bo pierwsza wersja bota nigdy nie jest tą docelową i to właśnie te poprawki decydują, czy narzędzie zacznie działać.',
       ],
     },
@@ -68,7 +68,7 @@ const content: BlogArticleContent = {
         'Niska cena na start potrafi być najdroższą opcją w skali roku. Zanim podpiszesz cokolwiek z dostawcą kuszącym abonamentem za grosze, sprawdź w umowie cztery rzeczy.',
         'Limity wiadomości. Wiele platform liczy każdą interakcję i po przekroczeniu pakietu dolicza opłaty albo po prostu wyłącza bota w połowie miesiąca. Jeśli chatbot ma obsłużyć ruch z kampanii reklamowej, tani abonament potrafi urosnąć kilkukrotnie. Policz to na swoim szczycie, nie na średniej.',
         'Własność danych. Rozmowy Twoich klientów mówią, o co pytają, czego nie znajdują na stronie i w którym miejscu rezygnują. To materiał, na którym da się poprawić ofertę, a nie tylko bota. U części dostawców zostaje on na ich serwerach, w ich formacie, bez sensownego eksportu. My trzymamy dane na serwerach w Polsce i pozostają one Twoje.',
-        'Zamknięcie u dostawcy. Jeśli bot powstał w zamkniętym systemie konkretnej platformy, zmiana firmy oznacza budowę wszystkiego od nowa: scenariuszy, bazy wiedzy, integracji. Otwarty framework taki jak OpenClaw daje wyjście awaryjne, bo kod i konfiguracja są przenośne.',
+        'Zamknięcie u dostawcy. Jeśli bot powstał w zamkniętym systemie konkretnej platformy, zmiana firmy oznacza budowę wszystkiego od nowa: scenariuszy, bazy wiedzy, integracji. Dlatego przed podpisaniem umowy warto ustalić, w jakim formacie dostaniesz bazę wiedzy i scenariusze, jeśli zechcesz odejść.',
         'Kto płaci za poprawki. To pytanie zadaje najmniej osób, a rachunek za nie potrafi zaskoczyć. Zapytaj wprost, ile zmian w scenariuszach mieści się w abonamencie i co się dzieje, gdy zmienicie cennik albo dołożycie nową usługę. U nas te poprawki siedzą w pakiecie utrzymaniowym, a ich zakres różni się między Starterem a Premium.',
       ],
     },
@@ -147,12 +147,12 @@ const content: BlogArticleContent = {
     {
       question: 'Co z RODO i danymi moich klientów?',
       answer:
-        'Rozmowy z chatbotem to dane osobowe, więc dostawcę trzeba o to pytać wprost. W naszych wdrożeniach dane przetwarzamy na serwerach w Polsce, zgodnie z RODO, a bezpieczeństwo opieramy na standardach zgodnych z normą ISO 27001. Samego certyfikatu ISO nie posiadamy i mówimy o tym otwarcie. Dane z rozmów pozostają własnością Twojej firmy, masz do nich dostęp i możesz je wyeksportować.',
+        'Rozmowy z chatbotem to dane osobowe, więc dostawcę trzeba o to pytać wprost. W naszych wdrożeniach dane przetwarzamy na serwerach w Polsce, zgodnie z RODO. Dane z rozmów pozostają własnością Twojej firmy, masz do nich dostęp i możesz je wyeksportować.',
     },
     {
       question: 'Co zostaje z wdrożenia, jeśli po roku zrezygnujemy?',
       answer:
-        'Dane z rozmów i baza wiedzy są Wasze, więc dostajecie je w eksporcie. Agent stoi na OpenClaw, otwartym frameworku, więc konfiguracja i scenariusze są przenośne, a nie zamknięte w panelu jednego dostawcy. Zadaj to pytanie każdemu dostawcy przed podpisaniem umowy: okres wypowiedzenia, format eksportu i to, co konkretnie zostaje po Waszej stronie, gdy współpraca się kończy.',
+        'Dane z rozmów i baza wiedzy są Wasze, więc dostajecie je w eksporcie. Zadaj to pytanie każdemu dostawcy przed podpisaniem umowy: okres wypowiedzenia, format eksportu i to, co konkretnie zostaje po Waszej stronie, gdy współpraca się kończy.',
     },
   ],
   related: [
