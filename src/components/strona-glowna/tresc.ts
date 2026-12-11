@@ -26,8 +26,8 @@ export const SOCIAL = [
 
 export const HERO = {
   podtytul: 'Budujemy w Polsce · wdrażamy w prawdziwych firmach',
-  lead: 'Budujemy agentów AI i aplikacje, które biorą na siebie powtarzalną robotę: telefony od klientów, faktury z KSeF, dokumenty kadrowe, raporty z Excela. Zaczynamy od jednego procesu i pokazujemy działającą wersję, zanim trafi do Twoich klientów.',
-  cta: 'Umów konsultację',
+  lead: 'Budujemy agentów AI i aplikacje, które odbierają telefony, obsługują faktury z KSeF i przygotowują dokumenty kadrowe oraz raporty z Excela. Zaczynamy od jednego procesu.',
+  cta: 'Napisz w sprawie konsultacji',
   ctaDrugie: 'Dowiedz się więcej',
   motto: 'Automatyzujemy procesy, aby Twój biznes mógł rosnąć bez granic.',
   miejsce: 'Zamość · Polska',
@@ -35,7 +35,7 @@ export const HERO = {
 };
 
 export const STATYSTYKI = [
-  { wartosc: '92%', opis: 'firm w Polsce nie korzysta jeszcze z AI (Eurostat 2025)' },
+  { wartosc: '8,4%', opis: 'badanych firm w Polsce z co najmniej 10 pracującymi korzystało z AI', zrodlo: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2' },
   { wartosc: '8', opis: 'produktów i projektów, które pokazujemy z nazwy' },
   { wartosc: '2-4 tyg.', opis: 'do pierwszego działającego agenta, przy małym zakresie' },
   { wartosc: '24/7', opis: 'agent odbiera telefony i wiadomości także w nocy' },
@@ -109,9 +109,17 @@ export const ZASTOSOWANIA = [
   { tytul: 'AI u Was, nie w chmurze', tresc: 'Dla danych, które nie mogą wyjść z firmy: lokalny model (Bielik, Llama) na Waszym serwerze albo komputerze, z tymi samymi agentami na wierzchu.' },
 ];
 
+export const REALIZACJA_JASIEL = {
+  id: 'realizacja-pgzk-jasiel',
+  klient: 'PGZK-Jasiel',
+  proces: 'Przypisywanie kursów do linii',
+  wynik: 'Z dnia do kilku minut',
+};
+
 export const REALIZACJE = [
   {
-    sektor: 'Transport · PGZK-Jasiel',
+    id: REALIZACJA_JASIEL.id,
+    sektor: `Transport · ${REALIZACJA_JASIEL.klient}`,
     tytul: 'Analiza przychodów z kursów dla przewoźnika',
     opis: 'Prezes sam wgrywa miesięczne raporty XLS z systemu biletowego i widzi sieć, linię i kurs: pasażerów, kilometry, liczbę kursów, przychód na kilometr. Do tego bilety imienne policzone według gmin i lista kursów, które odstają od własnej normy. Parser znosi przesunięte kolumny, kilka wersji rozkładu w jednym pliku i pomieszane kwoty netto i brutto. Przypisanie kursów do linii, które zajmowało dzień, trwa kilka minut. Działa na produkcji od listopada 2026.',
     tagi: ['Produkcja', 'Raporty XLS', 'Bez AI, i dobrze'],
@@ -170,7 +178,7 @@ export const REALIZACJE = [
     link: 'https://www.asystenciglosowi.xyz',
     linkEtykieta: 'Porozmawiaj z asystentem',
   },
-] as { sektor: string; tytul: string; opis: string; tagi: string[]; link?: string; linkEtykieta?: string }[];
+] as { id?: string; sektor: string; tytul: string; opis: string; tagi: string[]; link?: string; linkEtykieta?: string }[];
 
 export const WYROZNIKI = [
   { tytul: 'Sami z tego korzystamy', tresc: 'Nie odsprzedajemy cudzego oprogramowania. ClawLabs, Superkadrowa, AgriClaw i Zleć Mi To to nasze produkty i na nich sprawdzamy rzeczy, zanim zaproponujemy je klientom.' },

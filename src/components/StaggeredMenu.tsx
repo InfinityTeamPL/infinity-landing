@@ -442,6 +442,24 @@ export const StaggeredMenu = ({
 
 
 
+  useLayoutEffect(() => {
+    if (panelRef.current) panelRef.current.inert = !open;
+  }, [open]);
+
+  React.useEffect(() => {
+    if (!open) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      toggleBtnRef.current?.focus();
+      closeMenu();
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [open, closeMenu]);
+
   const [hidden, setHidden] = React.useState(false);
   const [onDark, setOnDark] = React.useState(true);
   React.useEffect(() => {
@@ -573,7 +591,7 @@ export const StaggeredMenu = ({
         <button
           ref={toggleBtnRef}
           className={`sm-toggle${onDark ? ' sm-toggle-hero' : ' sm-toggle-scroll'}`}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
           aria-expanded={open}
           aria-controls="staggered-menu-panel"
           onClick={toggleMenu}
@@ -597,7 +615,12 @@ export const StaggeredMenu = ({
 
 
 
-      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open}>
+      <aside
+        id="staggered-menu-panel"
+        ref={panelRef}
+        className="staggered-menu-panel"
+        aria-hidden={!open}
+      >
         <div className="sm-panel-inner">
           <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
             {items && items.length ? (
