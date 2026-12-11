@@ -134,6 +134,7 @@ const content: BlogArticleContent = {
     },
   ],
   related: [
+    { label: 'Bielik i PLLuM na własnym serwerze', href: '/blog/bielik-i-pllum-polskie-modele-jezykowe' },
     { label: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026', href: '/blog/ai-act-chatboty-obowiazki' },
     { label: 'Słownik AI: RODO, BYOK, self-hosting i reszta pojęć', href: '/slownik' },
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },

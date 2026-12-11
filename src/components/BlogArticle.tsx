@@ -74,7 +74,8 @@ function buildJsonLd(c: BlogArticleContent) {
 
 export default function BlogArticle({ content }: { content: BlogArticleContent }) {
   const c = content;
-  const dateLabel = new Date(c.datePublished + 'T00:00:00').toLocaleDateString('pl-PL', {
+  const displayDate = c.dateModified ?? c.datePublished;
+  const dateLabel = new Date(displayDate + 'T00:00:00').toLocaleDateString('pl-PL', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -99,7 +100,8 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
       <main id="tresc" tabIndex={-1} className="max-w-3xl mx-auto px-6 pb-20">
         <article>
           <p className="text-xs uppercase tracking-widest mt-10 mb-4" style={{ color: 'var(--accent-text)' }}>
-            {dateLabel}
+            {c.dateModified ? 'Aktualizacja ' : 'Opublikowano '}
+            <time dateTime={displayDate}>{dateLabel}</time>
           </p>
           <h1 className="text-3xl md:text-4xl font-bold leading-tight mb-5" style={{ letterSpacing: '-0.022em' }}>
             {c.title}

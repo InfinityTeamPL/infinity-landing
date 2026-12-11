@@ -183,6 +183,7 @@ const content: BlogArticleContent = {
     },
   ],
   related: [
+    { label: 'Jak polskie firmy korzystają z AI według GUS i PARP', href: '/blog/ai-w-polskich-firmach-2026' },
     { label: 'Automatyzacja procesów AI', href: '/uslugi/automatyzacja-procesow-ai' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
     { label: 'Kalkulator ROI', href: '/kalkulator' },

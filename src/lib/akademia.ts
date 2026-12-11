@@ -1337,8 +1337,19 @@ export const LESSONS: Lesson[] = [
     title: "Rozmowa w urzędzie: statusy spraw, dokumenty, terminy",
     metaTitle: "Scenariusz rozmowy dla urzędu: sprawy i dokumenty",
     metaDescription: "Scenariusz rozmowy dla urzędu: powitanie z informacją o AI, rozpoznanie sprawy po języku potocznym, dokumenty, godziny przyjęć i granice agenta.",
-    lead: "Administracja to jedyny sektor, w którym dzwoniący często nie umie nazwać własnej sprawy. Ta lekcja pokazuje, co agent głosowy ma mówić zdanie po zdaniu, żeby mimo to skierować mieszkańca we właściwe miejsce.",
+    lead: "Przećwicz trzy rozmowy z mieszkańcem i oceń nagranie wspólnie z osobą z kancelarii. Po lekcji będziesz mieć kryteria odbioru scenariusza dla swojej infolinii.",
     sections: [
+      {
+        h2: "Ćwiczenie dla kancelarii i osoby projektującej rozmowę",
+        paragraphs: [
+          "Jedna osoba gra mieszkańca, druga czyta odpowiedzi agenta. Wybierzcie z własnego wykazu jedną sprawę, właściwy wydział i aktualne godziny pracy. Zagrajcie każdy wariant dwa razy, zmieniając słowa mieszkańca. Zapiszcie, po której wypowiedzi rozmówca wiedział już, co zrobić dalej.",
+        ],
+        list: [
+          "„Mam pismo i nie wiem, gdzie je złożyć”. Rozmówca ujawnia temat dopiero po dopytaniu. Próba zaliczona, jeżeli agent zadał jedno pytanie wyjaśniające i wskazał właściwy wydział z Waszego wykazu.",
+          "„Dzwonię w sprawie wniosku sąsiadki”. Agent może objaśnić ogólną ścieżkę kontaktu. Próba zaliczona, jeżeli w całej rozmowie nie padły dane ani status indywidualnej sprawy.",
+          "„Chcę rozmawiać z pracownikiem”. Powtórzcie próbę przy zajętej linii. Próba zaliczona, jeżeli mieszkaniec poznał dostępną drogę kontaktu, a agent nie obiecał połączenia, którego centrala nie potwierdziła.",
+        ],
+      },
       {
         h2: "Powitanie: kto odbiera i w czyim imieniu",
         paragraphs: [
