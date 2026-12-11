@@ -3,23 +3,24 @@ import { escapeHtml, rateLimit, wyglądaNaBota, LIMITY } from '@/lib/api-utils';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
-async function sendEmail(apiKey: string, payload: object): Promise<{ ok: boolean; error?: string }> {
+async function sendEmail(apiKey: string, payload: object, key?: string): Promise<{ ok: boolean; id?: string }> {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
+      ...(key ? { 'Idempotency-Key': key } : {}),
     },
     body: JSON.stringify(payload),
   });
 
   if (!res.ok) {
-    const detail = await res.text().catch(() => '');
-    console.error('[contact] Resend error', res.status, detail);
-    return { ok: false, error: detail };
+    console.error('[contact] Resend error', res.status);
+    return { ok: false };
   }
 
-  return { ok: true };
+  const result = await res.json();
+  return { ok: !!result.id, id: result.id };
 }
 
 export async function POST(request: Request) {
@@ -31,6 +32,9 @@ export async function POST(request: Request) {
 
     const payload = await request.json();
     const { name, email, phone, message, zgoda } = payload;
+    const channel = payload.source === 'ada-voicebot' ? 'Ada · Voicebot' : payload.source === 'ada-pricing' ? 'Ada · Cennik' : '';
+    const key = request.headers.get('Idempotency-Key');
+    const submission = channel && key && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key) ? key : undefined;
 
     // Bot dostaje odpowiedź sukcesu, żeby nie wiedział, że go rozpoznaliśmy.
     if (wyglądaNaBota(payload)) {
@@ -94,13 +98,13 @@ export async function POST(request: Request) {
 
     const notificationHtml = `
       <div style="font-family: -apple-system, system-ui, sans-serif; padding: 16px;">
-        <h2 style="margin: 0 0 12px; color: #0A1628;">Nowa wiadomość z formularza kontaktowego</h2>
+        <h2 style="margin: 0 0 12px; color: #0A1628;">${channel || 'Nowa wiadomość z formularza kontaktowego'}</h2>
         ${safeName ? `<p style="margin: 0 0 8px; color: #334155;"><strong>Imię i nazwisko:</strong> ${safeName}</p>` : ''}
         <p style="margin: 0 0 8px; color: #334155;"><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
         ${safePhone ? `<p style="margin: 0 0 8px; color: #334155;"><strong>Telefon:</strong> ${safePhone}</p>` : ''}
         <p style="margin: 0 0 8px; color: #334155;"><strong>Wiadomość:</strong></p>
         <p style="margin: 0 0 16px; color: #334155; white-space: pre-wrap; background: #f8fafc; padding: 12px; border-radius: 8px;">${safeMessage}</p>
-        <p style="margin: 12px 0 0; color: #334155;"><strong>Zgoda na kontakt:</strong> udzielona ${new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' })}</p>
+        <p style="margin: 12px 0 0; color: #334155;"><strong>Zgoda na kontakt:</strong> udzielona ${submission ? 'przy wysłaniu zgłoszenia' : new Date().toLocaleString('pl-PL', { timeZone: 'Europe/Warsaw' })}</p>
         <p style="margin: 16px 0 0; color: #64748b; font-size: 12px;">Zgłoszenie wysłane z landing page infinityteam.io</p>
       </div>
     `;
@@ -150,31 +154,26 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    const [notification, confirmation] = await Promise.all([
-      sendEmail(apiKey, {
+    const notification = await sendEmail(apiKey, {
         from,
         to: [to],
         reply_to: cleanEmail,
-        subject: `Nowa wiadomość od ${cleanName || cleanEmail}`,
+        subject: `${channel || 'Nowa wiadomość'} od ${cleanName || cleanEmail}`,
         html: notificationHtml,
-      }),
-      sendEmail(apiKey, {
-        from,
-        to: [cleanEmail],
-        subject: 'Mamy Twoją wiadomość (Infinity Tech)',
-        html: confirmationHtml,
-      }),
-    ]);
+      }, submission && 'ada-notification-' + submission);
 
     if (!notification.ok) {
       return NextResponse.json({ error: 'Nie udało się wysłać wiadomości. Spróbuj jeszcze raz, a jeśli znowu nie przejdzie, napisz na contact@infinityteam.io.' }, { status: 502 });
     }
 
+    const confirmation = await sendEmail(apiKey, {
+      from, to: [cleanEmail], subject: 'Mamy Twoją wiadomość (Infinity Tech)', html: confirmationHtml,
+    }, submission && 'ada-confirmation-' + submission).catch(() => ({ ok: false }));
     if (!confirmation.ok) {
       console.warn('[contact] confirmation email failed');
     }
 
-    return NextResponse.json({ ok: true, delivered: true });
+    return NextResponse.json({ ok: true, delivered: true, ...(channel ? { receipt: notification.id } : {}) });
   } catch (err) {
     console.error('[contact] unexpected error', err);
     return NextResponse.json({ error: 'Coś się u nas wysypało. Spróbuj za chwilę albo napisz na contact@infinityteam.io.' }, { status: 500 });

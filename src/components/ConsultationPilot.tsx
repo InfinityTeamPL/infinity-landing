@@ -19,6 +19,11 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
   const [review, setReview] = useState(false);
   const [finished, setFinished] = useState(false);
   const [summary, setSummary] = useState('');
+  const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const submission = useRef({ key: '', payload: '' });
+  const sendingRef = useRef(false);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
@@ -35,8 +40,31 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
   }, [review, finished]);
 
   function showSummary() {
-    setSummary(latest.brief || turns.map(t => t.user).join('\n'));
+    setError('');
+    setSummary(latest.brief || turns.map(t => t.user).join('\n').slice(0, 2400));
     setReview(true);
+  }
+
+  async function submitLead() {
+    if (sendingRef.current || !consent || !email.trim() || summary.trim().length < 3) return;
+    const payload = JSON.stringify({ email: email.trim(), message: summary.trim(), zgoda: consent, source: 'ada-' + topic });
+    if (submission.current.payload !== payload) submission.current = { payload, key: crypto.randomUUID() };
+    sendingRef.current = true;
+    setSending(true);
+    setError('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submission.current.key }, body: payload,
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Nie udało się wysłać zgłoszenia.');
+      setFinished(true);
+    } catch (reason) {
+      setError(reason instanceof TypeError ? 'Sprawdź połączenie i spróbuj ponownie.' : reason instanceof Error ? reason.message : 'Spróbuj ponownie.');
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
   }
 
   async function send(raw: string) {
@@ -86,6 +114,9 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
     setTurns([]);
     setDraft('');
     setSummary('');
+    setEmail('');
+    setConsent(false);
+    submission.current = { key: '', payload: '' };
     setError('');
     setReview(false);
     setFinished(false);
@@ -104,7 +135,7 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
         </button>
       </header>
       <div id="ada-chat" hidden={!open}>
-        <p className={styles.note}>Podgląd. Użyj fikcyjnych danych. Wiadomości może przetwarzać model AI. Rozmowa nie tworzy zgłoszenia.</p>
+        <p className={styles.note}>Ada korzysta z AI. Opisz proces bez danych klientów. Na końcu możesz sprawdzić opis i wysłać go zespołowi.</p>
         <div ref={log} role="log" aria-label="Historia rozmowy" aria-live="polite" tabIndex={0} className={styles.log}>
           <p className={styles.bot}><span className="sr-only">Ada: </span>{first.text}</p>
           {turns.map((t, i) => <div key={i} className={styles.pair}>
@@ -115,15 +146,20 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
         </div>
         {turns.at(-1)?.mode === 'guided' && <p className={styles.note}>Tryb podstawowy · odpowiedzi z przygotowanych scenariuszy.</p>}
         {finished ? (
-          <div className={styles.review}><h3>Twój opis jest gotowy</h3><p className={styles.summary}>{summary}</p>
+          <div className={styles.review} role="status"><h3>Zgłoszenie wysłane</h3><p>Odpowiemy na {email}.</p><p className={styles.summary}>{summary}</p>
             <button type="button" className={styles.chip} onClick={restart}>Zacznij nową rozmowę</button>
           </div>
         ) : review ? (
-          <form className={styles.review} onSubmit={e => { e.preventDefault(); if (summary.trim()) setFinished(true); }}>
+          <form className={styles.review} onSubmit={e => { e.preventDefault(); void submitLead(); }}>
             <label htmlFor="ada-summary">Twój opis do konsultacji</label>
-            <textarea ref={editor} id="ada-summary" rows={5} maxLength={2400} value={summary} onChange={e => setSummary(e.target.value)} />
-            <div className={styles.tools}><button type="button" onClick={() => setReview(false)}>Wróć do rozmowy</button>
-              <button type="submit" className={styles.chip} disabled={!summary.trim()}>Zakończ podgląd</button></div>
+            <textarea ref={editor} id="ada-summary" rows={5} required minLength={3} disabled={sending} maxLength={2400} value={summary} onChange={e => setSummary(e.target.value)} />
+            <label htmlFor="ada-email">E-mail do odpowiedzi</label>
+            <input id="ada-email" type="email" autoComplete="email" required disabled={sending} maxLength={254} value={email} onChange={e => setEmail(e.target.value)} />
+            <label className={styles.consent}><input type="checkbox" required disabled={sending} checked={consent} onChange={e => setConsent(e.target.checked)} />
+              <span>Zgadzam się na kontakt w sprawie tego zgłoszenia. <Link href="/polityka-prywatnosci" target="_blank">Polityka prywatności</Link></span></label>
+            {error && <p role="alert">{error}</p>}
+            <div className={styles.tools}><button type="button" disabled={sending} onClick={() => setReview(false)}>Wróć do rozmowy</button>
+              <button type="submit" className={styles.chip} disabled={sending || !consent || !email.trim() || summary.trim().length < 3}>{sending ? 'Wysyłanie…' : 'Wyślij zgłoszenie'}</button></div>
           </form>
         ) : (
           <div className={styles.actions}>
@@ -137,10 +173,10 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
                 value={draft} onChange={e => setDraft(e.target.value)} enterKeyHint="send" readOnly={!!pending} autoComplete="off" />
               <button type="submit" aria-label="Wyślij wiadomość" disabled={!!pending || !draft.trim()}><ArrowUp size={21} /></button>
             </form>}
-            {limit && <p>To koniec tej sesji testowej. Możesz przejrzeć jej podsumowanie.</p>}
+            {limit && <p>Możesz teraz przejrzeć podsumowanie rozmowy.</p>}
             {!!turns.length && !pending && <div className={styles.tools}>
               <button type="button" onClick={undo}><RotateCcw size={14} /> Cofnij odpowiedź</button>
-              {(limit || (latest.brief && !latest.chips.includes('Pokaż podsumowanie'))) &&
+              {(limit || !latest.brief || !latest.chips.includes('Pokaż podsumowanie')) &&
                 <button type="button" onClick={showSummary}>Pokaż podsumowanie</button>}
             </div>}
           </div>

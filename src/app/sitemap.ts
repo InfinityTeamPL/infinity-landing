@@ -42,7 +42,8 @@ const ENTRIES: Entry[] = [
   { path: '/branze/voicebot-dla-hotelu', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.8 },
 
   // Decyzyjne
-  { path: '/cennik', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/cennik', lastModified: '2026-12-11', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/kalkulator-kosztu-voicebota', lastModified: '2026-12-11', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/kalkulator', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/case-studies', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
 

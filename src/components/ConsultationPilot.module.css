@@ -40,3 +40,8 @@
 .review textarea { width: 100%; padding: .7rem; font-size: 16px; }
 .summary { white-space: pre-wrap; overflow-wrap: anywhere; }
 .card :is(button,a,textarea,.log):focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+
+.review input[type=email] { padding: .7rem; font-size: 16px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--bg-page); }
+.review .consent { display: flex; align-items: flex-start; gap: .6rem; padding: .5rem 0; font-size: .88rem; font-weight: 400; }
+.consent input { margin-top: .25rem; }
+.consent a { text-decoration: underline; }
