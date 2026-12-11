@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import Footer from '@/components/Footer';
+import ConsultationPilot, { type ConsultationTopic } from '@/components/ConsultationPilot';
 
 /* =========================================================
    SeoLanding — wspólny szablon landingów SEO (/uslugi/*, /cennik,
@@ -156,7 +157,10 @@ function PricingTable({ pricing }: { pricing: NonNullable<SeoLandingContent['pri
   );
 }
 
-export default function SeoLanding({ content }: { content: SeoLandingContent }) {
+export default function SeoLanding({ content, consultationPilot }: {
+  content: SeoLandingContent;
+  consultationPilot?: ConsultationTopic;
+}) {
   const c = content;
   return (
     <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
@@ -184,6 +188,8 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
           {c.h1}
         </h1>
         <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-3xl">{c.lead}</p>
+
+        {consultationPilot && <ConsultationPilot topic={consultationPilot} />}
 
         <div className="flex flex-wrap gap-4 mb-14">
           <Link

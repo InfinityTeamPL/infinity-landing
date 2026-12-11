@@ -233,5 +233,5 @@ const content: SeoLandingContent = {
 };
 
 export default function Page() {
-  return <SeoLanding content={content} />;
+  return <SeoLanding content={content} consultationPilot="voicebot" />;
 }
