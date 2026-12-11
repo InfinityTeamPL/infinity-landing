@@ -237,7 +237,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                       {getMeta(heroItem.source).label}
                     </span>
                     <span className="text-[#FD2601] text-xs">
-                      {new Date(heroItem.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}
+                      {new Date(heroItem.publishedAt).toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw', day: 'numeric', month: 'long', year: 'numeric' })}
                     </span>
                   </div>
                   <h2 className="text-xl md:text-3xl font-bold text-white leading-tight mb-3 md:mb-4 group-hover:text-[color:var(--fg-80)] transition-colors">
@@ -301,7 +301,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                             {meta.label}
                           </span>
                           <span className="text-[#F37E1C] text-[10px]">
-                            {new Date(item.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}
+                            {new Date(item.publishedAt).toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw', day: 'numeric', month: 'short' })}
                           </span>
                         </div>
                         <h3 className="text-sm font-bold text-white leading-snug mb-2 group-hover:text-[color:var(--fg-80)] transition-colors line-clamp-2">
@@ -411,7 +411,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                               {item.excerpt}
                             </p>
                             <p className="text-[10px] text-[#F37E1C] mt-3 pt-3 border-t border-[#F37E1C]/25">
-                              {new Date(item.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' })}
+                              {new Date(item.publishedAt).toLocaleDateString('pl-PL', { timeZone: 'Europe/Warsaw', day: 'numeric', month: 'short', year: 'numeric' })}
                             </p>
                           </div>
                         </a>
