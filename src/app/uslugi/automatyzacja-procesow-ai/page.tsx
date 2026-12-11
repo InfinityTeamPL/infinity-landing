@@ -35,7 +35,7 @@ const content: SeoLandingContent = {
       heading: 'Czym agenci AI dla firm różnią się od chatbotów',
       paragraphs: [
         'Większość firm zna AI od strony chatbotów. To narzędzia, które odpowiadają na pytania. Agent AI idzie o krok dalej: dostaje zadanie i je wykonuje. Odbiera e-mail z zamówieniem, wyciąga z niego dane, wprowadza je do systemu, przygotowuje potwierdzenie i zapisuje sprawę w CRM. Chatbot kończy na rozmowie. Agent kończy na rezultacie.',
-        'Agentów piszemy sami, na Vercel AI SDK, i łączymy ich z narzędziami, z których Twoja firma już korzysta: pocztą, kalendarzem, CRM-em czy systemem księgowym.',
+        'Framework dobieramy do istniejącej aplikacji i przebiegu pracy. Do czatu w aplikacji TypeScript możemy użyć Vercel AI SDK. Gdy sprawa przechodzi przez kilka etapów i czeka na decyzję pracownika, możemy opisać ten proces w LangGraph. W obu przypadkach agent może korzystać z firmowej poczty, kalendarza czy CRM-u przez dostępne integracje.',
         'Jako agencja automatyzacji AI nie sprzedajemy gotowego pudełka. Każde wdrożenie zaczynamy od procesów, które faktycznie zabierają czas Twojemu zespołowi. Dopiero pod nie dobieramy narzędzia oraz zakres samodzielności agenta.',
       ],
     },

@@ -298,7 +298,7 @@ function Stos() {
           <h2 id="stos-g" className={s.h2}>
             Na czym budujemy
           </h2>
-          <p className={s.opisSekcji}>Dobieramy narzędzie do zadania. Nic z tej listy nie jest nasze, nasza jest robota, żeby to razem działało</p>
+          <p className={s.opisSekcji}>Możemy rozbudować aplikację w technologii, którą zna Twój zespół, albo dobrać framework do nowego projektu. Liczy się to, z czym system ma się połączyć, gdzie będą przetwarzane dane i kto będzie utrzymywać aplikację. Poniżej kilka przykładów.</p>
         </div>
         <dl className={s.spec}>
           {STOS.map((t) => (
