@@ -90,7 +90,8 @@ export function guidedReply(topic: ConsultationTopic, history: Message[]): Reply
     }
   }
   const last = history.at(-1)?.content || '';
-  const answer = questionAnswer(last);
+  let answer = questionAnswer(last);
+  if (calls && answer === cost) answer += ' Przy telefonie dolicz też koszt numeru i minut rozmów.';
   if (answer) text = answer + ' ' + (task ? text : 'Jaki proces rozważasz u siebie?');
   else if (/\?|^(czy |jak |kiedy |ile |gdzie )/.test(normalize(last))) text = 'Tego szczegółu nie potwierdzę w trybie podstawowym. Mogę pomóc z kosztem, terminem lub zakresem integracji. Co chcesz ustalić?';
   return { text, chips, brief };

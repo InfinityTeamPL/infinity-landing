@@ -2,7 +2,7 @@
   --orange: #f37e1c;
   --muted: color-mix(in srgb, var(--fg) 72%, transparent);
   margin: 0 0 2rem;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 5rem;
   color: var(--fg);
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
