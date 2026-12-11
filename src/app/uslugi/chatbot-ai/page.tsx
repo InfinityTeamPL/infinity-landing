@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Chatbot AI dla firm: jeden agent na stronie www i w 23+ kanałach, WhatsApp, Teams, Slack. Wdrożenie od 5 000 zł netto. Umów bezpłatną konsultację.',
   alternates: { canonical: '/uslugi/chatbot-ai' },
   openGraph: {
+    url: '/uslugi/chatbot-ai',
     title: 'Chatbot AI dla firm, jeden agent w 23+ kanałach',
     description:
       'Wielokanałowy chatbot AI z wiedzą firmową: strona www, WhatsApp, Slack, Teams, Telegram, Discord. Wdrożenie od 5 000 zł netto, pierwsza konsultacja bezpłatna.',

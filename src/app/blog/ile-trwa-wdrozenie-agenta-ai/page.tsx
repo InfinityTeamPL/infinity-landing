@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Mały agent AI startuje w 2–4 tygodnie, większy projekt z integracjami trwa 1–3 miesiące. Z czego składa się harmonogram, co go wydłuża i co da się skrócić.',
   alternates: { canonical: '/blog/ile-trwa-wdrozenie-agenta-ai' },
   openGraph: {
+    url: '/blog/ile-trwa-wdrozenie-agenta-ai',
     title: 'Ile trwa wdrożenie agenta AI w firmie? Etapy i terminy',
     description:
       'Chatbot, voicebot z kalendarzem, automatyzacja kilku kroków: ile trwa każdy z tych projektów, na co się czeka najdłużej i co firma może skrócić sama.',

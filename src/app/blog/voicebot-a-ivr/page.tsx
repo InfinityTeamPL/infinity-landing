@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Klasyczne „wciśnij jeden” kontra agent, który rozumie swobodną mowę. Różnice w obsłudze, koszty, ograniczenia i to, kiedy stare menu w zupełności wystarczy.',
   alternates: { canonical: '/blog/voicebot-a-ivr' },
   openGraph: {
+    url: '/blog/voicebot-a-ivr',
     title: 'Voicebot a IVR: czym się różnią i co daje zmiana?',
     description:
       'Klasyczne „wciśnij jeden” kontra agent, który rozumie swobodną mowę. Różnice w obsłudze, koszty, ograniczenia i to, kiedy stare menu w zupełności wystarczy.',
@@ -21,6 +22,7 @@ const content: BlogArticleContent = {
   description:
     'Klasyczne „wciśnij jeden” kontra agent, który rozumie swobodną mowę. Różnice w obsłudze, koszty, ograniczenia i to, kiedy stare menu w zupełności wystarczy.',
   datePublished: '2026-07-26',
+  dateModified: '2026-12-12',
   sections: [
     {
       paragraphs: [
@@ -93,6 +95,14 @@ const content: BlogArticleContent = {
       ],
     },
     {
+      heading: 'Jak porównać obie infolinie w pilotażu?',
+      paragraphs: [
+        'Wybierzcie jeden typ sprawy, na przykład zmianę terminu. Dla IVR i voicebota policzcie, ile osób trafiło do właściwej kolejki za pierwszym razem, ile razy pracownik musiał ponownie pytać o cel rozmowy i ile osób rozłączyło się przed uzyskaniem pomocy. Porównujcie te same dni tygodnia i godziny pracy.',
+        'Załóżmy, że w próbce 100 połączeń po wyborze cyfry 18 osób trafiło do złej kolejki. W drugiej setce po rozmowie z agentem pomyłek było 7, ale 12 osób zrezygnowało w trakcie rozmowy. Czy warto zmienić system? Brakuje liczby rezygnacji w IVR. Jeśli wcześniej były tylko 2, zysk z lepszego kierowania może niemal zniknąć. Policzcie, ile osób faktycznie załatwiło sprawę w obu grupach.',
+      ],
+      link: { label: 'Jak policzyć koszt jednej załatwionej sprawy', href: '/akademia/jak-mierzyc-voicebota' },
+    },
+    {
       heading: 'Co warto mieć przygotowane przed startem',
       paragraphs: [
         'Wdrożenia, które idą gładko, mają wspólną cechę: firma przychodzi z materiałem, a nie z samym pomysłem. Nie chodzi o dokumentację na trzydzieści stron, tylko o kilka rzeczy, które i tak gdzieś u Was są.',
@@ -114,7 +124,7 @@ const content: BlogArticleContent = {
       heading: 'Nowoczesna infolinia w praktyce, czyli nasze demo transportowe',
       paragraphs: [
         'Zbudowaliśmy publiczne demo agenta głosowego dla transportu, dostępne pod adresem pks-gryfice-demo.vercel.app. Mówimy to wprost, bo w branży nagminnie robi się z takich rzeczy referencje: to jest nasza prezentacja techniczna zbudowana na publicznie dostępnych danych rozkładowych, a nie wdrożenie u klienta. Przewoźnik nie jest naszym klientem i nie zlecał nam tej pracy.',
-        'Demo pokrywa 6 przystanków i 276 odjazdów. Można zadzwonić i zapytać zwyczajnie, o której jest najbliższy autobus w konkretną stronę, a agent odpowie godziną i poda źródło, z którego wziął dane. To ostatnie jest tu najważniejsze: agent nie zgaduje i nie improwizuje rozkładu, tylko cytuje to, co ma w danych. W klasycznym IVR taka rozmowa jest technicznie niewykonalna. Nie da się wystukać cyfrą pytania „o której mam autobus z centrum do szpitala w sobotę rano”.',
+        'Demo obejmuje 6 przystanków i 276 odjazdów. W przeglądarce możecie zapytać o najbliższy autobus i sprawdzić, z którego rozkładu pochodzi odpowiedź. W menu IVR wybór przystanku, kierunku i dnia wymagałby kilku kroków. W rozmowie można podać te trzy informacje w jednym zdaniu.',
         'Ograniczenia demo też są jawne. Sześć przystanków to wycinek sieci, dane są statyczne i nie uwzględniają opóźnień ani objazdów, a agent obsługuje jeden typ sprawy. Prawdziwe wdrożenie wymagałoby podłączenia do systemu przewoźnika i ustalenia, co robić z sytuacjami wyjątkowymi: zjazd do zajezdni, kurs odwołany, zmiana trasy z dnia na dzień. Demo pokazuje mechanizm i jakość rozmowy, a nie gotowy produkt. I tak prosimy je traktować.',
       ],
     },

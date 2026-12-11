@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Chatbot dla sklepu internetowego: status paczki, zwroty w 14 dni, dostępność wariantów. Czat na stronie, Messenger, WhatsApp. Wdrożenie od 5 000 zł netto.',
   alternates: { canonical: '/branze/chatbot-dla-sklepu-internetowego' },
   openGraph: {
+    url: '/branze/chatbot-dla-sklepu-internetowego',
     title: 'Chatbot dla sklepu internetowego — obsługa klienta AI w e-commerce',
     description:
       'Agent AI dla e-commerce: status zamówienia i przesyłki, zwroty, pytania przedzakupowe, szczyty sprzedażowe. Ponad 23 kanały, dane na serwerach w Polsce.',

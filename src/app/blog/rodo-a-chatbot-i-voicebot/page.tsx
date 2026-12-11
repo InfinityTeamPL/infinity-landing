@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Kto odpowiada za dane z rozmowy z agentem AI, gdzie fizycznie leżą nagrania, co musi znaleźć się w umowie powierzenia i kiedy potrzebna jest ocena skutków.',
   alternates: { canonical: '/blog/rodo-a-chatbot-i-voicebot' },
   openGraph: {
+    url: '/blog/rodo-a-chatbot-i-voicebot',
     title: 'RODO a chatbot i voicebot: gdzie trafiają dane z rozmów',
     description:
       'Podstawa prawna, umowa powierzenia, miejsce serwera i transfer poza Europę. Praktyczna lista pytań, które warto zadać dostawcy agenta AI przed podpisaniem umowy.',

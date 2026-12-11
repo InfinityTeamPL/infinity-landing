@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'Przychodnie, e-commerce, gastronomia, transport, kancelarie, administracja. Gdzie agenci AI pomagają, czego nie zrobią i jak zacząć od pilotażu.',
   alternates: { canonical: '/branze' },
   openGraph: {
+    url: '/branze',
     title: 'AI dla branż w Infinity Tech',
     description: 'Agenci głosowi i automatyzacja w przychodniach, rekrutacji, transporcie i usługach.',
     type: 'website',
@@ -22,7 +23,7 @@ const WITH_PAGE = [
     icon: Stethoscope,
     href: '/branze/voicebot-dla-przychodni',
     title: 'Przychodnie i gabinety',
-    lead: 'Rejestracja, która odbiera każde połączenie, także po godzinach. Agent umawia, przekłada i odwołuje wizyty, przypomina o terminach i odpowiada na pytania o przygotowanie do badań.',
+    lead: 'Całodobowa obsługa telefonów. W zależności od dostępu do terminarza agent może zapisać wizytę lub przekazać rejestracji prośbę o kontakt.',
   },
   {
     icon: Users,
@@ -82,7 +83,7 @@ const WITH_PAGE = [
     icon: Hotel,
     href: '/branze/voicebot-dla-hotelu',
     title: 'Hotele, pensjonaty i agroturystyka',
-    lead: 'Recepcja, która odbiera telefon w nocy i w szczycie zameldowań. Sprawdza dostępność pokoju, podaje cenę i zapisuje rezerwację, zamiast budzić gospodarza.',
+    lead: 'Po godzinach pracy recepcji agent odpowiada na pytania gości. Jeśli hotelowy system rezerwacji pozwala na zapis, może również potwierdzić pobyt.',
   },
 ];
 
@@ -106,7 +107,7 @@ const PATTERNS = [
   },
   {
     title: 'Sezonowe piki',
-    text: 'Wrzesień w przychodni, styczeń w biurze rachunkowym. Agent nie potrzebuje szkolenia przed szczytem i nie kosztuje więcej przy pięciokrotnym ruchu.',
+    text: 'Przed sezonem sprawdźcie, ile połączeń naraz ma obsłużyć agent i jak większy ruch wpłynie na rachunek za minuty rozmów.',
   },
 ];
 

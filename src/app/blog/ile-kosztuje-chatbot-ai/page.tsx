@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
   alternates: { canonical: '/blog/ile-kosztuje-chatbot-ai' },
   openGraph: {
+    url: '/blog/ile-kosztuje-chatbot-ai',
     title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
     description:
       'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',

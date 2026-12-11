@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 export interface ArticleSection {
   heading?: string;
   paragraphs: string[];
+  link?: { label: string; href: string };
   bullets?: string[];
 }
 
@@ -120,6 +121,15 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
                   {p}
                 </p>
               ))}
+              {s.link && (
+                <Link
+                  className="inline-block mb-4 underline underline-offset-4"
+                  style={{ color: 'var(--accent-text)' }}
+                  href={s.link.href}
+                >
+                  {s.link.label}
+                </Link>
+              )}
               {s.bullets && (
                 <ul className="space-y-2.5 mt-4">
                   {s.bullets.map((b, j) => (

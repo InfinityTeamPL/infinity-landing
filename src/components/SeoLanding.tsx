@@ -50,7 +50,7 @@ export interface SeoLandingContent {
   /** Kroki "jak to działa / jak wdrażamy" — renderowane jako <ol>, JSON-LD HowTo */
   howTo?: { title: string; steps: HowToStep[] };
   useCases?: { title: string; items: UseCase[] };
-  pricing?: { title: string; note?: string; rows: PriceRow[] };
+  pricing?: { title: string; note?: string; link?: { href: string; label: string }; rows: PriceRow[] };
   /** Pokaż tabelę cen zaraz pod leadem zamiast pod treścią */
   pricingFirst?: boolean;
   /** Oferty do JSON-LD Service (ceny netto w PLN) */
@@ -140,6 +140,15 @@ function PricingTable({ pricing }: { pricing: NonNullable<SeoLandingContent['pri
         {pricing.title}
       </h2>
       {pricing.note && <p className="text-white/60 mb-6">{pricing.note}</p>}
+      {pricing.link && (
+        <Link
+          href={pricing.link.href}
+          className="inline-block mb-6 underline underline-offset-4 hover:text-white"
+          style={{ color: 'var(--accent-text)' }}
+        >
+          {pricing.link.label}
+        </Link>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full text-left rounded-2xl overflow-hidden" style={{ border: '1px solid var(--border-soft)' }}>
           <thead>

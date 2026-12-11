@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'GUS podaje 17,8% firm z AI, PARP 23%, a EY bada tylko średnie i duże firmy. Skąd te różnice, co hamuje wdrożenia i co z tych danych wynika dla małej firmy.',
   alternates: { canonical: '/blog/ai-w-polskich-firmach-2026' },
   openGraph: {
+    url: '/blog/ai-w-polskich-firmach-2026',
     title: 'AI w polskich firmach 2026: co naprawdę mówią raporty',
     description:
       'Zestawienie danych GUS, PARP, EY i PIE o sztucznej inteligencji w polskich firmach. Dlaczego liczby się rozjeżdżają i jak je czytać przed własnym projektem.',

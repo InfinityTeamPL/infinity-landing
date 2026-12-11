@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Polityka Prywatności',
   description: 'Polityka prywatności serwisu Infinity Tech: informacje o przetwarzaniu danych osobowych zgodnie z RODO.',
   alternates: { canonical: '/polityka-prywatnosci' },
+  openGraph: { type: 'website', url: '/polityka-prywatnosci', images: [{ url: '/og.png', width: 1200, height: 630 }] },
 };
 
 export default function PrivacyPolicyPage() {

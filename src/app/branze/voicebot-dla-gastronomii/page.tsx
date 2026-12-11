@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Voicebot dla restauracji odbiera telefon w szczycie: rezerwacja stolika, zamówienia na wynos, pytania o menu. Wdrożenie od 5 000 zł netto, dane w Polsce.',
   alternates: { canonical: '/branze/voicebot-dla-gastronomii' },
   openGraph: {
+    url: '/branze/voicebot-dla-gastronomii',
     title: 'Voicebot dla restauracji — odbiera telefon w szczycie',
     description:
       'Agent głosowy dla gastronomii: rezerwacja stolika przez telefon, automatyczne przyjmowanie zamówień telefonicznych, potwierdzanie rezerwacji. Dane na serwerach w Polsce, zgodnie z RODO.',

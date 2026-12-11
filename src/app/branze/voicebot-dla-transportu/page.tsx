@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Voicebot dla firm transportowych: rozkłady jazdy przez telefon 24/7, utrudnienia i reklamacje. Nasze publiczne demo, wdrożenie od 5 000 zł netto.',
   alternates: { canonical: '/branze/voicebot-dla-transportu' },
   openGraph: {
+    url: '/branze/voicebot-dla-transportu',
     title: 'Voicebot dla firm transportowych: infolinia AI',
     description:
       'Agent głosowy w transporcie: rozkłady jazdy przez telefon 24/7, statusy kursów, reklamacje. Nasze publiczne demo na danych rozkładowych, dane na serwerach w Polsce.',

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
   alternates: { canonical: '/blog/ile-kosztuje-voicebot' },
   openGraph: {
+    url: '/blog/ile-kosztuje-voicebot',
     title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
     description:
       'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',

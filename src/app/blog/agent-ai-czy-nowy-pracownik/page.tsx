@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Uczciwe porównanie kosztów: co realnie kosztuje etat, co agent AI, czego AI nie zrobi i kiedy zatrudnienie człowieka jest po prostu lepsze.',
   alternates: { canonical: '/blog/agent-ai-czy-nowy-pracownik' },
   openGraph: {
+    url: '/blog/agent-ai-czy-nowy-pracownik',
     title: 'Agent AI czy nowy pracownik. Jak policzyć, co się opłaca',
     description:
       'Uczciwe porównanie kosztów: co realnie kosztuje etat, co agent AI, czego AI nie zrobi i kiedy zatrudnienie człowieka jest po prostu lepsze.',
@@ -21,6 +22,7 @@ const content: BlogArticleContent = {
   description:
     'Uczciwe porównanie kosztów: co realnie kosztuje etat, co agent AI, czego AI nie zrobi i kiedy zatrudnienie człowieka jest po prostu lepsze.',
   datePublished: '2026-07-26',
+  dateModified: '2026-12-12',
   sections: [
     {
       paragraphs: [
@@ -48,6 +50,14 @@ const content: BlogArticleContent = {
         'Przy agencie telefonicznym dochodzi do tego telefonia, czyli numer u operatora i minuty połączeń. Ta pozycja jest poza naszym cennikiem i rośnie razem z ruchem, więc przy dużej liczbie rozmów potrafi być zauważalna. Pytajcie o nią każdego dostawcę, bo bywa schowana pod ceną wdrożenia i wychodzi dopiero na pierwszej fakturze.',
         'Czas realizacji to od dwóch do czterech tygodni przy mniejszych wdrożeniach i od miesiąca do trzech przy większych. To istotna różnica wobec rekrutacji, która zwykle trwa dłużej, a jej efekt bywa mniej pewny. Odwrotna strona tej monety jest jednak równie twarda. Agent działa dokładnie w zakresie, który mu zbudowaliście, i ani centymetra dalej.',
       ],
+    },
+    {
+      heading: 'Ile czasu naprawdę wraca do zespołu?',
+      paragraphs: [
+        'Weźmy przykładowy miesiąc z 600 sprawami po 4 minuty. To 40 godzin pracy. Jeśli agent sam zamknie 360 spraw, pozostałe 240 nadal zajmie ludziom 16 godzin. Doliczmy jeszcze 4 godziny na kontrolę odpowiedzi i poprawki w bazie wiedzy. Zespół odzyskuje 20 godzin w miesiącu.',
+        'Sprawdźcie, co zrobicie z tymi godzinami. Jeśli można dzięki nim ograniczyć nadgodziny, porównajcie wartość tych nadgodzin z utrzymaniem agenta, kosztem rozmów i częścią kosztu wdrożenia. Jeśli zespół poświęci je na obsługę kolejki, sprawdźcie, o ile skróciło się oczekiwanie klientów. Samo odzyskanie czasu nie obniża wydatków na wynagrodzenia.',
+      ],
+      link: { label: 'Przelicz własny czas pracy i koszt wdrożenia', href: '/kalkulator' },
     },
     {
       heading: 'Czego agent AI nie zrobi',

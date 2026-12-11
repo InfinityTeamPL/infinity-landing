@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Czym są Bielik i PLLuM, które ich wersje wolno używać komercyjnie i kiedy polski model na własnym serwerze ma sens, a kiedy lepszy jest duży model z API.',
   alternates: { canonical: '/blog/bielik-i-pllum-polskie-modele-jezykowe' },
   openGraph: {
+    url: '/blog/bielik-i-pllum-polskie-modele-jezykowe',
     title: 'Bielik i PLLuM: polskie modele językowe w firmie',
     description:
       'Wersje, rozmiary i licencje Bielika i PLLuM w 2026 roku. Które są tylko do badań i kiedy polski model na własnym serwerze wygrywa z dużym modelem z API.',

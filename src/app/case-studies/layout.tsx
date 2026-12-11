@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'Realizacje i własne dema agentów AI: kadrowa Janina, platforma ClawLabs, demo asystenta rozkładów na publicznych danych. Plus aplikacje pod NDA.',
   alternates: { canonical: '/case-studies' },
   openGraph: {
+    url: '/case-studies',
     title: 'Realizacje i dema agentów AI | Infinity Tech',
     description:
       'Rzeczy, które możesz przetestować samodzielnie: Superkadrowa (Janina), platforma ClawLabs oraz nasze demo asystenta rozkładów. Bez zmyślonych metryk.',
