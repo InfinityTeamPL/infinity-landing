@@ -9,7 +9,7 @@ import Footer from '@/components/Footer';
 import ChatWidget from '@/components/ChatWidget';
 import {
   FAQ, HERO, KANALY, KIEDY_NIE, KROKI, MENU,
-  REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
+  REALIZACJA_JASIEL, REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
   TERMINAL_START, USLUGI, WYROZNIKI, ZASTOSOWANIA,
 } from './tresc';
 import s from './strona-glowna.module.css';
@@ -92,24 +92,30 @@ function Hero({ ograniczony }: { ograniczony: boolean }) {
             <span className={s.wiersz}>firmę</span>{' '}
             <span className={s.wiersz}>z agentami AI</span>
           </h1>
+
+          <div className={s.heroDol}>
+            <p className={s.lead}>{HERO.lead}</p>
+            <div className={s.akcje}>
+              <a href="#kontakt" className={s.przyciskCiemny}>
+                {HERO.cta}
+              </a>
+              <a href="#o-nas" className={s.linkCiemny}>
+                {HERO.ctaDrugie}
+              </a>
+            </div>
+          </div>
+
+          <div className={s.heroRealizacja}>
+            <p className={s.heroRealizacjaKlient}>{REALIZACJA_JASIEL.klient} · {REALIZACJA_JASIEL.proces}</p>
+            <p className={s.heroRealizacjaWynik}>{REALIZACJA_JASIEL.wynik}</p>
+            <a href={"#" + REALIZACJA_JASIEL.id} className={s.linkCiemny}>Zobacz realizację</a>
+          </div>
         </div>
 
         <figure className={s.kadr}>
           <div className={s.kadrTlo} aria-hidden="true" />
           <ReelProjektow />
         </figure>
-
-        <div className={s.heroDol}>
-          <p className={s.lead}>{HERO.lead}</p>
-          <div className={s.akcje}>
-            <a href="#kontakt" className={s.przyciskCiemny}>
-              {HERO.cta}
-            </a>
-            <a href="#o-nas" className={s.linkCiemny}>
-              {HERO.ctaDrugie}
-            </a>
-          </div>
-        </div>
 
         <div className={s.heroStopka}>
           <div className={s.spolecznosci}>
@@ -138,7 +144,10 @@ function Statystyki() {
       <dl className={s.statyLista}>
         {STATYSTYKI.map((st) => (
           <div key={st.opis} className={s.stat}>
-            <dt className={s.statOpis}>{st.opis}</dt>
+            <dt className={s.statOpis}>
+              {st.opis}
+              {st.zrodlo && <> · <a href={st.zrodlo}>Eurostat 2025</a></>}
+            </dt>
             <dd className={s.statWartosc}>{st.wartosc}</dd>
           </div>
         ))}
@@ -222,7 +231,7 @@ function Realizacje() {
       </div>
       <div className={s.moduly}>
         {REALIZACJE.map((r) => (
-          <article key={r.tytul} className={s.modul}>
+          <article key={r.tytul} id={r.id} className={s.modul}>
             <p className={s.mono}>{r.sektor}</p>
             <h3 className={s.h3}>{r.tytul}</h3>
             <p className={s.modulOpis}>{r.opis}</p>

@@ -292,7 +292,7 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   /* Treść trzyma się góry (tuż pod nawigacją), a stopka hero spada na dół
      ekranu. Wcześniej wolne miejsce szło nad nagłówek i robiło dziurę pod menu. */
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
   gap: 2rem clamp(1.5rem, 4vw, 4rem);
 }
 
@@ -399,12 +399,32 @@
 
 
 .heroDol {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1.5rem 3rem;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.heroRealizacja {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid currentColor;
+}
+
+.heroRealizacjaKlient {
+  margin: 0;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.heroRealizacjaWynik {
+  margin: 0.25rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.modul[id] {
+  scroll-margin-top: 5rem;
 }
 
 .lead {
@@ -508,6 +528,12 @@
   font-size: clamp(2.6rem, 5vw, 4.5rem);
   line-height: 1;
   color: var(--pomarancz);
+}
+
+.heroRealizacja a,
+.statOpis a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .statOpis {
@@ -1424,6 +1450,11 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     padding-top: 6.5rem;
+  }
+
+  .heroDol .lead {
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   .heroWezel {
