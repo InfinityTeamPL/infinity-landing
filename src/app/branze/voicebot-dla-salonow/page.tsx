@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Voicebot dla salonu odbiera telefon, gdy masz ręce zajęte klientem. Recepcjonistka AI umawia wizyty, przekłada terminy i przypomina o wizycie.',
   alternates: { canonical: '/branze/voicebot-dla-salonow' },
   openGraph: {
+    url: '/branze/voicebot-dla-salonow',
     title: 'Voicebot dla salonu — recepcjonistka AI przy telefonie',
     description:
       'AI do umawiania wizyt odbiera każde połączenie, także po godzinach. Rezerwacja terminów przez telefon, przypomnienia i odwołania bez odrywania się od klienta.',

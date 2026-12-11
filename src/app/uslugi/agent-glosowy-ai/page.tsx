@@ -4,9 +4,10 @@ import SeoLanding, { SeoLandingContent } from '@/components/SeoLanding';
 export const metadata: Metadata = {
   title: 'Agent głosowy AI — voicebot odbierający telefony 24/7',
   description:
-    'Agent głosowy AI odbiera telefony 24/7, umawia wizyty i informuje klientów naturalną polską mową. Wdrożenie od 5 000 zł netto. Umów bezpłatną konsultację.',
+    'Asystent telefoniczny AI dla firm. Posłuchaj polskiego voicebota, sprawdź wdrożenie od 5 000 zł netto i oblicz miesięczny koszt rozmów.',
   alternates: { canonical: '/uslugi/agent-glosowy-ai' },
   openGraph: {
+    url: '/uslugi/agent-glosowy-ai',
     title: 'Agent głosowy AI — voicebot odbierający telefony 24/7',
     description:
       'Voicebot dla firm z naturalną polską mową (ElevenLabs). Odbiera połączenia, umawia terminy, przekierowuje do człowieka. Pierwsza konsultacja bezpłatna.',
@@ -19,7 +20,7 @@ const content: SeoLandingContent = {
   path: '/uslugi/agent-glosowy-ai',
   breadcrumbLabel: 'Agent głosowy AI',
   h1: 'Agent głosowy AI — voicebot, który odbiera telefony 24/7',
-  lead: 'Voicebot odbiera telefony po godzinach, odpowiada na powtarzalne pytania i przekazuje trudniejsze sprawy pracownikowi. W Infinity Tech małe wdrożenie jednego scenariusza zaczyna się od 5 000 zł netto i zwykle trwa 2–4 tygodnie. Jeśli chcesz sprawdzić, jak brzmi rozmowa po polsku, wypróbuj nasze demo z rozkładem jazdy.',
+  lead: 'Voicebot odbiera telefony po godzinach, odpowiada na pytania i przekazuje trudniejsze sprawy pracownikowi. W Infinity Tech wdrożenie jednego scenariusza na jednym numerze kosztuje od 5 000 zł netto i zwykle trwa 2–4 tygodnie. Miesięczny koszt zależy od pakietu utrzymania, telefonii i liczby minut rozmów.',
   leadLink: { label: 'Wypróbuj głosowe demo rozkładu jazdy', href: 'https://pks-gryfice-demo.vercel.app/' },
   serviceName: 'Agent głosowy AI',
   serviceDescription:
@@ -41,14 +42,14 @@ const content: SeoLandingContent = {
     {
       heading: 'Asystent telefoniczny AI z naturalną polską mową',
       paragraphs: [
-        'Największą barierą voicebotów była do niedawna sztuczna, „robotyczna" mowa. W polskim wypadało to szczególnie słabo, bo wszystko się tu odmienia. Nasze wdrożenia opieramy na technologii ElevenLabs, która generuje jedną z najbardziej naturalnych syntez polskiej mowy dostępnych na rynku. Asystent telefoniczny AI poprawnie odmienia nazwy, daty i liczby, zachowuje naturalną intonację pytań i robi pauzy tam, gdzie zrobiłby je człowiek.',
-        'Głos dobieramy wspólnie z klientem. Ton, tempo i sposób mówienia powinny pasować do charakteru firmy, bo inaczej brzmi recepcjonistka AI w gabinecie medycznym, a inaczej infolinia przewoźnika. Ten etap potrafi zająć więcej czasu niż sama konfiguracja techniczna. Tu decyduje gust, a o obiektywne kryterium trudno. Agent zawsze na początku rozmowy informuje, że dzwoniący rozmawia z systemem AI. To wymóg uczciwej komunikacji i element zgodności z przepisami.',
+        'W naszym demie zapytaj o autobus z Gryfic do Pobierowa w środę po siedemnastej, potem zmień dzień na piątek. Sprawdź, czy asystent pamięta godzinę i czy po jednym odsłuchaniu potrafisz powtórzyć odpowiedź.',
+        'Korzystamy z technologii ElevenLabs. Głos i tempo dobieramy wspólnie z klientem. W próbkach warto uwzględnić lokalne nazwy, daty i liczby, które najczęściej padają na Waszej infolinii. Początek rozmowy powinien od razu wyjaśniać, że rozmówca ma do czynienia z AI.',
       ],
     },
     {
       heading: 'Co potrafi voicebot do obsługi telefonicznej?',
       paragraphs: [
-        'Zakres działania voicebota do obsługi telefonicznej ustalamy pod konkretne procesy firmy. Agent odpowiada wyłącznie na podstawie przygotowanej bazy wiedzy, nie improwizuje i nie zmyśla. Najwięcej roboty idzie zresztą nie w technologię, tylko w spisanie odpowiedzi na pytania, które padają w kółko. Najczęściej wdrażane funkcje to:',
+        'Przed uruchomieniem ustalamy, skąd agent pobierze odpowiedzi i kiedy ma przekazać rozmowę dalej. Do podania godzin otwarcia wystarczy aktualna baza wiedzy. Zapisanie wizyty wymaga dostępu do kalendarza i potwierdzenia, że termin jest zarezerwowany. Zakres dobieramy do spraw, z którymi dzwonią klienci.',
       ],
       bullets: [
         'Odbieranie połączeń 24/7, także w weekendy, święta i poza godzinami pracy biura',
@@ -60,20 +61,20 @@ const content: SeoLandingContent = {
       ],
     },
     {
-      heading: 'Przykład z transportu: asystent z rozkładami jazdy',
+      heading: 'Jak porównać asystentów telefonicznych przed wyborem?',
       paragraphs: [
-        'Na danych rozkładowych regionalnego przewoźnika zbudowaliśmy działającego głosowego asystenta AI, który podaje godziny odjazdów przez 24 godziny na dobę, 7 dni w tygodniu. Pasażer mówi, skąd i dokąd chce jechać, a asystent podaje godziny odjazdów i dni kursowania. System zna rozkłady z 6 przystanków, łącznie 276 odjazdów, i przy każdej odpowiedzi cytuje źródło rozkładu, z którego korzysta. Dzięki temu nie zmyśla godzin ani połączeń. Całość działa na technologii ElevenLabs Conversational AI, tej samej, na której opieramy wdrożenia telefoniczne.',
-        'Publiczną wersję demonstracyjną tego asystenta możesz przetestować samodzielnie w przeglądarce: wciskasz przycisk mikrofonu, pytasz głosem o autobus i słuchasz odpowiedzi. Bez logowania i instalacji. Link do dema znajdziesz w sekcji „Zobacz także" na dole strony. To dobry sposób, żeby przed rozmową z nami usłyszeć, jak naprawdę brzmi i rozumuje agent głosowy po polsku.',
+        'Skorzystaj z tych samych trzech prób u każdego dostawcy. Poproś o konkretny termin, zmień zdanie w połowie rozmowy, a na końcu zapytaj o usługę spoza oferty. Zapisz, czy agent poprawnie odczytał datę, uwzględnił zmianę i zaproponował kontakt z pracownikiem, gdy zabrakło informacji.',
+        'W pilotażu sprawdź też, ile spraw udało się załatwić bez ponownego telefonu. Podziel koszt utrzymania, telefonii i rozmów za dany miesiąc przez liczbę zakończonych w ten sposób spraw. Przy porównywaniu ofert warto obok tej kwoty zapisać jednorazową cenę wdrożenia.',
       ],
     },
     {
       heading: 'Przetestuj na żywo',
       paragraphs: [
-        'Nie musisz wierzyć nam na słowo. Przygotowaliśmy publiczne dema agentów głosowych, które uruchomisz w przeglądarce w kilka sekund, bez logowania i bez instalowania czegokolwiek. Klikasz przycisk mikrofonu, zadajesz pytanie własnymi słowami i słuchasz odpowiedzi. Bezpośrednie linki do obu dem znajdziesz w sekcji „Zobacz także" na dole strony.',
+        'W obu naszych demonstracjach rozmawiasz przez mikrofon w przeglądarce. Odnośniki znajdziesz na dole strony w sekcji „Zobacz także”. Korzystaj z fikcyjnych danych.',
       ],
       bullets: [
-        'Demo transportowe (pks-gryfice-demo.vercel.app) to asystent rozkładów jazdy: zna 6 przystanków i 276 odjazdów, podaje godziny i dni kursowania, zawsze cytuje źródło rozkładu',
-        'Demo 5 asystentów branżowych (asystenci-glosowi.vercel.app): Tomek prowadzi infolinię przewoźnika 24/7, Ewa rejestruje pacjentów, Zofia kwalifikuje leady i umawia prezentacje nieruchomości, Ola obsługuje recepcję salonu i warsztatu, a Kuba odpowiada na pytania jak infolinia urzędu',
+        'Nasze demo rozkładu jazdy obejmuje 6 przystanków w Gryficach i 276 odjazdów. Możesz zapytać o dni kursowania i godzinę odjazdu. Ceny biletów i opóźnienia wykraczają poza zakres dema. Przygotowaliśmy je na publicznych danych z własnej inicjatywy. Przewoźnik nie zlecał nam tego projektu.',
+        'W demonstracji pięciu asystentów możesz porozmawiać z Ewą z wirtualnej rejestracji, zapytać Zofię o prezentację mieszkania albo wypróbować głosy Tomka, Oli i Kuby.',
       ],
     },
     {
@@ -133,7 +134,7 @@ const content: SeoLandingContent = {
       {
         title: 'Transport i przewozy',
         description:
-          'Infolinia przewoźnika czynna 24/7: podaje rozkłady jazdy, godziny odjazdów i dni kursowania, zawsze na podstawie aktualnego rozkładu. Obsługuje przy tym wielu dzwoniących jednocześnie.',
+          'Asystent może podawać godziny odjazdów i dni kursowania na podstawie rozkładu udostępnionego przez przewoźnika. Wdrożenie wymaga ustalenia, jak i kiedy aktualizować dane.',
       },
       {
         title: 'Przychodnie i gabinety',
@@ -159,13 +160,14 @@ const content: SeoLandingContent = {
   },
   pricing: {
     title: 'Ile kosztuje agent głosowy AI?',
-    note: 'Ceny netto. Dokładną wycenę przygotowujemy po bezpłatnej konsultacji, bo zależy od liczby scenariuszy rozmów i integracji.',
+    note: 'Ceny netto. Przy 300 rozmowach po 2 minuty zaplanuj 600 minut miesięcznie. Do pakietu utrzymania dolicz opłaty stałe za telefonię oraz koszt tych minut według stawek za połączenia, przetwarzanie mowy i korzystanie z modelu AI.',
+    link: { label: 'Policz koszt dla swojej liczby połączeń', href: '/kalkulator-kosztu-voicebota' },
     rows: [
       {
         name: 'Wdrożenie',
         price: 'od 5 000 zł',
         description:
-          'Mały zakres: pojedynczy scenariusz rozmowy, konfiguracja głosu, podstawowa integracja. Większe projekty wyceniamy indywidualnie.',
+          'Jeden scenariusz na jednym numerze, konfiguracja głosu i testy. Połączenie z CRM lub systemem rezerwacji wyceniamy indywidualnie.',
       },
       {
         name: 'Utrzymanie Starter',
@@ -188,32 +190,32 @@ const content: SeoLandingContent = {
     {
       question: 'Ile kosztuje wdrożenie agenta głosowego AI?',
       answer:
-        'Wdrożenie zaczyna się od 5 000 zł netto przy małym zakresie, na przykład jeden scenariusz rozmowy z podstawową integracją. Większe projekty wyceniamy indywidualnie po analizie potrzeb. Do tego dochodzi utrzymanie: pakiety od 249 do 799 zł netto miesięcznie, zależnie od zakresu wsparcia. Pierwsza konsultacja jest bezpłatna. Po niej otrzymujesz konkretną wycenę, bez żadnych zobowiązań.',
+        'Od 5 000 zł netto za jeden proces, np. przyjmowanie próśb o oddzwonienie. Jeśli agent ma sprawdzać zamówienia lub zapisywać rezerwacje w Twoim systemie, wycenę przygotujemy po sprawdzeniu integracji. Miesięczne utrzymanie kosztuje od 249 do 799 zł netto. Osobno płacisz za telefonię i minuty rozmów.',
     },
     {
       question: 'Jak długo trwa wdrożenie voicebota?',
       answer:
-        'W małych firmach wdrożenie trwa zwykle 2–4 tygodnie, od pierwszej rozmowy do momentu, gdy agent odbiera prawdziwe połączenia. Przy większych organizacjach, gdzie dochodzi więcej scenariuszy, integracji z systemami i testów, planujemy 1–3 miesiące. Sporo zależy od tego, jak szybko otrzymamy dostępy do centrali telefonicznej i systemów, z którymi agent ma współpracować.',
+        'Przy jednym scenariuszu zwykle są to 2–4 tygodnie od akceptacji wyceny. Kilka scenariuszy i integracje z systemami firmy zajmują zwykle 1–3 miesiące. Termin zależy m.in. od tego, kiedy otrzymamy dostęp do centrali telefonicznej oraz dokumentację systemów.',
     },
     {
-      question: 'Czy agent głosowy AI jest zgodny z RODO?',
+      question: 'Co ustalić w sprawie danych rozmówców i RODO?',
       answer:
-        'Tak. Dane rozmówców przetwarzamy na serwerach zlokalizowanych w Polsce, a wdrożenie projektujemy w pełnej zgodności z RODO: od podstaw prawnych przetwarzania po informowanie dzwoniącego, że rozmawia z systemem AI. Pomagamy też przygotować zapisy do polityki prywatności i umowę powierzenia przetwarzania danych.',
+        'Przed wdrożeniem warto ustalić, jakie dane trafiają do operatora telefonii, usług przetwarzania mowy i systemów firmy. Uzgadniamy, czy rozmowy będą nagrywane, kto może odsłuchać nagrania i kiedy mają być usuwane. Pomagamy też przygotować informacje dla dzwoniących i umowę powierzenia przetwarzania danych.',
     },
     {
       question: 'Czy voicebot naprawdę brzmi naturalnie po polsku?',
       answer:
-        'Tak. Korzystamy z technologii ElevenLabs, która generuje jedną z najbardziej naturalnych syntez polskiej mowy na rynku. Głos poprawnie odmienia słowa, daty i liczby, zachowuje intonację pytań i naturalne pauzy. Ton i tempo mówienia dobieramy wspólnie z klientem, a przed uruchomieniem możesz odsłuchać próbki i wybrać głos pasujący do charakteru firmy.',
+        'Możesz to ocenić w naszych demonstracjach. Przed startem odsłuchaj też próbki z nazwami i skrótami, których używają Twoi klienci. Dopasujemy tempo i ton do rodzaju rozmów.',
     },
     {
       question: 'Co się dzieje, gdy agent nie zna odpowiedzi?',
       answer:
-        'Agent nie zmyśla. Odpowiada wyłącznie na podstawie bazy wiedzy, którą wspólnie przygotowujemy. Gdy pytanie wykracza poza jego zakres, przekierowuje rozmowę do wskazanego pracownika, a poza godzinami pracy zapisuje temat i numer telefonu, żeby zespół mógł oddzwonić. Takie rozmowy widać w raportach, więc baza wiedzy stale rośnie o realne pytania klientów.',
+        'Dla pytań spoza bazy wiedzy ustalamy z zespołem sposób przekazania sprawy. W godzinach pracy może to być połączenie z pracownikiem, a wieczorem zapisanie tematu i numeru do oddzwonienia. W pilotażu sprawdzamy, czy agent rozpoznaje takie sytuacje, i poprawiamy błędne odpowiedzi.',
     },
     {
       question: 'Czy agenta można zintegrować z kalendarzem i CRM?',
       answer:
-        'Tak. Agenta głosowego łączymy z kalendarzami, systemami CRM i rezerwacyjnymi oraz centralą telefoniczną, z której firma już korzysta. Dzięki temu sam sprawdza wolne terminy, zapisuje wizyty i po każdej rozmowie aktualizuje dane klienta. Jeśli używasz mniej typowego systemu, możliwości integracji sprawdzimy na bezpłatnej konsultacji.',
+        'Możemy połączyć agenta z kalendarzem, CRM i centralą telefoniczną. Sprawdzimy, czy dany system pozwala odczytywać terminy, zapisywać rezerwacje i aktualizować dane klienta. Jeśli pozwala tylko na odczyt, agent może zebrać prośbę o zmianę do potwierdzenia przez pracownika.',
     },
   ],
   cta: {
@@ -222,9 +224,10 @@ const content: SeoLandingContent = {
   },
   related: [
     { label: 'Demo: zapytaj o autobus', href: 'https://pks-gryfice-demo.vercel.app/' },
-    { label: 'Demo: 5 asystentów branżowych', href: 'https://asystenci-glosowi.vercel.app' },
+    { label: 'Demo: 5 asystentów branżowych', href: 'https://www.asystenciglosowi.xyz/' },
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },
     { label: 'Voicebot czy chatbot: co wybrać', href: '/blog/voicebot-czy-chatbot' },
+    { label: 'Kiedy warto zachować IVR i jak porównać go z voicebotem', href: '/blog/voicebot-a-ivr' },
     { label: 'Automatyzacja procesów AI', href: '/uslugi/automatyzacja-procesow-ai' },
     { label: 'Automatyzacja obsługi klienta', href: '/uslugi/automatyzacja-obslugi-klienta' },
     { label: 'Voicebot dla przychodni', href: '/branze/voicebot-dla-przychodni' },

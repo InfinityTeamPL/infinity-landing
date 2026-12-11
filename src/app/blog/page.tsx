@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     'Praktyczna wiedza o agentach AI dla firm: koszty wdrożeń, porównania, przewodniki krok po kroku i granice tej technologii. Bez marketingowej waty.',
   alternates: { canonical: '/blog' },
   openGraph: {
+    url: '/blog',
     title: 'Blog Infinity Tech o agentach AI i automatyzacji',
     description: 'Koszty wdrożeń AI, porównania, przewodniki krok po kroku i granice tej technologii.',
     type: 'website',
@@ -51,7 +52,7 @@ const POSTS = [
     slug: 'ai-act-chatboty-obowiazki',
     title: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026',
     description:
-      'Od 2 sierpnia chatbot i voicebot muszą informować, że rozmówca ma do czynienia z maszyną. Co trzeba zrobić i czego przesunięcie terminów nie objęło.',
+      'Jak poinformować rozmówcę o kontakcie z AI? Przykładowe powitania, wyjątek z art. 50 i wskazówki Komisji Europejskiej.',
     date: '2026-07-26',
   },
   {

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description: 'Najnowsze wiadomości ze świata sztucznej inteligencji, tłumaczone na polski. Codziennie odświeżany feed z HackerNews, Dev.to, The Guardian i Arxiv.',
   alternates: { canonical: '/swiat-ai' },
   openGraph: {
+    url: '/swiat-ai',
     title: 'Świat AI | Infinity Tech',
     description: 'Najnowsze wiadomości ze świata AI, aktualizowane automatycznie, po polsku.',
     type: 'website',

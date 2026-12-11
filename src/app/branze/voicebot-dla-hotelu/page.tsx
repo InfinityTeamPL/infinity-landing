@@ -4,12 +4,13 @@ import SeoLanding, { SeoLandingContent } from '@/components/SeoLanding';
 export const metadata: Metadata = {
   title: 'Voicebot dla hotelu — recepcja czynna całą dobę',
   description:
-    'Voicebot dla hotelu i pensjonatu odbiera telefon o każdej porze: sprawdza dostępność pokoi, podaje cenę, zapisuje rezerwację. Wdrożenie od 5 000 zł netto.',
+    'Voicebot dla hotelu i pensjonatu odbiera telefony po godzinach. Sprawdź, kiedy może potwierdzić rezerwację w PMS i jak policzyć koszt rozmów w sezonie.',
   alternates: { canonical: '/branze/voicebot-dla-hotelu' },
   openGraph: {
+    url: '/branze/voicebot-dla-hotelu',
     title: 'Voicebot dla hotelu — recepcja czynna całą dobę',
     description:
-      'Agent głosowy dla hoteli, pensjonatów i agroturystyki: rezerwacja pokoju przez telefon, informacje o dostępności i cenie, obsługa pytań gości. Dane na serwerach w Polsce, zgodnie z RODO.',
+      'Telefoniczna obsługa gości przez całą dobę. Zobacz, jak działa rezerwacja przy integracji z systemem hotelowym i kiedy potrzebne jest potwierdzenie recepcji.',
     type: 'website',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -19,10 +20,10 @@ const content: SeoLandingContent = {
   path: '/branze/voicebot-dla-hotelu',
   breadcrumbLabel: 'Voicebot dla hotelu',
   h1: 'Voicebot dla hotelu — recepcja, która odbiera telefon o każdej porze',
-  lead: 'Voicebot dla hotelu to agent głosowy AI, który odbiera telefon w recepcji o każdej porze dnia i nocy: sprawdza dostępność pokoju w wybranym terminie, podaje cenę, zapisuje rezerwację, odpowiada na pytania o parking, śniadanie czy zwierzęta. Mówi naturalną polszczyzną (ElevenLabs), a dane gości trzyma na serwerach w Polsce, zgodnie z RODO.',
+  lead: 'Voicebot dla hotelu odbiera telefon po zamknięciu recepcji. Odpowiada na pytania o parking, śniadanie czy pobyt z psem. Może też zebrać prośbę o rezerwację pokoju. To, czy gość od razu usłyszy potwierdzenie, zależy od połączenia z systemem rezerwacji.',
   serviceName: 'Voicebot dla hotelu: rezerwacja pokoju i informacje dla gości przez telefon',
   serviceDescription:
-    'Wdrożenie agenta głosowego AI dla hoteli, pensjonatów i obiektów agroturystycznych: odbiór telefonu poza godzinami pracy recepcji, sprawdzanie dostępności pokoi, podawanie cen i pakietów, zapisywanie rezerwacji, odpowiedzi na pytania gości o udogodnienia i zasady pobytu. Dane na serwerach w Polsce, zgodnie z RODO.',
+    'Agent głosowy dla hoteli, pensjonatów i agroturystyki obsługuje pytania gości po godzinach pracy recepcji. Zakres sprawdzania dostępności i zapisywania rezerwacji zależy od integracji z systemem obiektu.',
   sections: [
     {
       heading: 'Telefon dzwoni, gdy na recepcji jest jedna osoba i trzech gości przy ladzie',
@@ -30,8 +31,8 @@ const content: SeoLandingContent = {
         'Piętnasta, szczyt zameldowań. Przy ladzie stoi rodzina z walizkami, para czeka na klucz, a telefon dzwoni trzeci raz w ciągu dziesięciu minut. Ktoś pyta o wolny pokój na weekend, a ktoś inny dzwoni tylko po to, żeby potwierdzić już opłaconą rezerwację.',
         'W małym obiekcie recepcja to zwykle jedna osoba na zmianę. W nocy, po jedenastej, bywa, że nie ma nikogo poza gospodarzem, który śpi piętro wyżej. Telefon w takich godzinach albo dzwoni bez odbioru, albo budzi kogoś, kto rano ma znowu stanąć za ladą.',
         'Nieodebrane połączenie w hotelarstwie kosztuje więcej, niż się wydaje. Gość szukający noclegu na już rzadko oddzwania pod ten sam numer. Sprawdza kolejny obiekt w wyszukiwarce i tam dostaje odpowiedź od razu.',
-        'Voicebot odbiera od pierwszego sygnału, o każdej porze, i prowadzi kilka rozmów naraz. Recepcja zostaje przy ladzie.',
-        'Jedna rzecz od razu na czysto. Nie mamy jeszcze publicznego wdrożenia w hotelarstwie i nie będziemy tego udawać. To, co można u nas posłuchać bez umawiania rozmowy, to własne dema pod adresem asystenci-glosowi.vercel.app. Pięcioro asystentów z różnych branż, żaden jeszcze z recepcji hotelowej. Dema, nie referencje klientów.',
+        'Voicebot może odebrać kilka połączeń naraz, a recepcjonista w tym czasie dokończy meldowanie rodziny.',
+        'Nie mamy jeszcze publicznego wdrożenia w hotelarstwie. W naszym demie możesz posłuchać pięciu asystentów z innych branż i sprawdzić, jak prowadzą rozmowę po polsku.',
       ],
     },
     {
@@ -41,7 +42,7 @@ const content: SeoLandingContent = {
       ],
       bullets: [
         'Sprawdzenie dostępności pokoju w wybranym terminie i podanie ceny, razem z informacją o śniadaniu i regulaminie anulowania.',
-        'Przyjęcie rezerwacji telefonicznej: termin, liczba osób, rodzaj pokoju, dane kontaktowe. Bot potwierdza wszystko na koniec rozmowy.',
+        'Zebranie terminu pobytu, liczby osób, rodzaju pokoju i danych kontaktowych. Na koniec gość może poprawić szczegóły zgłoszenia.',
         'Odpowiedzi na pytania powtarzalne: godziny śniadania, dostępność parkingu, zgoda na zwierzęta, klimatyzacja, odległość od centrum czy plaży.',
         'Zmiana terminu i anulowanie rezerwacji, także po godzinach pracy recepcji, zgodnie z zasadami ustalonymi przez obiekt.',
       ],
@@ -50,18 +51,18 @@ const content: SeoLandingContent = {
       heading: 'Rezerwacja pokoju i pytania przed przyjazdem',
       paragraphs: [
         'Rozmowa o rezerwacji wygląda podobnie za każdym razem: termin, liczba osób, czy z dzieckiem, czy z psem, czy potrzebne dodatkowe łóżko. Agent przechodzi przez te pytania po kolei i na koniec czyta całość na głos, żeby gość mógł poprawić datę, zanim się rozłączy.',
-        'Tu decyduje jedno pytanie, zadawane przed wyceną. Skąd bot ma wiedzieć, które pokoje są wolne. Jeśli macie system rezerwacji z otwartym API (channel manager, PMS), wpinamy się bezpośrednio i bot widzi tę samą dostępność co recepcja. Jeśli grafik żyje w arkuszu albo w zeszycie, zamówienie trafia do prostego panelu, a ktoś na recepcji potwierdza je ręcznie tego samego dnia.',
-        'Ten drugi wariant działa, ale ma jeden warunek. Jeśli dostępność pokoi żyje naraz w Booking i w osobnym arkuszu, bot prędzej czy później poda termin, którego już nie ma. Zanim wdrożymy voicebota, sprawdzamy, gdzie u Was jest ten jeden, aktualny grafik. Czasem to sam w sobie jest oddzielny etap pracy, przed jakimkolwiek botem.',
-        'Płatność zostawiamy poza rozmową telefoniczną. Agent podaje kwotę zadatku i zasady, a gość płaci linkiem z SMS-a albo przelewem według instrukcji, które sam ustalacie. Dyktowania numeru karty botowi nie proponujemy nikomu.',
+        'Przed wyceną ustalamy, skąd recepcja bierze informacje o wolnych pokojach. W systemie hotelowym (PMS) sprawdzamy, czy jego API udostępnia ceny i dostępność oraz czy przyjmuje rezerwacje. Sam odczyt liczby wolnych pokoi nie wystarczy do potwierdzenia pobytu.',
+        'Załóżmy, że ostatni pokój dwuosobowy ktoś właśnie zarezerwował przez Booking.com. Warto sprawdzić, kiedy PMS pokaże tę zmianę i co zwróci przy próbie drugiej rezerwacji. Jeśli zespół prowadzi grafik w arkuszu, można zacząć od przyjmowania zgłoszeń. Gość dowiaduje się wtedy, kiedy recepcja potwierdzi dostępność.',
+        'Gość płaci poza rozmową telefoniczną. Agent może podać kwotę zadatku i wyjaśnić, jak obiekt przyjmuje wpłaty, np. przelewem albo przez link przesłany SMS-em.',
       ],
     },
     {
       heading: 'Check-in po godzinach i sprawy gości w trakcie pobytu',
       paragraphs: [
-        'Gość przyjeżdża później niż planował, utknął w korku albo samolot wylądował z opóźnieniem. Dzwoni z pytaniem, czy ktoś na niego poczeka, i czy da się dostać do pokoju bez recepcji. Bot odpowiada zgodnie z Waszą procedurą self check-in: kod do skrzynki na klucze, numer domofonu, instrukcja dojazdu po zmroku, kontakt awaryjny na wypadek problemu z zamkiem.',
+        'Gość utknął w korku i dotrze po zamknięciu recepcji. Asystent może opisać dojazd po zmroku, wyjaśnić zasady samodzielnego zameldowania i wskazać kontakt na wypadek problemu z zamkiem.',
         'W trakcie pobytu telefony bywają drobne, ale pilne z perspektywy gościa. Brak ręczników w pokoju, słabe wifi, pytanie o godzinę wymeldowania, prośba o polecenie restauracji w okolicy. Bot odpowiada od razu tam, gdzie zna odpowiedź, a resztę przekazuje na miejsce, do osoby na dyżurze.',
-        'Jedna granica jest tu twarda i nie podlega negocjacji. Przy pożarze albo nagłym problemie zdrowotnym gościa bot natychmiast przekazuje rozmowę do człowieka albo podaje numer alarmowy. Nie próbuje diagnozować sytuacji ani uspokajać dzwoniącego własnymi słowami. To ustawienie wchodzi do każdego wdrożenia w obiekcie noclegowym, bez wyjątków i bez negocjacji ceny.',
-        'Dane gości (imię, numer telefonu, termin pobytu, czasem numer dokumentu przy rezerwacji grupowej) trzymamy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO. Z obiektem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres przechowywania nagrań i dostęp do nich.',
+        'Przed uruchomieniem ustalamy z hotelem, które sprawy wymagają pilnego przekazania rozmowy na dyżur. W pilotażu warto sprawdzić również sytuację, w której nikt nie odbierze pod pierwszym wskazanym numerem.',
+        'Z obiektem uzgadniamy zakres przetwarzania danych gości, zasady dostępu do nagrań i czas ich przechowywania. Te ustalenia zapisujemy w umowie powierzenia.',
       ],
     },
     {
@@ -110,7 +111,7 @@ const content: SeoLandingContent = {
       {
         title: 'Rezerwacja pokoju przez telefon',
         description:
-          'Bot pyta o termin, liczbę osób i preferencje, sprawdza dostępność i zapisuje rezerwację. Na koniec czyta całość na głos, żeby dało się jeszcze coś poprawić.',
+          'Bot pyta o termin, liczbę osób i preferencje. Przy integracji umożliwiającej zapis może potwierdzić rezerwację po otrzymaniu odpowiedzi systemu hotelowego.',
       },
       {
         title: 'Pytania o udogodnienia',
@@ -120,19 +121,20 @@ const content: SeoLandingContent = {
       {
         title: 'Check-in po godzinach',
         description:
-          'Gość przyjeżdża później niż planował. Bot podaje procedurę self check-in: kod do skrzynki, instrukcję dojazdu, numer kontaktowy na wypadek problemu.',
+          'Gość przyjeżdża później niż planował. Bot wyjaśnia zasady samodzielnego zameldowania i podaje kontakt do osoby na dyżurze.',
       },
     ],
   },
   pricing: {
     title: 'Ile kosztuje voicebot dla hotelu',
-    note: 'Ceny netto. Ostateczna wycena zależy od liczby pokoi, integracji z systemem rezerwacji i liczby obiektów w sieci. Pierwsza konsultacja jest bezpłatna.',
+    note: 'Ceny netto. Poza utrzymaniem doliczcie koszty telefonii i minut rozmów. Dla obiektu sezonowego warto porównać dwa miesiące, np. lipiec i listopad, na podstawie danych z centrali.',
+    link: { label: 'Oblicz koszt rozmów w sezonie i poza nim', href: '/kalkulator-kosztu-voicebota' },
     rows: [
       {
         name: 'Wdrożenie',
         price: 'od 5 000 zł',
         description:
-          'Mniejszy zakres: scenariusze rozmów, spisanie cennika i zasad, podłączenie grafiku dostępności, konfiguracja telefonii i testy. Sieci obiektów wyceniamy indywidualnie.',
+          'Jeden obiekt, podstawowy scenariusz obsługi pytań gości, konfiguracja głosu i testy. Integrację z systemem rezerwacji wyceniamy indywidualnie.',
       },
       {
         name: 'Utrzymanie Starter',
@@ -151,32 +153,32 @@ const content: SeoLandingContent = {
     {
       question: 'Ile kosztuje voicebot dla hotelu?',
       answer:
-        'Wdrożenie startuje od 5 000 zł netto przy mniejszym zakresie: jeden obiekt, podstawowe scenariusze rezerwacji i pytań gości. Sieć obiektów albo integracja z systemem PMS to wycena indywidualna. Do tego dochodzi miesięczne utrzymanie: 249, 499 albo 799 zł netto, zależnie od pakietu. Konsultacja i wycena są bezpłatne.',
+        'Wdrożenie dla jednego obiektu w małym zakresie zaczyna się od 5 000 zł netto. Dla sieci obiektów lub przy integracji z PMS przygotowujemy osobną wycenę. Miesięcznie należy uwzględnić utrzymanie w wysokości 249, 499 albo 799 zł netto oraz opłaty za telefonię i minuty rozmów.',
     },
     {
       question: 'Skąd bot wie, które pokoje są wolne?',
       answer:
-        'Zależy od tego, z czego korzystacie. Przy systemie rezerwacji z otwartym API wpinamy się bezpośrednio i bot widzi tę samą dostępność co recepcja. Przy grafiku w arkuszu rezerwacja trafia do prostego panelu, a ktoś na miejscu potwierdza ją ręcznie tego samego dnia. Zanim wycenimy projekt, sprawdzamy, gdzie u Was jest jedno aktualne źródło prawdy o wolnych pokojach.',
+        'Przy dostępie do aktualnego grafiku w systemie hotelowym agent może sprawdzić wolne pokoje. Gdy dostępność weryfikuje pracownik, warto ustalić godzinę, do której recepcja odpowie na zgłoszenia z nocy.',
     },
     {
       question: 'Co, jeśli gość zadzwoni w sprawie awarii albo zagrożenia w nocy?',
       answer:
-        'To jedyna sytuacja, w której bot nie próbuje niczego rozwiązać sam. Przy pożarze, wypadku albo nagłym problemie zdrowotnym natychmiast przekazuje rozmowę do osoby na dyżurze albo podaje numer alarmowy. Ustawiamy tak każde wdrożenie w obiekcie noclegowym, bez wyjątków.',
+        'W scenariuszu nocnym ustalamy z hotelem, kiedy przekazać rozmowę do pracownika, jaki numer dyżurny wybrać i co zrobić, jeśli nikt nie odbierze. Te zasady trzeba przetestować przed przełączeniem połączeń z recepcji.',
     },
     {
       question: 'Czy bot obsłuży self check-in po godzinach pracy recepcji?',
       answer:
-        'Tak, jeśli macie ustaloną procedurę: kod do skrzynki na klucze, domofon, instrukcję dojazdu. Bot przekazuje ją gościowi, który dzwoni z pytaniem o późny przyjazd. Bez takiej procedury po Waszej stronie nie ma czego przekazywać, więc ten etap ustalamy razem przed startem.',
+        'Może wyjaśnić ustaloną przez obiekt procedurę i powiedzieć, gdzie gość znajdzie instrukcje przesłane do jego rezerwacji. Sposób przekazywania indywidualnych danych dostępu ustalamy osobno z obiektem.',
     },
     {
       question: 'Czy warto wdrożyć voicebota w małym pensjonacie albo agroturystyce?',
       answer:
-        'Czasem tak, czasem nie, i mówimy to wprost już na konsultacji. Przy kilku telefonach tygodniowo koszt wdrożenia i utrzymania zwraca się latami, więc lepiej zostawić telefon gospodarzowi. Sensowny kandydat to obiekt z wyraźnym ruchem telefonicznym i godzinami, w których nikt nie odbiera, na przykład w nocy albo w sezonie.',
+        'Porównajcie liczbę nieodebranych rozmów po godzinach z liczbą zapytań o pobyt. Przy kilku telefonach tygodniowo warto najpierw policzyć, ile dodatkowych rezerwacji musiałby przynieść agent, żeby pokryć koszty.',
     },
     {
       question: 'Ile trwa wdrożenie i czy da się posłuchać, jak to brzmi?',
       answer:
-        'Pojedynczy obiekt to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie cennika, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać da się od ręki, bez umawiania się: pod asystenci-glosowi.vercel.app działa pięcioro asystentów z różnych branż. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych regionalnego przewoźnika (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
+        'Proste wdrożenie dla jednego obiektu zwykle trwa 2–4 tygodnie od akceptacji wyceny. Przy sieci hoteli albo rozbudowanej integracji planujemy 1–3 miesiące. W sekcji „Zobacz także” znajdziecie nasze demo z pięcioma asystentami z innych branż.',
     },
   ],
   cta: {
@@ -184,6 +186,7 @@ const content: SeoLandingContent = {
     sub: 'Umów bezpłatną konsultację. Przejdziemy przez ruch telefoniczny, cennik i Wasz system rezerwacji. Jeśli wyjdzie, że wdrożenie się nie spina, powiemy to wprost.',
   },
   related: [
+    { label: 'Wypróbuj demo pięciu asystentów', href: 'https://www.asystenciglosowi.xyz/' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Branże', href: '/branze' },
     { label: 'Voicebot dla restauracji', href: '/branze/voicebot-dla-gastronomii' },

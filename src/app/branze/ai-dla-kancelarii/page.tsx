@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'AI dla kancelarii i biura rachunkowego: powtarzalne pytania klientów, szukanie w archiwum pism, szkice z wzorca. Wdrożenie od 5 000 zł netto.',
   alternates: { canonical: '/branze/ai-dla-kancelarii' },
   openGraph: {
+    url: '/branze/ai-dla-kancelarii',
     title: 'AI dla kancelarii prawnej: automatyzacja i chatbot',
     description:
       'Agent AI w kancelarii i biurze rachunkowym: odbiera powtarzalne pytania, przeszukuje archiwum pism, przygotowuje szkice z wzorca. Nie udziela porad prawnych. Dane na serwerach w Polsce.',

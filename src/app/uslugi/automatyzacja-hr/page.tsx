@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Automatyzacja HR i kadr z AI: selekcja CV, dokumenty, terminy ZUS i PIT. Dane na serwerach w Polsce, zgodność z RODO. Umów bezpłatną konsultację.',
   alternates: { canonical: '/uslugi/automatyzacja-hr' },
   openGraph: {
+    url: '/uslugi/automatyzacja-hr',
     title: 'Automatyzacja HR z AI. Kadry, dokumenty, rekrutacja',
     description:
       'Agenci AI dla działu HR: selekcja CV, onboarding, dokumenty kadrowe i pilnowanie terminów ZUS/PIT. Dane w Polsce, zgodność z RODO.',

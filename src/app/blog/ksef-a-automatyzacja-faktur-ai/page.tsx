@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'KSeF uporządkował format faktur, ale nie cały obieg kosztów. Gdzie agent AI pomaga przy dekretacji i płatnościach, a gdzie XML wystarcza bez żadnej AI.',
   alternates: { canonical: '/blog/ksef-a-automatyzacja-faktur-ai' },
   openGraph: {
+    url: '/blog/ksef-a-automatyzacja-faktur-ai',
     title: 'KSeF a AI: jak zautomatyzować obieg faktur po 2026',
     description:
       'Faktury kosztowe przychodzą z KSeF jako XML. Co da się z tym zrobić zwykłym programem, gdzie przydaje się agent AI i co się zmienia 1 stycznia 2027.',

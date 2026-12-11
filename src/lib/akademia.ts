@@ -752,6 +752,8 @@ export const LESSONS: Lesson[] = [
         "Druga pułapka to ankieta na końcu rozmowy. Odpowiada na nią garstka i zwykle są to ludzie z krańców skali, więc dostajecie wynik piękny albo dramatyczny, w obu przypadkach zbudowany na kilku osobach. Jeśli ją zostawiacie, traktujcie ją jak źródło cytatów, nie jak wskaźnik. Jedno zdanie wpisane przez zirytowanego klienta bywa warte więcej niż średnia ocena z całego miesiąca.",
         "Trzecia rzecz przychodzi od strony technicznej i brzmi poważnie, bo ma dwa miejsca po przecinku. Dostawcy silników mowy podają skuteczność rozpoznawania. Ta liczba mówi, czy system poprawnie zapisał słowa, a nie czy zrozumiał, o co człowiek prosi. Rozmówca powie wyraźnie „chciałbym przełożyć to, co miałem w piątek”, transkrypcja wyjdzie bezbłędna, a agent i tak nie skojarzy, o którą wizytę chodzi. To parametr do szukania usterek, nie do slajdu dla zarządu.",
         "Jest za to miara, której prawie nikt nie liczy, a stoi najbliżej pytania „czy to się opłaca”. Koszt jednej domkniętej sprawy, czyli miesięczne utrzymanie plus rachunek za minuty, podzielone przez liczbę spraw zamkniętych bez człowieka. Przy utrzymaniu za 249 zł netto i pięciuset domkniętych sprawach w miesiącu samo utrzymanie kosztuje pół złotego na sprawę. Przy trzydziestu sprawach to już ponad osiem złotych i minuty dochodzą osobno. Ta jedna liczba zamyka dyskusję szybciej niż godzinna prezentacja z wykresami.",
+        "Policzcie to na próbce ćwiczeniowej. Wśród 100 pierwszych zgłoszeń 20 przekazano pracownikowi, 10 innych osób zadzwoniło ponownie tego samego dnia w tej samej sprawie, a pozostałe sprawy agent załatwił sam. Przyjmijcie 249 zł netto za utrzymanie i 150 zł netto łącznie za telefonię i rozmowy. Ile kosztuje jedna sprawa zamknięta samodzielnie przez agenta?",
+        "Wynik to 5,70 zł netto. W liczniku wpiszcie 249 + 150, w mianowniku 100 − 20 − 10. Jeśli ta sama sprawa trafiła do pracownika i wróciła telefonicznie, odejmijcie ją tylko raz. Koszt jednorazowego wdrożenia policzcie osobno.",
       ],
       list: [
         "Liczba obsłużonych rozmów w miesiącu. Rośnie razem z ruchem i sezonem, więc opisuje głównie to, ile razy zadzwonił telefon",
@@ -810,6 +812,7 @@ export const LESSONS: Lesson[] = [
     ],
     related: [
     { label: "Kalkulator oszczędności", href: "/kalkulator" },
+    { label: "Policz miesięczny koszt rozmów", href: "/kalkulator-kosztu-voicebota" },
     { label: "Ile kosztuje voicebot", href: "/blog/ile-kosztuje-voicebot" },
     ],
   },
@@ -880,6 +883,7 @@ export const LESSONS: Lesson[] = [
       paragraphs: [
         "O tej części łatwo zapomnieć w nerwach. Zgłoszenia, które agent przyjął w ostatnich godzinach, nie przepiszą się same, więc ktoś musi je przejrzeć i oddzwonić. Zespół trzeba uprzedzić od razu, inaczej przez pół dnia wszyscy zakładają, że wieczorne telefony ktoś odbiera. Do tego dwa zdania w notatce: co się stało, o której godzinie, na którym nagraniu. Bez tego ten sam problem wraca za dwa tygodnie, a nikt już nie pamięta, jak wyglądał za pierwszym razem.",
         "Nie każde wycofanie da się przeprowadzić czysto. Jeśli agent zapisuje coś w systemie rezerwacji albo w CRM, po wyłączeniu zostają rekordy w połowie drogi i ktoś musi je odszukać. Przy takich integracjach pytamy przed startem, jak wygląda ręczne odkręcenie pojedynczego zapisu. Kiedy nikt w firmie nie potrafi odpowiedzieć, przełączenie ruchu przesuwamy o kilka dni.",
+        "Zróbcie próbę na numerze testowym. Przed cofnięciem przekierowania zostawcie prośbę o oddzwonienie z hasłem „zielony”. Po cofnięciu zadzwońcie ponownie i podajcie pracownikowi hasło „niebieski”. Poproście osobę przejmującą zmianę, żeby odnalazła obie sprawy i wskazała, kto za każdą odpowiada. Jeśli znajdzie tylko niebieską, telefon wrócił do zespołu, ale kolejka zgłoszeń od agenta została bez opieki.",
         "Powrót jest osobną decyzją i nie zapada tego samego popołudnia. Kusi, żeby po godzinie naprawiania wrócić dokładnie tam, gdzie się było. Bezpieczniej zejść o jeden etap niżej, przepuścić kilka wieczorów i dopiero potem wracać na ruch dzienny. Kosztuje to tydzień. Druga awaria w tym samym miejscu kosztuje zaufanie zespołu do całego wdrożenia, a to odbudowuje się dużo dłużej.",
       ],
     },
@@ -955,6 +959,8 @@ export const LESSONS: Lesson[] = [
         "Pierwszy z nich to udawanie człowieka. Kusi, bo głos brzmi naturalnie, a skoro nikt nie pyta, to część firm uznaje, że nie trzeba mówić. Kłopot zaczyna się, gdy rozmówca zorientuje się sam. Przy krótkiej sprawie może nie poznać, ale im dłuższa rozmowa, tym większa szansa, że pozna. Poczucie, że ktoś próbował go nabrać, zostaje na dłużej niż irytacja automatem. Do tego dochodzi obowiązek z unijnych przepisów, który rozkładamy na części w lekcji siódmej. Wykonanie mieści się w jednym zdaniu powitania, w którym pada „asystent AI” albo „asystentka AI”. Nie „asystent głosowy”, nie „wirtualna obsługa”.",
         "Drugi błąd to mierzenie liczby obsłużonych rozmów. Wygląda dobrze w raporcie i nie mówi prawie nic. Bot może odebrać tysiąc połączeń i w połowie z nich niczego nie załatwić, bo ludzie oddzwonili później do biura. Patrzcie na sprawy zamknięte bez przekazania do człowieka, na odsetek próśb o konsultanta i na to, ile numerów wraca z tą samą sprawą tego samego dnia. Kryterium rozpisaliśmy w lekcji ósmej. Te liczby bywają nieprzyjemne i są prawdziwe.",
         "Trzeci jest cichy: po pierwszym miesiącu nikt już nie odsłuchuje rozmów. Wdrożenie działa, więc przestaje kogokolwiek obchodzić, a firma się zmienia. Nowa usługa, inne godziny, podniesiony cennik. Bot mówi po staremu jeszcze przez pół roku. Ratuje przed tym rytm z lekcji ósmej: w pierwszym miesiącu próbka nagrań co tydzień, potem co dwa tygodnie, bez przerw na kwartał.",
+        "Jak znaleźć źródło starej odpowiedzi? W testowej bazie zmieńcie godzinę zamknięcia w piątek z 17.00 na 16.00. W dwóch osobnych rozmowach zapytajcie „Do której pracujecie w piątek?” i „Czy zdążę w piątek o wpół do piątej po południu?”. Prawidłowa para odpowiedzi to „Do szesnastej” i „O szesnastej trzydzieści będzie już zamknięte”.",
+        "Jeśli za każdym razem słyszycie poprzednią godzinę zamknięcia, sprawdźcie, z której wersji danych korzysta agent. Jeśli tylko drugie pytanie sprawia kłopot, porównajcie zapis słów „wpół do piątej” z godziną, którą agent przyjął do obliczeń. Taki zapis pomaga odróżnić błąd rozpoznania mowy od błędu w porównaniu godzin.",
       ],
     },
     {
@@ -996,6 +1002,7 @@ export const LESSONS: Lesson[] = [
     ],
     related: [
     { label: "Ile kosztuje voicebot", href: "/blog/ile-kosztuje-voicebot" },
+    { label: "Jak sprawdzić, czy poprawka pomaga", href: "/akademia/jak-mierzyc-voicebota" },
     { label: "Obowiązek informowania, że rozmawiasz z AI", href: "/blog/ai-act-chatboty-obowiazki" },
     ],
   },
@@ -1022,8 +1029,8 @@ export const LESSONS: Lesson[] = [
         paragraphs: [
           "Najczęstszy błąd w scenariuszach rejestracji polega na czytaniu pacjentowi całej listy wolnych godzin. Przez telefon nikt tego nie zapamięta. Agent podaje dwa terminy i pyta o wybór: „Mam wolne w czwartek czwartego czerwca o dziewiątej dwadzieścia oraz w piątek piątego czerwca o czternastej. Który termin Pani odpowiada?”. Jeżeli żaden nie pasuje, podaje kolejne dwa, a za trzecim razem proponuje inne rozwiązanie: „Mogę zapisać Panią na listę oczekujących i oddzwonimy, gdy ktoś odwoła. Zrobić tak?”",
           "Osobno obsłużcie pacjenta, który mówi „potrzebuję jak najszybciej”. To zdanie brzmi jak prośba o termin, a bywa sygnałem, że dzieje się coś niedobrego. Agent nie ocenia, jak pilna jest sprawa, bo nie ma do tego żadnych podstaw. Mówi: „Najbliższy wolny termin u doktora Nowaka to poniedziałek o ósmej dziesięć. Jeżeli sprawa jest pilna, przełączę Panią do rejestratorki, ona zdecyduje o przyjęciu poza kolejnością.” Decyzja wraca do człowieka, a pacjent nie zostaje z niczym.",
-          "Dane pacjenta agent zbiera na końcu, nie na wstępie. Pyta o imię, nazwisko i datę urodzenia, po czym powtarza wszystko głośno: „Powtarzam: Anna Kowalska, dwunasty marca tysiąc dziewięćset osiemdziesiątego drugiego, poradnia dermatologiczna, czwartek o dziewiątej dwadzieścia. Zgadza się?”. Powtórzenie łapie literówki w nazwisku i pomyłki w dacie, zanim trafią do kalendarza. Na koniec zapowiedź potwierdzenia: „Za chwilę wyślemy SMS na numer, z którego Pani dzwoni.”",
-          "Przy przekładaniu i odwoływaniu agent najpierw nazywa to, co znalazł, a dopiero potem pyta o zgodę: „Widzę wizytę u doktor Zielińskiej w piątek o jedenastej czterdzieści. Odwołać ten termin?”. Po odwołaniu pada jedno pytanie więcej: „Odwołane. Umówić od razu nowy termin?”. Przy projektowaniu tej części scenariusza pilnujemy czterech rzeczy.",
+          "Przed podaniem szczegółów istniejącej wizyty agent powinien zweryfikować rozmówcę w sposób uzgodniony z placówką. Przy zmianie terminu warto powtórzyć oba ustalenia. „Ma Pani wizytę w piątek o jedenastej czterdzieści. Czy przenieść ją na czwartek na dziewiątą dwadzieścia?”",
+          "Przećwiczcie na fikcyjnej wizycie, co się stanie, gdy pacjentka odpowie „tak”, ale terminarz nie odeśle wyniku zapisu. Przykładowa odpowiedź agenta brzmi „Nie dostałem potwierdzenia zmiany. Czy mogę poprosić rejestrację o sprawdzenie terminu i kontakt z Panią?”. Sprawdźcie, czy w zgłoszeniu dla zespołu są obie godziny i prośba o weryfikację. Brak odpowiedzi z kalendarza może oznaczać również, że zapis się udał, a potwierdzenie zaginęło.",
         ],
           list: [
           "Dwa terminy naraz i ani jednego więcej, bo trzeci już się nie mieści w pamięci rozmówcy.",
@@ -1186,6 +1193,8 @@ export const LESSONS: Lesson[] = [
         paragraphs: [
           "Rozmowa pasażerska ma komplet zmiennych: przystanek początkowy, przystanek docelowy, datę oraz porę dnia. Agent pyta o nie pojedynczo, bo człowiek przez telefon nie odpowiada na listę. „Z którego przystanku Pani wyjeżdża?”, potem „Dokąd Pani jedzie?”, potem „Jedzie Pani dzisiaj czy w inny dzień?”. Dopiero na końcu doprecyzowanie: „Rano czy po południu?”.",
           "Kiedy agent ma komplet, podaje godziny i od razu mówi, skąd je ma: „Z centrum do szpitala w piątek mam dwa odjazdy przed południem, o 6:40 i 11:05. Godziny czytam z rozkładu obowiązującego od 1 marca”. Ten drugi człon wygląda na zbędny, dopóki rozmowa nie trafi na dzień świąteczny albo objazd. Wtedy ratuje sytuację, bo pasażer wie, na czym opiera się odpowiedź, i sam dopyta.",
+          "Spróbujcie zmienić jeden szczegół w tej rozmowie. W fikcyjnym rozkładzie oznaczcie kurs o 6:40 jako szkolny, a kurs o 11:05 jako codzienny. Pasażer dopowiada „Jednak chodzi mi o pierwszy piątek ferii, też przed południem”. Którą godzinę powinien usłyszeć?",
+          "Jeśli w kalendarzu tej linii wskazany piątek jest dniem bez zajęć, zostaje tylko 11:05. Agent powinien zachować trasę i porę dnia, a ponownie sprawdzić datę i oznaczenia kursów. Jeśli nie zna dokładnej daty ferii, najpierw powinien o nią zapytać.",
           "Najważniejsze zdanie w tym scenariuszu jest krótkie: „Nie mam takiego kursu w rozkładzie”. Bez ozdobników, bez „chyba”, bez „raczej nie kursuje”. Model, który w tym miejscu improwizuje, wysyła kogoś na przystanek o godzinie, której nie ma, a taki błąd wraca do was telefonem od zdenerwowanego człowieka. Zaraz po tym zdaniu agent daje wyjście: „Mogę sprawdzić inny dzień albo przełączyć Panią do dyspozytora. Co wybieramy?”.",
           "Zanim agent w ogóle otworzy rozkład, musi mieć zebrane cztery rzeczy, i każda z nich ma własną pułapkę.",
         ],

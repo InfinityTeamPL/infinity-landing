@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Chatbot odpowiada, agent AI działa. Wyjaśniamy różnicę bez żargonu: kiedy wystarczy prosty bot, a kiedy potrzebujesz agenta, który sam wykonuje zadania.',
   alternates: { canonical: '/blog/agent-ai-a-chatbot' },
   openGraph: {
+    url: '/blog/agent-ai-a-chatbot',
     title: 'Agent AI a chatbot. Czym się różnią i co wybrać dla firmy?',
     description:
       'Chatbot odpowiada, agent AI działa. Wyjaśniamy różnicę bez żargonu: kiedy wystarczy prosty bot, a kiedy potrzebujesz agenta, który sam wykonuje zadania.',

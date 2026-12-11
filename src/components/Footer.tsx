@@ -101,24 +101,28 @@ export default function Footer() {
             <h2 className="font-semibold mb-4">Newsletter</h2>
             <p className="text-[#A8A29C] mb-4">Zapisz się, aby otrzymywać najnowsze informacje o AI.</p>
             {newsletterStep === 'done' ? (
-              <div className="flex items-center gap-2 text-sm text-[#A8A29C]">
+              <div role="status" className="flex items-center gap-2 text-sm text-[#A8A29C]">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span>Dziękujemy! Odezwiemy się.</span>
               </div>
             ) : (
               <form onSubmit={handleNewsletter}>
                 <div className="flex">
+                  <label htmlFor="footer-newsletter-email" className="sr-only">Adres e-mail do newslettera Infinity Tech</label>
                   <input
+                    id="footer-newsletter-email"
                     type="email"
+                    autoComplete="email"
                     required
                     disabled={newsletterStep === 'submitting'}
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Twój email"
-                    className="flex-1 px-4 py-3 rounded-l-lg bg-white/5 border border-white/10 text-white outline-none focus:border-[#F37E1C] disabled:opacity-60"
+                    className="min-w-0 flex-1 px-4 py-3 rounded-l-lg bg-white/5 border border-white/10 text-white outline-none focus:border-[#F37E1C] disabled:opacity-60"
                   />
                   <button
                     type="submit"
+                    aria-label={newsletterStep === 'submitting' ? 'Zapisywanie do newslettera' : 'Zapisz się do newslettera Infinity Tech'}
                     disabled={newsletterStep === 'submitting' || !newsletterConsent}
                     className="px-4 py-3 bg-[#F37E1C] rounded-r-lg hover:bg-[#FD2601] transition-colors disabled:opacity-60"
                     style={{ color: '#fff' }}
@@ -137,14 +141,14 @@ export default function Footer() {
                     onChange={(e) => setNewsletterConsent(e.target.checked)}
                     className="mt-0.5 accent-[#F37E1C] shrink-0"
                   />
-                  <span className="text-[10px] leading-tight text-[#A8A29C]">
+                  <span className="text-xs leading-snug text-[#A8A29C]">
                     Wyrażam zgodę na otrzymywanie informacji handlowych drogą elektroniczną
                     od Infinity Tech. Zapoznałem/am się z{' '}
                     <a href="/polityka-prywatnosci" className="underline hover:text-white">Polityką Prywatności</a>.
                   </span>
                 </label>
                 {newsletterStep === 'error' && (
-                  <p className="mt-1 text-xs text-red-400">Spróbuj ponownie.</p>
+                  <p role="alert" className="mt-1 text-xs text-red-400">Spróbuj ponownie.</p>
                 )}
               </form>
             )}

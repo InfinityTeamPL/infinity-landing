@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'Agenci głosowi, chatboty, automatyzacja procesów i kadr. Sprawdź, która usługa pasuje do Twojej firmy, ile kosztuje wdrożenie i od czego zacząć.',
   alternates: { canonical: '/uslugi' },
   openGraph: {
+    url: '/uslugi',
     title: 'Usługi AI dla firm w Infinity Tech',
     description: 'Agenci głosowi, chatboty, automatyzacja procesów i wdrożenia szyte na miarę.',
     type: 'website',

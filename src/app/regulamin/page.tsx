@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: 'Regulamin',
   description: 'Regulamin korzystania z serwisu Infinity Tech: warunki świadczenia usług drogą elektroniczną.',
   alternates: { canonical: '/regulamin' },
+  openGraph: { type: 'website', url: '/regulamin', images: [{ url: '/og.png', width: 1200, height: 630 }] },
 };
 
 export default function TermsPage() {

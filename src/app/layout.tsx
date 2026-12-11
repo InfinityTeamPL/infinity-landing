@@ -64,8 +64,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Infinity Tech — Agenci AI dla biznesu",
-    description: "Agenci AI, głosowi i tekstowi, oraz automatyzacje procesów dla Twojej firmy.",
     images: ["https://www.infinityteam.io/og.png"],
     creator: "@InfinityTech_PL",
   },

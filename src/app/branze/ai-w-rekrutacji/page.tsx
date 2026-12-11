@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'AI w rekrutacji: automatyczna selekcja CV, wstępny screening głosowy i umawianie rozmów. Decyzje zawsze podejmuje człowiek. Umów bezpłatną konsultację.',
   alternates: { canonical: '/branze/ai-w-rekrutacji' },
   openGraph: {
+    url: '/branze/ai-w-rekrutacji',
     title: 'AI w rekrutacji — selekcja CV i voicebot rekrutacyjny',
     description:
       'Automatyzacja rekrutacji: selekcja CV według Twoich kryteriów, wstępne rozmowy głosowe i komunikacja z kandydatami. AI wspiera, człowiek decyduje.',

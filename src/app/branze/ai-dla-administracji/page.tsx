@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Voicebot dla urzędu odbiera infolinię całą dobę: statusy spraw, wymagane dokumenty, właściwy wydział. Dane obywateli w Polsce, RODO. Bezpłatna konsultacja.',
   alternates: { canonical: '/branze/ai-dla-administracji' },
   openGraph: {
+    url: '/branze/ai-dla-administracji',
     title: 'AI w administracji publicznej — infolinia urzędu',
     description:
       'Agent głosowy odbiera telefon urzędu 24/7: status sprawy, wymagane dokumenty, właściwy wydział, terminy i opłaty. Dane obywateli na serwerach w Polsce.',

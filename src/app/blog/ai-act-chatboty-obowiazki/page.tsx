@@ -4,12 +4,13 @@ import BlogArticle, { BlogArticleContent } from '@/components/BlogArticle';
 export const metadata: Metadata = {
   title: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026',
   description:
-    'Od 2 sierpnia 2026 chatbot i voicebot muszą informować, że rozmówca ma do czynienia z maszyną. Co trzeba zrobić i czego przesunięcie terminów nie objęło.',
+    'Kiedy poinformować rozmówcę, że rozmawia z AI? Sprawdź przykładowe powitanie na czacie i infolinii oraz wyjątek z art. 50 AI Act.',
   alternates: { canonical: '/blog/ai-act-chatboty-obowiazki' },
   openGraph: {
+    url: '/blog/ai-act-chatboty-obowiazki',
     title: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026',
     description:
-      'Obowiązek przejrzystości z artykułu 50 AI Act wchodzi 2 sierpnia 2026 i nie został przesunięty. Co to znaczy dla firmy, która ma chatbota albo voicebota.',
+      'Jak zastosować art. 50 AI Act w powitaniu chatbota i voicebota? Przykłady komunikatów i wytyczne Komisji Europejskiej.',
     type: 'article',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -19,22 +20,24 @@ const content: BlogArticleContent = {
   path: '/blog/ai-act-chatboty-obowiazki',
   title: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026',
   description:
-    'Od 2 sierpnia 2026 chatbot i voicebot muszą informować, że rozmówca ma do czynienia z maszyną. Co trzeba zrobić i czego przesunięcie terminów nie objęło.',
+    'Kiedy poinformować rozmówcę, że rozmawia z AI? Sprawdź przykładowe powitanie na czacie i infolinii oraz wyjątek z art. 50 AI Act.',
   datePublished: '2026-07-26',
+  dateModified: '2026-12-12',
   sections: [
     {
       paragraphs: [
-        'Drugiego sierpnia 2026 zaczyna obowiązywać artykuł 50 unijnego rozporządzenia o sztucznej inteligencji, czyli AI Act. Dla firm, które mają na stronie chatbota albo odbierają telefony voicebotem, to najbardziej namacalny przepis z całego rozporządzenia. Mówi w skrócie tyle: człowiek po drugiej stronie ma wiedzieć, że rozmawia z maszyną.',
-        'Piszemy o tym, bo w ostatnich miesiącach sporo terminów z AI Act zostało przesuniętych i łatwo o wrażenie, że przesunęło się wszystko. Nie przesunęło. Obowiązki przejrzystości z artykułu 50 wchodzą zgodnie z pierwotnym harmonogramem, mimo pakietu zmian uzgodnionego w Unii w maju 2026. Przesunięcia dotyczą systemów wysokiego ryzyka, a to zupełnie inna kategoria.',
-        'Od razu zastrzeżenie, żeby nie było nieporozumień. Jesteśmy firmą technologiczną, nie kancelarią. Ten tekst opisuje, jak rozumiemy przepis od strony wdrożeniowej, i tak też konfigurujemy agentów u klientów. Ocenę prawną swojej konkretnej sytuacji zamówcie u prawnika, bo szczegóły potrafią zależeć od tego, co dokładnie robi Wasz system.',
+        'Od 2 sierpnia 2026 r. stosuje się art. 50 AI Act. Zgodnie z ust. 1 dostawca systemu AI przeznaczonego do bezpośredniej interakcji z ludźmi ma go tak zaprojektować, aby rozmówca wiedział o kontakcie z AI. Przepis przewiduje wyjątek, gdy jest to oczywiste w danych okolicznościach.',
+        'Na infolinii można zacząć słowami „Dzień dobry, jestem głosowym asystentem AI. Czy chcesz sprawdzić termin wizyty?”. Na czacie sprawdzi się widoczny nad polem wpisywania komunikat „Tu Ada, asystentka AI. Pomogę oszacować koszt wdrożenia”. Oba przykłady pokazują, jak od razu wyjaśnić rolę systemu.',
+        'Opisujemy praktykę projektowania rozmów. Ocenę obowiązków prawnych w konkretnym wdrożeniu warto omówić z prawnikiem.',
       ],
     },
     {
       heading: 'Co dokładnie nakazuje artykuł 50',
+      link: { label: 'Zobacz wyjaśnienia Komisji Europejskiej dotyczące art. 50 AI Act', href: 'https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act' },
       paragraphs: [
         'Przepis dotyczy systemów AI przeznaczonych do bezpośredniej interakcji z człowiekiem. Chatbot na stronie sklepu, agent głosowy odbierający infolinię, asystent w komunikatorze. Wszystkie mieszczą się w tej definicji.',
-        'Obowiązek sprowadza się do poinformowania osoby, że wchodzi w interakcję z systemem sztucznej inteligencji. Informacja ma trafić do niej najpóźniej przy pierwszym kontakcie i ma być zrozumiała. Nie chodzi więc o linijkę w regulaminie, do którego nikt nie zagląda, tylko o komunikat w miejscu, w którym rozmowa się zaczyna.',
-        'Rozporządzenie przewiduje wyjątek dla sytuacji, w których jest to oczywiste dla rozsądnie zorientowanej osoby. W praktyce nie polecamy opierania się na tym wyjątku przy obsłudze klienta. Ocena, co jest oczywiste, należy do organu, a nie do Was, a koszt dopisania jednego zdania powitalnego jest zerowy.',
+        'Informacja ma dotrzeć do człowieka najpóźniej przy pierwszej interakcji. Zgodnie z ust. 5 ma być jasna i odróżnialna oraz spełniać stosowne wymogi dostępności. Sprawdźcie na telefonie, czy komunikat jest widoczny bez otwierania regulaminu i czy czytnik ekranu odczytuje go przed rozpoczęciem rozmowy.',
+        'Przy ocenie, czy kontakt z AI jest oczywisty, liczy się perspektywa rozsądnie poinformowanej, uważnej i ostrożnej osoby oraz kontekst rozmowy. Na infolinii z naturalnie brzmiącym głosem wybieramy bezpośrednie powitanie z informacją o AI.',
         'Ten sam artykuł obejmuje też inne rzeczy: oznaczanie treści generowanych przez AI, deepfake i systemy rozpoznawania emocji. Dla typowej firmy usługowej najistotniejszy jest jednak wątek chatbotowy, bo dotyczy narzędzia, które być może już macie uruchomione.',
       ],
     },
@@ -44,22 +47,23 @@ const content: BlogArticleContent = {
         'Sprowadza się to do kilku konkretnych decyzji konfiguracyjnych. Żadna z nich nie jest trudna technicznie. Trudność polega na tym, żeby o nich pamiętać we wszystkich kanałach, a łatwo poprawić sam czat na stronie i uznać temat za zamknięty.',
       ],
       bullets: [
-        'Powitanie agenta zawiera informację, że jest automatem. W rozmowie głosowej to pierwsze zdanie, zanim padnie pytanie o sprawę. Na czacie widoczny komunikat startowy, nie tekst ukryty pod ikoną.',
-        'Informacja pojawia się w każdym kanale osobno. Agent wpięty w czat na stronie, Messengera i WhatsAppa musi przedstawiać się w każdym z nich, bo za każdym razem jest to pierwszy kontakt.',
+        'W pierwszym zdaniu rozmowy głosowej warto powiedzieć wprost, że rozmówca rozmawia z AI. W czacie taką informację można umieścić obok pola wiadomości.',
+        'Sprawdźcie, co widzi osoba, która rozpoczyna rozmowę w Messengerze lub na WhatsAppie. Mogła tam trafić bez wizyty na stronie.',
         'Prośba o człowieka działa zawsze i agent o tej możliwości mówi. To akurat nie wynika wprost z artykułu 50, ale jest tanim sposobem, żeby rozmowa nie kończyła się poczuciem zamknięcia w pętli.',
         'Nazwa agenta nie sugeruje, że to pracownik. Imię jest w porządku, o ile obok pada informacja o automacie. Podpisywanie się stanowiskiem w rodzaju „konsultant" bez takiego zastrzeżenia jest proszeniem się o kłopot.',
-        'Zmiana obejmuje też agentów już działających. Przepis nie dotyczy wyłącznie nowych wdrożeń, więc jeśli chatbot stoi u Was od dwóch lat, powitanie trzeba sprawdzić tak samo.',
+        'Przy aktualizacji istniejącego bota sprawdźcie też starsze punkty wejścia, np. bezpośredni link do czatu oraz telefon przekierowany z centrali.',
       ],
     },
     {
       heading: 'Co już obowiązuje, a co przesunięto',
+      link: { label: 'Harmonogram stosowania przepisów według Komisji Europejskiej', href: 'https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act' },
       paragraphs: [
-        'Harmonogram AI Act jest rozłożony na lata i to główne źródło zamieszania. Poniżej stan na koniec lipca 2026, uporządkowany od tego, co już działa, po to, co dopiero przed nami.',
+        'Wdrożenie chatbota i ocena systemu wspierającego rekrutację to dwa różne pytania. Te daty pomagają ustalić, który przepis sprawdzić w pierwszej kolejności.',
       ],
       bullets: [
         'Od 2 lutego 2025 obowiązuje zakaz wybranych zastosowań AI oraz obowiązek zapewnienia kompetencji w zakresie AI osobom, które takich systemów używają w firmie.',
         'Od 2 sierpnia 2025 obowiązują przepisy dotyczące modeli ogólnego przeznaczenia, czyli tej warstwy, którą dostarczają dostawcy modeli językowych.',
-        'Od 2 sierpnia 2026 wchodzą obowiązki przejrzystości z artykułu 50. To ten termin, o którym jest ten tekst.',
+        'Od 2 sierpnia 2026 r. stosuje się obowiązek informowania rozmówcy o bezpośrednim kontakcie z AI, o którym mowa w art. 50 ust. 1.',
         'Do 2 grudnia 2027 przesunięto szczegółowe wymagania dla systemów wysokiego ryzyka z załącznika III, gdzie mieści się między innymi rekrutacja i edukacja.',
         'Do 2 sierpnia 2028 przesunięto wymagania dla AI wbudowanej w produkty objęte odrębnymi regulacjami.',
       ],
@@ -67,7 +71,7 @@ const content: BlogArticleContent = {
     {
       heading: 'Rekrutacja to osobna historia',
       paragraphs: [
-        'Warto to rozdzielić, bo bywa mylone. Chatbot obsługujący klientów podlega obowiązkowi informacyjnemu i tyle. System, który uczestniczy w selekcji kandydatów do pracy, trafia do zupełnie innej kategorii: załącznik III klasyfikuje zatrudnienie jako obszar wysokiego ryzyka.',
+        'Kluczowe jest zadanie systemu. Chatbot udzielający informacji o godzinach pracy biura i narzędzie oceniające kandydatów wymagają odrębnej analizy. Załącznik III wymienia m.in. systemy służące do analizy lub filtrowania zgłoszeń i oceny kandydatów.',
         'Dla systemów wysokiego ryzyka rozporządzenie przewiduje znacznie więcej niż zdanie w powitaniu: dokumentację, zarządzanie ryzykiem, nadzór człowieka, rejestrowanie zdarzeń. Te wymagania zostały przesunięte na grudzień 2027, więc jest czas na przygotowanie. Nie znaczy to jednak, że temat można odłożyć i zapomnieć.',
         'Dlatego przy wdrożeniach rekrutacyjnych trzymamy się jednej zasady od początku, niezależnie od dat w rozporządzeniu. Agent porządkuje zgłoszenia i przygotowuje rekomendacje, natomiast nikogo nie odrzuca samodzielnie. Decyzja o kandydacie zostaje po stronie rekrutera i ma być możliwa do prześledzenia. Tak jest uczciwiej wobec kandydatów i wygodniej, gdy trzeba będzie pokazać, jak system działa.',
       ],
@@ -85,7 +89,7 @@ const content: BlogArticleContent = {
       paragraphs: [
         'Nie zastępuje opinii prawnej i nie jest listą kontrolną zgodności. AI Act ma kilkaset stron, a to, które przepisy dotyczą akurat Waszego systemu, zależy od jego roli i od tego, czy występujecie jako dostawca, czy jako podmiot stosujący. Ta różnica bywa istotna, a rozstrzyga ją prawnik, nie firma wdrożeniowa.',
         'Nie podajemy tu też konkretnych kwot kar. Rozporządzenie ustala je jako procent światowego obrotu z górnymi widełkami zależnymi od rodzaju naruszenia, a przekładanie tego na złotówki dla konkretnej firmy jest robotą dla kancelarii. Wolimy tego nie zgadywać.',
-        'Jedno da się powiedzieć bez zastrzeżeń. Dopisanie zdania o tym, że rozmówca rozmawia z automatem, jest najtańszą rzeczą w całym tym rozporządzeniu. Jeśli macie chatbota albo voicebota, zacznijcie od tego, zanim zaczniecie czytać resztę.',
+        'Na koniec wykonajcie prosty test. Poproście kogoś spoza zespołu o rozpoczęcie rozmowy. Po pierwszej odpowiedzi zapytajcie, z kim rozmawia i skąd to wie. Jeśli trzeba otworzyć regulamin, poprawcie powitanie.',
       ],
     },
   ],
@@ -98,7 +102,7 @@ const content: BlogArticleContent = {
       },
       {
         name: 'Przeczytaj i przesłuchaj powitanie w każdym z nich',
-        text: 'Sprawdź, czy informacja o tym, że to system automatyczny, pada od razu i czy jest widoczna bez klikania. Ukrycie jej w regulaminie albo pod ikoną informacji nie spełnia sensu przepisu.',
+        text: 'Sprawdź, czy komunikat mówi wprost o AI. Czy osoba rozpoczynająca rozmowę na telefonie może go odczytać przed wpisaniem pierwszej wiadomości?',
       },
       {
         name: 'Sprawdź, czy nazwa agenta nikogo nie wprowadza w błąd',
@@ -118,7 +122,7 @@ const content: BlogArticleContent = {
     {
       question: 'Czy obowiązek informowania o chatbocie został przesunięty?',
       answer:
-        'Nie. Obowiązki przejrzystości z artykułu 50 zaczynają obowiązywać 2 sierpnia 2026 zgodnie z pierwotnym harmonogramem. Pakiet zmian uzgodniony w Unii w maju 2026 przesunął wymagania dla systemów wysokiego ryzyka, natomiast artykułu 50 nie ruszył.',
+        'Do informowania o bezpośrednim kontakcie z AI stosuje się art. 50 ust. 1 od 2 sierpnia 2026 r. Późniejsze terminy dla systemów wysokiego ryzyka dotyczą innych obowiązków.',
     },
     {
       question: 'Wystarczy zapis w regulaminie serwisu?',
@@ -128,22 +132,22 @@ const content: BlogArticleContent = {
     {
       question: 'Czy agent może mieć imię?',
       answer:
-        'Może. Nasza Janina ze Superkadrowej ma imię i nikomu to nie przeszkadza, bo obok pada informacja, że to asystent automatyczny. Problem zaczyna się wtedy, gdy imię i sposób pisania mają sprawiać wrażenie, że po drugiej stronie siedzi pracownik.',
+        'Może. Na przykład podpis „Ada, asystentka AI” łączy imię z informacją, z kim rozmawia klient. Samo imię tego nie wyjaśnia.',
     },
     {
       question: 'Czy to dotyczy chatbota, który działa u nas od dawna?',
       answer:
-        'Tak. Przepis odnosi się do systemów w użyciu, nie wyłącznie do nowych wdrożeń. Jeśli agent stoi u Was od kilku lat i nikt nie zaglądał do jego powitania, to dobry moment, żeby to zrobić.',
+        'W wyjaśnieniach Komisji Europejskiej obowiązek z art. 50 ust. 1 obejmuje również wcześniej uruchomione systemy spełniające jego warunki. Sprawdźcie, co słyszy lub widzi użytkownik przy pierwszym kontakcie.',
     },
     {
       question: 'Czy voicebot musi to mówić przy każdej rozmowie?',
       answer:
-        'Każde połączenie jest osobnym kontaktem, więc tak, informacja powinna paść na początku rozmowy. Nie musi to być formuła prawnicza. Wystarczy zdanie w rodzaju „dzień dobry, tu automatyczny asystent", powiedziane naturalnie.',
+        'Przepis wskazuje pierwszą interakcję i przewiduje wyjątek, gdy kontakt z AI jest oczywisty. Na infolinii proponujemy krótkie powitanie przy każdym połączeniu, np. „Dzień dobry, tu asystent AI przychodni”. Dzięki temu usłyszy je też osoba, która dzwoni pierwszy raz.',
     },
     {
       question: 'Co z agentem, który obsługuje rekrutację?',
       answer:
-        'To osobna kategoria. Zatrudnienie jest w załączniku III wśród zastosowań wysokiego ryzyka, a wymagania dla nich sięgają dużo dalej niż powitanie: dokumentacja, nadzór człowieka, rejestrowanie zdarzeń. Te obowiązki przesunięto na 2 grudnia 2027, ale zasadę nadzoru człowieka warto wdrożyć od razu.',
+        'Sprawdźcie, czy narzędzie tylko umawia rozmowy, czy ocenia kandydatów. W drugim przypadku trzeba przeanalizować klasyfikację systemu, w tym art. 6 i załącznik III. Warto omówić z prawnikiem cel systemu, zakres jego decyzji i rolę człowieka.',
     },
     {
       question: 'Czy pomagacie doprowadzić agenta do zgodności?',

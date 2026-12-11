@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: 'Policz, ile kosztuje Was powtarzalna praca i ile z tego odzyska automatyzacja AI. Szacunek na danych GUS i ZUS, bez zapisu i bez e-maila.',
   alternates: { canonical: '/kalkulator' },
   openGraph: {
+    url: '/kalkulator',
     title: 'Kalkulator ROI | Infinity Tech',
     description: 'Oblicz zwrot z inwestycji w automatyzację AI.',
     type: 'website',

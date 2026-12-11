@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'Agent AI, voicebot, chatbot, RAG, halucynacja, LLM, token, AI Act. Trzydzieści pojęć bez żargonu, dla osób wdrażających AI w firmie, a nie piszących kod.',
   alternates: { canonical: '/slownik' },
   openGraph: {
+    url: '/slownik',
     title: 'Słownik AI — pojęcia wyjaśnione po ludzku | Infinity Tech',
     description: 'Agent AI, voicebot, RAG, LLM i reszta żargonu, wytłumaczone zrozumiale.',
     type: 'website',

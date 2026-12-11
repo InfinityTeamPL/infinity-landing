@@ -5,7 +5,7 @@ import React from 'react';
 import { useState, useEffect, useCallback } from 'react';
 import {
   ExternalLink, Zap, Code, Globe, BookOpen, Cpu, Newspaper, TrendingUp,
-  Search, Tag, Mail, Linkedin,
+  Search, Tag, Mail, Linkedin, Pause, Play,
   ChevronDown,
 } from 'lucide-react';
 
@@ -74,6 +74,8 @@ const FILTERS: SourceFilter[] = ['Wszystkie', 'TechCrunch', 'TheVerge', 'Wired',
 
 const INITIAL_COUNT = 12;
 const HERO_INTERVAL_MS = 8000;
+const PAGE_TITLE = 'Świat AI';
+const controlClass = 'grid h-11 w-11 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#F37E1C]';
 
 interface AiNewsPageProps {
   initialNews: NewsItem[];
@@ -85,18 +87,35 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
+  const [rotating, setRotating] = useState(true);
+  const heroCount = Math.min(news.length, 5);
+  const dots = React.useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Hero auto-rotation
   useEffect(() => {
-    if (news.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setRotating(false);
+  }, []);
+
+  useEffect(() => {
+    if (!rotating || heroCount < 2) return;
     const timer = setInterval(() => {
-      setHeroIndex(prev => {
-        const max = Math.min(news.length, 5);
-        return (prev + 1) % max;
-      });
+      setHeroIndex(prev => (prev + 1) % heroCount);
     }, HERO_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [news]);
+  }, [rotating, heroCount]);
+
+  function handleDotKey(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next: number;
+    switch (event.key) {
+      case 'ArrowLeft': next = (index + heroCount - 1) % heroCount; break;
+      case 'ArrowRight': next = (index + 1) % heroCount; break;
+      case 'Home': next = 0; break;
+      case 'End': next = heroCount - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setHeroIndex(next);
+    dots.current[next]?.focus();
+  }
 
   // Filter + search
   const filtered = news.filter(item => {
@@ -134,7 +153,8 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
 
   if (!news.length) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
+      <div className="flex flex-col gap-3 items-center justify-center min-h-[60vh]">
+        <h1 className="text-3xl font-extrabold">{PAGE_TITLE}</h1>
         <p className="text-[#A8A29C] text-lg">Brak newsów do wyświetlenia. Spróbuj ponownie później.</p>
       </div>
     );
@@ -144,9 +164,9 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
     <>
       {/* HEADER */}
       <div className="text-center pt-6 md:pt-10 pb-8 md:pb-12 px-4 md:px-6">
-        <h1>
+        <h1 aria-label={PAGE_TITLE}>
           <BlurText
-            text="Świat AI"
+            text={PAGE_TITLE}
             delay={150}
             animateBy="letters"
             direction="top"
@@ -192,15 +212,18 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
           <section className="px-4 md:px-6 pb-6 md:pb-8 max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row gap-4 md:gap-6 items-stretch">
               {/* Big hero card */}
-              <a
-                href={heroItem.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-[2] backdrop-blur-2xl p-5 md:p-8 rounded-2xl border border-[#F37E1C]/20 relative overflow-hidden group shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#FD2601]/50 hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-500"
+              <div
+                className="flex-[2] min-w-0 flex flex-col backdrop-blur-2xl rounded-2xl border border-[#F37E1C]/20 relative overflow-hidden group shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-[#FD2601]/50 hover:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.4),0_0_24px_rgba(79,106,232,0.25),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-500"
                 style={{ background: 'var(--surface-1)' }}
               >
                 <div className="absolute top-0 right-0 w-40 h-40 bg-[#FD2601]/10 rounded-full blur-3xl" />
-                <div className="relative z-10">
+                <a
+                  href={heroItem.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onFocus={() => setRotating(false)}
+                  className="relative z-10 flex-1 p-5 md:p-8 pb-1 md:pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#F37E1C]"
+                >
                   <div className="flex items-center gap-3 mb-4">
                     <span
                       className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
@@ -226,18 +249,35 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                   <span className="text-[#FD2601] text-sm font-medium group-hover:text-white transition-colors">
                     Czytaj oryginał →
                   </span>
-                </div>
-                {/* Rotation dots */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
-                  {Array.from({ length: Math.min(news.length, 5) }).map((_, i) => (
+                </a>
+                {heroCount > 1 && (
+                  <div role="group" aria-label="Wyróżnione wiadomości" className="relative flex justify-center flex-wrap pb-1">
                     <button
-                      key={i}
-                      onClick={(e) => { e.preventDefault(); setHeroIndex(i); }}
-                      className={`h-1 rounded-full transition-all ${i === heroIndex ? 'w-5 bg-[#FD2601]' : 'w-2 bg-[#F37E1C]'}`}
-                    />
-                  ))}
-                </div>
-              </a>
+                      type="button"
+                      aria-label={rotating ? 'Wstrzymaj zmianę wiadomości' : 'Wznów zmianę wiadomości'}
+                      onClick={() => setRotating(value => !value)}
+                      className={controlClass}
+                    >
+                      {rotating ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+                    </button>
+                    {news.slice(0, heroCount).map((item, i) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        ref={node => { dots.current[i] = node; }}
+                        aria-label={`Pokaż wiadomość ${i + 1} z ${heroCount} – ${item.title}`}
+                        aria-pressed={i === heroIndex}
+                        onFocus={() => setRotating(false)}
+                        onKeyDown={event => handleDotKey(event, i)}
+                        onClick={() => { setRotating(false); setHeroIndex(i); }}
+                        className={controlClass}
+                      >
+                        <span className={`h-1 rounded-full transition-all ${i === heroIndex ? 'w-5 bg-[#FD2601]' : 'w-2 bg-[#F37E1C]'}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               {/* 2 smaller cards — hidden on mobile */}
               <div className="flex-1 hidden lg:flex flex-col gap-4">
@@ -283,9 +323,11 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
       <div className="border-y py-3 md:py-4 px-4 md:px-6" style={{ borderColor: 'var(--border-soft)' }}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center justify-between">
           <div className="relative w-full md:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A8A29C]" />
+            <label htmlFor="news-search" className="sr-only">Szukaj wiadomości ze świata AI</label>
+            <Search aria-hidden className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A8A29C]" />
             <input
-              type="text"
+              id="news-search"
+              type="search"
               placeholder="Szukaj newsów..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
@@ -297,6 +339,7 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
             {FILTERS.map(filter => (
               <button
                 key={filter}
+                aria-pressed={activeFilter === filter}
                 onClick={() => setActiveFilter(filter)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                   activeFilter === filter
@@ -436,17 +479,22 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
               <h3 className="text-lg font-bold mb-1">Newsletter</h3>
               <p className="text-[#A8A29C] text-xs mb-5">Bądź na bieżąco z nowinkami AI. Zero spamu.</p>
               {emailStatus === 'sent' ? (
-                <p className="text-green-400 text-sm font-medium">Zapisano! Sprawdź email.</p>
+                <p role="status" className="text-green-400 text-sm font-medium">Zapisano! Sprawdź email.</p>
               ) : (
                 <div className="space-y-2.5">
+                  <label htmlFor="news-newsletter-email" className="sr-only">Adres e-mail do newslettera Świat AI</label>
                   <input
+                    id="news-newsletter-email"
                     type="email"
+                    autoComplete="email"
                     placeholder="Twój adres email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-xl bg-[#050505]/60 border border-[#F37E1C]/40 text-white text-sm placeholder-[#F37E1C] focus:outline-none focus:border-[#FD2601] transition-colors"
                   />
                   <button
+                    type="button"
+                    aria-label={emailStatus === 'sending' ? 'Wysyłanie zgłoszenia' : 'Zapisz się do newslettera Świat AI'}
                     onClick={handleNewsletter}
                     disabled={emailStatus === 'sending' || !newsletterConsent}
                     className="w-full py-2.5 bg-[#F37E1C] hover:bg-[#FD2601] disabled:opacity-50 text-white text-sm font-bold rounded-xl transition-colors"
@@ -460,12 +508,12 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
                       onChange={e => setNewsletterConsent(e.target.checked)}
                       className="mt-0.5 w-4 h-4 rounded border-[#F37E1C] bg-[#050505]/60 accent-[#FD2601] flex-shrink-0"
                     />
-                    <span className="text-[10px] text-[#A8A29C] leading-snug">
+                    <span className="text-xs text-[#A8A29C] leading-snug">
                       Wyrażam zgodę na otrzymywanie informacji handlowych drogą elektroniczną od Infinity Tech. Zapoznałem/am się z{' '}
                       <a href="/polityka-prywatnosci" className="text-[#FD2601] hover:underline">Polityką Prywatności</a>.
                     </span>
                   </label>
-                  {emailStatus === 'error' && <p className="text-red-400 text-xs">Błąd. Spróbuj ponownie.</p>}
+                  {emailStatus === 'error' && <p role="alert" className="text-red-400 text-xs">Błąd. Spróbuj ponownie.</p>}
                 </div>
               )}
             </div>
@@ -475,13 +523,13 @@ export default function AiNewsPage({ initialNews }: AiNewsPageProps) {
               <h3 className="font-bold text-sm mb-1">Bądźmy w kontakcie</h3>
               <p className="text-[#A8A29C] text-xs mb-4">Obserwuj nas lub napisz</p>
               <div className="flex justify-center gap-3">
-                <a href="https://www.linkedin.com/company/infinitytechgroup/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
+                <a aria-label="Infinity Tech na LinkedIn" href="https://www.linkedin.com/company/infinitytechgroup/?viewAsMember=true" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
                   <Linkedin className="w-4 h-4 text-[#A8A29C]" />
                 </a>
-                <a href="https://x.com/InfinityTech_PL" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
+                <a aria-label="Infinity Tech na X" href="https://x.com/InfinityTech_PL" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
                   <XIcon className="w-4 h-4 text-[#A8A29C]" />
                 </a>
-                <a href="mailto:contact@infinityteam.io" onClick={handleMailto} className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
+                <a aria-label="Napisz e-mail do Infinity Tech" href="mailto:contact@infinityteam.io" onClick={handleMailto} className="w-10 h-10 rounded-full bg-[#050505]/60 border border-[#F37E1C]/40 flex items-center justify-center hover:border-[#FD2601] hover:bg-[#F37E1C]/20 transition-all">
                   <Mail className="w-4 h-4 text-[#A8A29C]" />
                 </a>
               </div>

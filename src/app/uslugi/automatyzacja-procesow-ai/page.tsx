@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Automatyzacja procesów AI: agenci wykonują powtarzalne zadania za Twój zespół. Wdrożenie od 5 000 zł netto, pierwsza konsultacja bezpłatna.',
   alternates: { canonical: '/uslugi/automatyzacja-procesow-ai' },
   openGraph: {
+    url: '/uslugi/automatyzacja-procesow-ai',
     title: 'Automatyzacja procesów AI dla firm — wdrożenia agentów',
     description:
       'Agenci AI, którzy wykonują powtarzalne zadania za Twój zespół: dokumenty, raporty, e-maile, CRM. Wdrożenie od 5 000 zł netto.',

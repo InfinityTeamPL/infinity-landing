@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Kolejność wdrożenia AI w małej i średniej firmie: od audytu procesów po działającego agenta. Co idzie nie tak i po czym poznać, że firma nie jest gotowa.',
   alternates: { canonical: '/blog/jak-wdrozyc-ai-w-firmie' },
   openGraph: {
+    url: '/blog/jak-wdrozyc-ai-w-firmie',
     title: 'Jak wdrożyć AI w firmie. Przewodnik krok po kroku',
     description:
       'Kolejność wdrożenia AI w małej i średniej firmie: od audytu procesów po działającego agenta. Co idzie nie tak i po czym poznać, że firma nie jest gotowa.',

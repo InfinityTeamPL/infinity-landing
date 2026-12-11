@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Automatyzacja obsługi klienta z AI: telefon, czat, poczta i komunikatory w jednym układzie. Wdrożenie od 5 000 zł netto, pierwsza konsultacja bezpłatna.',
   alternates: { canonical: '/uslugi/automatyzacja-obslugi-klienta' },
   openGraph: {
+    url: '/uslugi/automatyzacja-obslugi-klienta',
     title: 'Automatyzacja obsługi klienta — jak ją poukładać z AI',
     description:
       'Które sprawy w obsłudze klienta przejmuje agent AI, czego lepiej nie automatyzować i jak przekazywać rozmowy ludziom. Wdrożenia od 5 000 zł netto.',

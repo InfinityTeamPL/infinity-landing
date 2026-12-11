@@ -4,12 +4,13 @@ import SeoLanding, { SeoLandingContent } from '@/components/SeoLanding';
 export const metadata: Metadata = {
   title: 'Ile kosztuje wdrożenie AI w firmie? Cennik 2026',
   description:
-    'Ile kosztuje wdrożenie AI? Od 5 000 zł netto za mały zakres i 2–4 tygodnie pracy, utrzymanie od 249 zł/mies. Cennik chatbotów, voicebotów i agentów AI.',
+    'Wdrożenie agenta AI od 5 000 zł netto, zwykle 2–4 tygodnie. Sprawdź koszt pierwszego miesiąca, utrzymania i integracji oraz oblicz koszt rozmów voicebota.',
   alternates: { canonical: '/cennik' },
   openGraph: {
+    url: '/cennik',
     title: 'Ile kosztuje wdrożenie AI w firmie? Cennik 2026',
     description:
-      'Wdrożenie agenta AI od 5 000 zł netto, utrzymanie od 249 zł/mies. Zobacz pełny cennik AI dla firm: chatboty, voiceboty, automatyzacja procesów.',
+      'Sprawdź, co obejmuje wdrożenie od 5 000 zł netto, ile trwa uruchomienie i kiedy trzeba doliczyć integracje oraz opłaty za rozmowy.',
     type: 'website',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -19,27 +20,27 @@ const content: SeoLandingContent = {
   path: '/cennik',
   breadcrumbLabel: 'Cennik',
   h1: 'Ile kosztuje wdrożenie AI w firmie? Cennik 2026',
-  lead: 'Wdrożenie AI w firmie kosztuje od 5 000 zł netto za mały zakres, na przykład za chatbota na stronę albo prostego agenta głosowego. Przy rozbudowanych integracjach schodzi to na wycenę indywidualną. Do tego dochodzi utrzymanie: od 249 do 799 zł netto miesięcznie. Pierwsza konsultacja i audyt procesów są bezpłatne, a małe wdrożenie trwa od dwóch do czterech tygodni.',
+  lead: 'Wdrożenie agenta AI do jednego zadania, np. przyjmowania próśb o oddzwonienie, kosztuje od 5 000 zł netto i zwykle trwa 2–4 tygodnie od akceptacji wyceny. Utrzymanie kosztuje od 249 do 799 zł netto miesięcznie. Przy voicebocie dolicz telefonię i minuty rozmów. Projekty z kilkoma kanałami lub rozbudowanymi integracjami wyceniamy indywidualnie.',
   pricingFirst: true,
   serviceName: 'Wdrożenie agentów AI, chatbotów i voicebotów',
   serviceDescription:
-    'Wdrożenie agenta AI, chatbota lub voicebota w firmie: od 5 000 zł netto za mały zakres (jeden proces, jeden kanał, 2–4 tygodnie), większe projekty z integracjami wyceniane indywidualnie (1–3 miesiące). Utrzymanie od 249 do 799 zł netto miesięcznie.',
+    'Wdrożenie agenta AI w jednym kanale od 5 000 zł netto, zwykle 2–4 tygodnie. Rozbudowane integracje wyceniamy indywidualnie. Zwykle zajmują od jednego do trzech miesięcy. Utrzymanie kosztuje 249–799 zł netto miesięcznie. Telefonia i minuty rozmów są płatne osobno.',
   offers: [
     { name: 'Wdrożenie agenta AI: mały zakres', minPrice: 5000 },
     { name: 'Utrzymanie agenta AI', minPrice: 249, maxPrice: 799, unitText: 'miesiąc' },
   ],
   sections: [
     {
-      heading: 'Ile trwa wdrożenie AI',
+      heading: 'Ile trwa wdrożenie agenta AI w firmie?',
       paragraphs: [
-        'Mały zakres, czyli jeden proces na jednym kanale, uruchamiamy w dwa do czterech tygodni. Projekty z kilkoma kanałami i integracjami z CRM, kalendarzem albo telefonią trwają od jednego do trzech miesięcy. Przed startem jest audyt procesu, który zajmuje od trzech do pięciu dni roboczych.',
+        'Najpierw analizujemy proces. Zwykle zajmuje to 3–5 dni roboczych. Po akceptacji wyceny potrzebujemy około 2–4 tygodni na uruchomienie jednego zadania w jednym kanale. Przy kilku kanałach i integracjach z systemami firmy planujemy zwykle 1–3 miesiące.',
         'Najwięcej czasu nie zabiera pisanie kodu, tylko zebranie wiedzy: aktualnego cennika, procedur i prawdziwych pytań klientów. Jeśli macie to spisane, idzie szybciej. Agent zaczyna też od części ruchu, na przykład od telefonów po godzinach pracy, a cały ruch przejmuje dopiero wtedy, gdy wyniki pilotażu są dobre. Etapy i przykładowe harmonogramy rozpisaliśmy w osobnym tekście o tym, ile trwa wdrożenie agenta AI.',
       ],
     },
     {
       heading: 'Co wpływa na cenę wdrożenia AI',
       paragraphs: [
-        'Nie ma jednej ceny wdrożenia AI, bo nie ma dwóch identycznych firm. Widełki są szerokie: od 5 000 zł netto do wyceny indywidualnej. Wpływają na to cztery rzeczy i wszystkie sprawdzamy podczas bezpłatnego audytu procesów, zanim padnie jakakolwiek kwota. Wolimy tak. Cena rzucona z sufitu i tak wraca po miesiącu jako aneks, a wtedy rozmowa jest już nieprzyjemna.',
+        'Przykład z recepcji. Jeśli agent ma odpowiadać na pytania o godziny przyjęć i przyjmować prośby o kontakt, wystarczą aktualne informacje i ustalony sposób przekazania zgłoszenia. Jeśli ma też przełożyć wizytę, trzeba sprawdzić dostęp do terminarza i przetestować zapis zmian. Tę część wyceniamy po sprawdzeniu systemu.',
       ],
       bullets: [
         'Najwięcej waży zakres. Jeden dobrze zdefiniowany proces, na przykład odpowiadanie na powtarzalne pytania klientów, to mały zakres. Kilka procesów naraz albo agent podejmujący decyzje w wielu krokach to już zupełnie inna wycena.',
@@ -60,9 +61,9 @@ const content: SeoLandingContent = {
     {
       heading: 'Ile kosztuje agent głosowy (voicebot)?',
       paragraphs: [
-        'Agent głosowy AI w podstawowym zakresie również zaczyna się od 5 000 zł netto. Budujemy go na technologii ElevenLabs, więc mówi naturalną polszczyzną, bez syntetycznego „robotycznego" brzmienia. Telefon odbiera 24 godziny na dobę, 7 dni w tygodniu.',
-        'Żeby było na czym pokazać, jak to brzmi, zbudowaliśmy własne demo na publicznych rozkładach regionalnego przewoźnika: 6 przystanków, 276 odjazdów, agent podaje godziny i dni kursowania. To nasza prezentacja techniczna, nie wdrożenie dla klienta, i przewoźnik nie jest z nami w żaden sposób związany. Wdzięczny przypadek, bo jeden temat i jedno źródło danych.',
-        'Voicebot zwykle wymaga podpięcia pod firmową telefonię, a często też pod kalendarz, system rezerwacji albo CRM. Dlatego wdrożenia głosowe częściej niż tekstowe kończą się wyceną indywidualną. Przy pracy całodobowej rekomendujemy plan utrzymania Standard lub Premium, żeby agent miał stałą opiekę techniczną.',
+        'Załóżmy, że jeden numer obsługuje pytania o ofertę po zamknięciu biura. Przy wdrożeniu za 5 000 zł i pakiecie Starter za 249 zł pierwszy miesiąc kosztuje 5 249 zł netto plus telefonia i minuty rozmów. W kolejnych miesiącach zostaje 249 zł netto za utrzymanie oraz opłaty dostawców. To przykład dla prostego scenariusza.',
+        'Jak policzyć koszt rozmów? Przy 300 połączeniach po 2 minuty wychodzi 600 minut miesięcznie. Przy rozliczeniu za minutę pomnóż 600 przez łączną stawkę za połączenie, przetwarzanie mowy i model AI. Dodaj stałe opłaty, np. za numer. Jeśli operator wlicza minuty w abonament, sprawdź, za które zapłacisz dodatkowo.',
+        'Połączenie z kalendarzem, systemem rezerwacji lub CRM wyceniamy po analizie. Gdy voicebot ma pracować przez całą dobę, warto też ustalić, jak szybko zespół będzie potrzebował wsparcia technicznego. Od tego zależy wybór pakietu utrzymania.',
         'Głos ma swoje granice i lepiej wiedzieć o nich przed podpisaniem umowy. Przy słabym połączeniu, hałasie w tle albo gdy dzwoniący mówi jednocześnie z agentem, rozpoznanie mowy się myli i agent prosi o powtórzenie. Nazwiska i adresy potrafią wrócić przekręcone, więc przy nich zawsze wpinamy potwierdzenie. W każdym scenariuszu zostawiamy też wyjście do człowieka, bo część osób po prostu nie chce rozmawiać z automatem i to jest w porządku.',
       ],
     },
@@ -128,7 +129,8 @@ const content: SeoLandingContent = {
   },
   pricing: {
     title: 'Cennik wdrożeń i utrzymania AI',
-    note: 'Wszystkie ceny są cenami netto. Ostateczna wycena wdrożenia zależy od zakresu ustalonego podczas bezpłatnego audytu.',
+    note: 'Ceny netto. Wycena po bezpłatnym audycie obejmuje uzgodniony zakres. Usługi zewnętrzne, w tym numer telefonu i minuty rozmów, rozliczane są osobno.',
+    link: { label: 'Oblicz koszt pierwszego i kolejnych miesięcy pracy voicebota', href: '/kalkulator-kosztu-voicebota' },
     rows: [
       {
         name: 'Konsultacja i audyt procesów',
@@ -171,7 +173,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy w cenniku są jakieś ukryte koszty?',
       answer:
-        'Nie. Wycena przed startem obejmuje cały zakres wdrożenia: konfigurację agenta, uzgodnione integracje, testy i szkolenie zespołu. Stały koszt po wdrożeniu to abonament utrzymaniowy, od 249 do 799 zł netto miesięcznie, znany Wam z góry. Osobna sprawa to płatne usługi zewnętrzne, których agent może potrzebować: numer telefoniczny, bramka SMS, licencja systemu, do którego się podłącza. Pokazujemy je w wycenie razem z informacją, po czyjej stronie leży ten koszt. Nikt nie powinien dowiadywać się o tym po wdrożeniu. Jeśli w trakcie prac pojawi się potrzeba rozszerzenia zakresu, najpierw dostajecie wycenę i to Wy decydujecie.',
+        'Przed startem dostajecie wycenę konfiguracji, uzgodnionych integracji, testów i szkolenia zespołu. Po uruchomieniu płacicie za utrzymanie i usługi zewnętrzne, np. numer telefonu, minuty rozmów, wysyłkę SMS-ów lub licencje. W wycenie wskazujemy, kto pokrywa te opłaty. Rozszerzenie zakresu prac wymaga osobnej akceptacji.',
     },
     {
       question: 'Dlaczego 5 000 zł, skoro w sieci są chatboty w abonamencie?',
@@ -204,9 +206,9 @@ const content: SeoLandingContent = {
         'Tak. Przy większych wdrożeniach dzielimy płatność na etapy powiązane z odbiorem konkretnych części projektu: zaliczka na start, kolejne transze po zaakceptowaniu uzgodnionych etapów prac. Harmonogram płatności ustalamy w umowie przed rozpoczęciem wdrożenia, więc nie ma tu niespodzianek. Utrzymanie rozliczamy w prostym miesięcznym abonamencie.',
     },
     {
-      question: 'Czy wdrożenie AI jest zgodne z RODO?',
+      question: 'Jakie dane są potrzebne do wyceny wdrożenia AI?',
       answer:
-        'Tak. Dane klientów przetwarzamy na serwerach w Polsce, w zgodzie z RODO. Podczas audytu ustalamy, jakie dane agent faktycznie musi widzieć, i ścinamy ten zakres do minimum. Powierzenie przetwarzania danych regulujemy w umowie wdrożeniowej.',
+        'Na początek wystarczy opis jednego procesu, liczba rozmów lub wiadomości w miesiącu, przykładowe pytania i nazwy używanych systemów. Przykłady mogą być fikcyjne. Nie podawaj w formularzu danych klientów ani danych logowania.',
     },
   ],
   cta: {
@@ -214,7 +216,6 @@ const content: SeoLandingContent = {
     sub: 'Pierwsza konsultacja jest bezpłatna. Opowiedz nam o swoich procesach, a przygotujemy konkretną wycenę z szacunkiem zwrotu z inwestycji.',
   },
   related: [
-    { label: 'Policz miesięczny koszt voicebota na swoich stawkach', href: '/kalkulator-kosztu-voicebota' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },
     { label: 'Automatyzacja procesów AI', href: '/uslugi/automatyzacja-procesow-ai' },

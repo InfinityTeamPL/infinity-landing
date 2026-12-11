@@ -5,7 +5,16 @@ import Footer from '@/components/Footer';
 
 const title = 'Kalkulator kosztu voicebota AI za miesiąc';
 const description = 'Policz minuty rozmów i miesięczny koszt voicebota na własnych stawkach. Osobno zobaczysz koszt pierwszego miesiąca z wdrożeniem.';
-export const metadata: Metadata = { title, description, alternates: { canonical: '/kalkulator-kosztu-voicebota' }, openGraph: { title, description } };
+const path = '/kalkulator-kosztu-voicebota';
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: path },
+  openGraph: {
+    title, description, type: 'website', url: path,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Infinity Tech' }],
+  },
+};
 
 export default function Page() {
   return <><main id="tresc" className="mx-auto max-w-3xl px-6 py-10" style={{ color: 'var(--fg)' }}>

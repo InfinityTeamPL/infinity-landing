@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Agent głosowy AI odbiera pytania o oferty, gdy agent jest na prezentacji. Kwalifikuje zainteresowanych, umawia oglądanie i przekazuje gotową notatkę.',
   alternates: { canonical: '/branze/voicebot-dla-nieruchomosci' },
   openGraph: {
+    url: '/branze/voicebot-dla-nieruchomosci',
     title: 'Voicebot dla biura nieruchomości — telefon odebrany z oględzin',
     description:
       'Pytania o metraż, piętro i cenę powtarzają się przy każdej ofercie. Agent głosowy odbiera je całą dobę i umawia oglądania.',

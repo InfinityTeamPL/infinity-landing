@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     'Telefon czy czat? Porównujemy koszty, czas wdrożenia i typ spraw, w których lepiej wypada głos, a w których tekst. Z przykładami z branż.',
   alternates: { canonical: '/blog/voicebot-czy-chatbot' },
   openGraph: {
+    url: '/blog/voicebot-czy-chatbot',
     title: 'Voicebot czy chatbot? Co wybrać dla swojej firmy',
     description:
       'Telefon czy czat? Porównujemy koszty, czas wdrożenia i typ spraw, w których lepiej wypada głos, a w których tekst. Z przykładami z branż.',
@@ -40,6 +41,7 @@ const content: BlogArticleContent = {
     },
     {
       heading: 'Chatbot a voicebot, czyli różnice, które naprawdę decydują',
+      link: { label: 'Policz miesięczny koszt voicebota dla swojej liczby połączeń', href: '/kalkulator-kosztu-voicebota' },
       paragraphs: [
         'Poniżej zestawienie w kategoriach, o które klienci pytają najczęściej. Wdrożenie obu zaczyna się u nas od 5 000 zł netto, więc różnica nie leży w cenie startowej, tylko w tym, co dzieje się później.',
       ],
