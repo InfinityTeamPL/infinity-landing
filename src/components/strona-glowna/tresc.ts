@@ -195,16 +195,15 @@ export const KIEDY_NIE = [
 ];
 
 export const STOS = [
-  { nazwa: 'Claude · GPT · Gemini · MiniMax', rola: 'Modele językowe, dobierane do zadania i kosztu' },
-  { nazwa: 'Bielik', rola: 'Polski model uruchamiany lokalnie' },
-  { nazwa: 'ElevenLabs · OpenAI Realtime', rola: 'Głos po polsku' },
-  { nazwa: 'Vercel AI SDK · AI Gateway', rola: 'Agenci w aplikacjach' },
-  { nazwa: 'WhatsApp · Slack · Teams', rola: 'Kanały do klientów i zespołu' },
-  { nazwa: 'Stripe', rola: 'Płatności i rozliczanie zużycia' },
-  { nazwa: 'KSeF API · biała lista VAT', rola: 'Faktury i kontrola kont' },
-  { nazwa: 'PostgreSQL · PostGIS', rola: 'Dane, mapy i wyszukiwanie' },
-  { nazwa: 'Next.js · React Native · Electron', rola: 'Web, telefon i komputer' },
-  { nazwa: 'Vercel · Hetzner', rola: 'Hosting w UE' },
+  { nazwa: 'Agenci AI', rola: 'LangGraph, OpenAI Agents SDK, Vercel AI SDK' },
+  { nazwa: 'Wiedza z dokumentów', rola: 'LlamaIndex, wyszukiwanie w PostgreSQL' },
+  { nazwa: 'Modele językowe', rola: 'Claude, GPT, Gemini lub lokalny Bielik' },
+  { nazwa: 'Rozmowy głosowe', rola: 'ElevenLabs, OpenAI Realtime' },
+  { nazwa: 'Aplikacje webowe', rola: 'Next.js, Nuxt, Angular' },
+  { nazwa: 'Backend i API', rola: 'FastAPI, Django, NestJS' },
+  { nazwa: 'Telefon i komputer', rola: 'React Native, Flutter, Electron' },
+  { nazwa: 'Integracje firmowe', rola: 'CRM, KSeF, płatności Stripe' },
+  { nazwa: 'Infrastruktura', rola: 'Vercel, Hetzner lub środowisko klienta' },
 ];
 
 const SLACK_PATH = 'M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.124 2.521a2.528 2.528 0 0 1 2.52-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.52V8.834zm-1.271 0a2.528 2.528 0 0 1-2.521 2.521 2.528 2.528 0 0 1-2.521-2.521V2.522A2.528 2.528 0 0 1 15.166 0a2.528 2.528 0 0 1 2.521 2.522v6.312zm-2.521 10.124a2.528 2.528 0 0 1 2.521 2.52A2.528 2.528 0 0 1 15.166 24a2.528 2.528 0 0 1-2.521-2.522v-2.52h2.521zm0-1.271a2.528 2.528 0 0 1-2.521-2.521 2.528 2.528 0 0 1 2.521-2.521h6.312A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.521h-6.312z';

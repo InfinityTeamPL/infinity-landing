@@ -18,7 +18,7 @@ type Entry = {
 };
 
 const ENTRIES: Entry[] = [
-  { path: '', lastModified: REBUILD, changeFrequency: 'weekly', priority: 1 },
+  { path: '', lastModified: '2026-12-11', changeFrequency: 'weekly', priority: 1 },
 
   // Usługi
   { path: '/uslugi', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.9 },
