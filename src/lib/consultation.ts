@@ -40,17 +40,18 @@ export function guidedReply(topic: ConsultationTopic, history: Message[]): Reply
   let scale = '', system = '';
   for (const { role, content } of history) {
     if (role !== 'user') continue;
-    const value = normalize(content);
-    if (questionAnswer(content) || /\?|^(czy |jak |kiedy |ile |gdzie |podsumuj)/.test(value)) continue;
-    const amount = content.match(/(?:do |ponad |ok\. |około )?\d+(?:[–-]\d+)?\s*(?:telefon\S*|połącze\S*|rozm\S*|wizyt\S*|faktur\S*|spraw\S*|wiadomoś\S*)?(?:\s*(?:tygodniowo|miesięcznie|dziennie|w tygodniu|na tydzień|na dobę))?/i);
-    const tool = content.match(/Google Calendar|Outlook|HubSpot|Excel|Subiekt|bez integracji|bez systemu|system rezerwacji|system księgowy/i);
+    const statement = content.split(/(?<=[.!?])\s+/).filter(part =>
+      !questionAnswer(part) && !/\?|^(czy |jak |kiedy |ile |gdzie |podsumuj)/.test(normalize(part))).join(' ').trim();
+    if (!statement) continue;
+    const amount = statement.match(/(?:do |ponad |ok\. |około )?\d+(?:[–-]\d+)?\s*(?:telefon\S*|połącze\S*|rozm\S*|wizyt\S*|faktur\S*|spraw\S*|wiadomoś\S*)?(?:\s*(?:tygodniowo|miesięcznie|dziennie|w tygodniu|na tydzień|na dobę))?/i);
+    const tool = statement.match(/Google Calendar|Outlook|HubSpot|Excel|Subiekt|bez integracji|bez systemu|system rezerwacji|system księgowy/i);
     if (amount) scale = amount[0].trim();
     if (tool) system = tool[0];
-    if (!statements.length || (!amount && !tool && !/nie wiem|do ustalenia|pomiń/i.test(content))) statements.push(content);
-    if (/nie wiem|do ustalenia|pomiń/i.test(content)) {
+    if (!statements.length || (!amount && !tool && !/nie wiem|do ustalenia|pomiń/i.test(statement))) statements.push(statement);
+    if (/nie wiem|do ustalenia|pomiń/i.test(statement)) {
       if (!scale) scale = 'Do ustalenia';
       else if (!system) system = 'Do ustalenia';
-    } else if (statements.length > 1 && scale && !system) system = content;
+    } else if (statements.length > 1 && scale && !system) system = statement;
   }
   const task = statements[0] || '';
   const invoice = /faktur|ksieg/.test(normalize(task));
@@ -77,11 +78,14 @@ export function guidedReply(topic: ConsultationTopic, history: Message[]): Reply
       text = invoice ? 'W pilocie warto prześledzić jedną fakturę od wpływu do akceptacji. Który etap zabiera najwięcej czasu?' :
         booking ? 'Możemy zacząć od jednego typu wizyty. Jak recepcja ma obsługiwać wyjątki, na przykład brak wolnego terminu?' :
         'Od którego rodzaju spraw zaczęlibyśmy próbę i kiedy pracę powinien przejąć człowiek?';
-      chips = ['Pokaż podsumowanie', 'Ile trwa wdrożenie?', 'Ile to kosztuje?'];
+      chips = invoice ? ['Sprawdzanie duplikatów', 'Akceptacja faktur', 'Pokaż podsumowanie'] :
+        booking ? ['Zaproponować inny termin', 'Poprosić o oddzwonienie', 'Pokaż podsumowanie'] :
+        ['Przekazać do pracownika', 'Zapisać prośbę o kontakt', 'Pokaż podsumowanie'];
       const extra = statements.slice(1).filter(x => x !== system);
       if (extra.length) {
         brief += '\nDodatkowe ustalenia: ' + extra.join('. ');
         text = 'Dopisałam to do opisu. Możesz go teraz przejrzeć albo zapytać mnie o koszt lub termin pilota.';
+        chips = ['Pokaż podsumowanie', 'Ile trwa wdrożenie?', 'Ile to kosztuje?'];
       }
     }
   }
