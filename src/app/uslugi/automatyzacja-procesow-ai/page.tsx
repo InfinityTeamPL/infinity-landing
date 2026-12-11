@@ -25,6 +25,13 @@ const content: SeoLandingContent = {
     'Wdrożenia agentów AI, którzy wykonują powtarzalne procesy biznesowe: obieg dokumentów, raporty, obsługę e-maili, pracę w CRM, fakturowanie i onboarding. Wdrożenie od 5 000 zł netto, utrzymanie w abonamencie.',
   sections: [
     {
+      heading: 'Co dzieje się między pobraniem faktury a przelewem?',
+      paragraphs: [
+        'W naszym projekcie InvoPay proces zaczyna się od faktury kosztowej pobranej z KSeF. Zanim pozycja trafi do paczki przelewów, aplikacja sprawdza duplikaty, wcześniejszą płatność oraz zmianę rachunku dostawcy. Osoba odpowiedzialna za rozliczenia sprawdza ostrzeżenia i zatwierdza paczkę. Przelewy autoryzuje w swoim banku.',
+        'Przy podobnym wdrożeniu warto przynieść na konsultację trzy zanonimizowane przykłady: zwykłą fakturę, dokument już opłacony i fakturę ze zmienionym rachunkiem. Na nich można sprawdzić, co system ma przepuścić, co zatrzymać i kto podejmuje decyzję.',
+      ],
+    },
+    {
       heading: 'Czym agenci AI dla firm różnią się od chatbotów',
       paragraphs: [
         'Większość firm zna AI od strony chatbotów. To narzędzia, które odpowiadają na pytania. Agent AI idzie o krok dalej: dostaje zadanie i je wykonuje. Odbiera e-mail z zamówieniem, wyciąga z niego dane, wprowadza je do systemu, przygotowuje potwierdzenie i zapisuje sprawę w CRM. Chatbot kończy na rozmowie. Agent kończy na rezultacie.',
@@ -183,10 +190,11 @@ const content: SeoLandingContent = {
     sub: 'Na bezpłatnej konsultacji zmapujemy Twoje procesy i wskażemy, gdzie agenci AI zwrócą się najszybciej. Bez zobowiązań.',
   },
   related: [
+    { label: 'InvoPay — aplikacja do przygotowania paczek przelewów', href: 'https://invopay.pl' },
     { label: 'Automatyzacja HR i kadr', href: '/uslugi/automatyzacja-hr' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'AI dla kancelarii prawnej', href: '/branze/ai-dla-kancelarii' },
-    { label: 'Agent AI w HR, marketingu i sprzedaży', href: '/agents' },
+    { label: 'Jak wygląda obieg faktury z KSeF do akceptacji', href: '/blog/ksef-a-automatyzacja-faktur-ai' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
   ],
 };

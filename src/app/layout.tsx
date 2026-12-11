@@ -106,9 +106,6 @@ const organizationJsonLd = {
   sameAs: [
     'https://x.com/InfinityTech_PL',
     'https://www.linkedin.com/company/infinitytechgroup/',
-    'https://clawlabs.pro',
-    'https://superkadrowa.vercel.app',
-    'https://asystenci-glosowi.vercel.app',
   ],
   contactPoint: {
     '@type': 'ContactPoint',

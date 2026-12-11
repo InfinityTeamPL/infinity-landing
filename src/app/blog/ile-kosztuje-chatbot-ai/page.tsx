@@ -4,12 +4,12 @@ import BlogArticle, { BlogArticleContent } from '@/components/BlogArticle';
 export const metadata: Metadata = {
   title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
   description:
-    'Od czego zależy cena chatbota AI, jakie są realne widełki na polskim rynku i za co faktycznie płacisz. Konkretne kwoty, bez „to zależy".',
+    'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
   alternates: { canonical: '/blog/ile-kosztuje-chatbot-ai' },
   openGraph: {
     title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
     description:
-      'Od czego zależy cena chatbota AI, jakie są realne widełki na polskim rynku i za co faktycznie płacisz. Konkretne kwoty, bez „to zależy".',
+      'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
     type: 'article',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -19,8 +19,9 @@ const content: BlogArticleContent = {
   path: '/blog/ile-kosztuje-chatbot-ai',
   title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
   description:
-    'Od czego zależy cena chatbota AI, jakie są realne widełki na polskim rynku i za co faktycznie płacisz. Konkretne kwoty, bez „to zależy".',
+    'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
   datePublished: '2026-07-25',
+  dateModified: '2026-12-11',
   sections: [
     {
       paragraphs: [
@@ -118,7 +119,8 @@ const content: BlogArticleContent = {
       heading: 'Jak policzyć, czy chatbot się opłaca',
       paragraphs: [
         'Cena nabiera sensu dopiero w zestawieniu z tym, co znika z kalendarza zespołu. Policz godziny, które ludzie zjadają miesięcznie na pytaniach o godziny otwarcia, status zamówienia, wolne terminy i cennik. Pomnóż przez koszt godziny pracy razem z narzutami. Potem dolicz zapytania, które przepadają po godzinach. Klient, który pisze o 21:00 i nie dostaje odpowiedzi, rano często kupuje gdzie indziej.',
-        'Jeśli suma tych dwóch pozycji przekracza koszt utrzymania bota, wdrożenie ma sens ekonomiczny. Przy kilkuset zapytaniach miesięcznie zwykle przekracza. Wstępny szacunek zrobisz sam w kalkulatorze pod adresem infinityteam.io/kalkulator. Podstawiasz własne liczby, on pokazuje, po jakim czasie wdrożenie się spina. To szacunek oparty na Twoich założeniach i tyle jest wart, ile one.',
+        'Przykładowy rachunek dla jednego kanału. Załóżmy, że chatbot samodzielnie zamknie 200 spraw miesięcznie, każda oszczędzi 4 minuty pracy, a godzina pracy zespołu kosztuje 60 zł. To 800 zł miesięcznie w odzyskanym czasie. Przy wdrożeniu za 5 000 zł i utrzymaniu za 249 zł netto zostaje 551 zł miesięcznie przed opłatami za użycie modelu i czasem opiekuna. Zwrot kosztu startu zajmie wtedy nieco ponad 9 miesięcy.',
+        'Gdyby samodzielnie kończył tylko 50 takich spraw, wartość odzyskanego czasu spadłaby do 200 zł miesięcznie, poniżej samej opłaty za utrzymanie. Dlatego w pilocie policz sprawy zamknięte bez ponownego kontaktu. Jeśli klient po czacie i tak dzwoni, uwzględnij czas obu rozmów. Wartość czasu przełoży się na wynik finansowy dopiero wtedy, gdy zespół faktycznie wykorzysta odzyskane godziny.',
         'Jest jeszcze wariant pilotażowy. Zamiast wdrażać od razu wszystkie kanały i integracje, bierzemy jeden proces, zwykle najczęstsze pytania na stronie, i rozbudowujemy agenta dopiero wtedy, gdy pierwszy etap się obroni. Tak trzymasz koszt startu blisko dolnej granicy widełek. A po dwóch miesiącach rozmawiamy o rozbudowie na danych, nie na założeniach.',
       ],
     },

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import Footer from '@/components/Footer';
+import ConsultationPilot, { type ConsultationTopic } from '@/components/ConsultationPilot';
 
 /* =========================================================
    SeoLanding — wspólny szablon landingów SEO (/uslugi/*, /cennik,
@@ -44,6 +45,7 @@ export interface SeoLandingContent {
   h1: string;
   /** Akapit-definicja 40–55 słów — karmi featured snippet, zaraz pod H1 */
   lead: string;
+  leadLink?: { label: string; href: string };
   sections: ContentSection[];
   /** Kroki "jak to działa / jak wdrażamy" — renderowane jako <ol>, JSON-LD HowTo */
   howTo?: { title: string; steps: HowToStep[] };
@@ -64,14 +66,20 @@ export interface SeoLandingContent {
 
 const BASE = 'https://www.infinityteam.io';
 
+function breadcrumbs(c: SeoLandingContent) {
+  const links = [{ label: 'Strona główna', href: '/' }];
+  if (c.path.startsWith('/uslugi/')) links.push({ label: 'Usługi', href: '/uslugi' });
+  if (c.path.startsWith('/branze/')) links.push({ label: 'Branże', href: '/branze' });
+  return [...links, { label: c.breadcrumbLabel, href: c.path }];
+}
+
 function buildJsonLd(c: SeoLandingContent) {
   const graph: object[] = [
     {
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Strona główna', item: BASE },
-        { '@type': 'ListItem', position: 2, name: c.breadcrumbLabel, item: `${BASE}${c.path}` },
-      ],
+      itemListElement: breadcrumbs(c).map((link, index) => ({
+        '@type': 'ListItem', position: index + 1, name: link.label, item: BASE + link.href,
+      })),
     },
     {
       '@type': 'FAQPage',
@@ -156,7 +164,10 @@ function PricingTable({ pricing }: { pricing: NonNullable<SeoLandingContent['pri
   );
 }
 
-export default function SeoLanding({ content }: { content: SeoLandingContent }) {
+export default function SeoLanding({ content, consultationPilot }: {
+  content: SeoLandingContent;
+  consultationPilot?: ConsultationTopic;
+}) {
   const c = content;
   return (
     <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
@@ -166,15 +177,12 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
       />
 
       {/* Top bar */}
-      <header className="max-w-4xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors">
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Strona główna
-        </Link>
-        <nav aria-label="breadcrumb" className="text-xs text-white/60">
-          <Link href="/" className="hover:text-white/70">Infinity Tech</Link>
-          <span className="mx-2">/</span>
-          <span className="text-white/70">{c.breadcrumbLabel}</span>
+      <header className="max-w-4xl mx-auto px-6 pt-8 pb-2">
+        <nav aria-label="Ścieżka nawigacji" className="flex flex-wrap items-center gap-x-2 text-sm text-white/70">
+          {breadcrumbs(c).map(link => link.href === c.path ?
+            <span key={link.href} aria-current="page">{link.label}</span> :
+            <span key={link.href}><Link className="inline-block py-1 underline" href={link.href}>{link.label}</Link>
+              <span className="ml-2" aria-hidden="true">/</span></span>)}
         </nav>
       </header>
 
@@ -183,7 +191,12 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
         <h1 className="text-3xl md:text-5xl font-bold leading-tight mt-10 mb-6" style={{ letterSpacing: '-0.022em' }}>
           {c.h1}
         </h1>
-        <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-3xl">{c.lead}</p>
+        <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-3xl">
+          {c.lead}{c.leadLink && <> <Link className="underline underline-offset-4" href={c.leadLink.href}>{c.leadLink.label}</Link></>}
+        </p>
+
+        {c.pricing && c.pricingFirst && <PricingTable pricing={c.pricing} />}
+        {consultationPilot && <ConsultationPilot topic={consultationPilot} />}
 
         <div className="flex flex-wrap gap-4 mb-14">
           <Link
@@ -202,9 +215,6 @@ export default function SeoLanding({ content }: { content: SeoLandingContent }) 
             Oblicz ROI automatyzacji
           </Link>
         </div>
-
-        {/* Cennik na górze (strony, na których cena jest odpowiedzią) */}
-        {c.pricing && c.pricingFirst && <PricingTable pricing={c.pricing} />}
 
         {/* Sekcje treści */}
         {c.sections.map((s, i) => (

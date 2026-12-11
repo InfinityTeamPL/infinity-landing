@@ -22,9 +22,9 @@ const ENTRIES: Entry[] = [
 
   // Usługi
   { path: '/uslugi', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/uslugi/agent-glosowy-ai', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/uslugi/agent-glosowy-ai', lastModified: '2026-12-11', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/uslugi/chatbot-ai', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/uslugi/automatyzacja-procesow-ai', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/uslugi/automatyzacja-procesow-ai', lastModified: '2026-12-11', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/uslugi/automatyzacja-hr', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/uslugi/automatyzacja-obslugi-klienta', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.8 },
 
@@ -42,7 +42,8 @@ const ENTRIES: Entry[] = [
   { path: '/branze/voicebot-dla-hotelu', lastModified: '2026-07-28', changeFrequency: 'monthly', priority: 0.8 },
 
   // Decyzyjne
-  { path: '/cennik', lastModified: '2026-12-09', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/cennik', lastModified: '2026-12-11', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/kalkulator-kosztu-voicebota', lastModified: '2026-12-11', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/kalkulator', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/case-studies', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
 
@@ -50,14 +51,14 @@ const ENTRIES: Entry[] = [
   { path: '/akademia', lastModified: '2026-07-27', changeFrequency: 'weekly', priority: 0.85 },
   ...LESSONS.map((l) => ({
     path: `/akademia/${l.slug}`,
-    lastModified: '2026-07-27',
+    lastModified: l.slug === 'scenariusz-administracja' ? '2026-12-11' : '2026-07-27',
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   })),
   { path: '/slownik', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog', lastModified: REBUILD, changeFrequency: 'weekly', priority: 0.7 },
   { path: '/blog/agent-ai-a-chatbot', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
-  { path: '/blog/ile-kosztuje-chatbot-ai', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
+  { path: '/blog/ile-kosztuje-chatbot-ai', lastModified: '2026-12-11', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/jak-wdrozyc-ai-w-firmie', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/ile-kosztuje-voicebot', lastModified: '2026-12-09', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/voicebot-czy-chatbot', lastModified: '2026-07-26', changeFrequency: 'yearly', priority: 0.6 },

@@ -165,6 +165,7 @@ const content: BlogArticleContent = {
     },
   ],
   related: [
+    { label: 'Policz miesięczny koszt voicebota na swoich stawkach', href: '/kalkulator-kosztu-voicebota' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Kalkulator ROI', href: '/kalkulator' },

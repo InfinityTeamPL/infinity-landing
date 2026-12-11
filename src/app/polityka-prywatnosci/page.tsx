@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
 
       <main id="tresc" tabIndex={-1} className="relative z-10 max-w-4xl mx-auto px-6 py-12 md:py-20">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Polityka Prywatności</h1>
-        <p className="text-[#A8A29C] mb-12">Ostatnia aktualizacja: 13 kwietnia 2026 r.</p>
+        <p className="text-[#A8A29C] mb-12">Ostatnia aktualizacja: 11 grudnia 2026 r.</p>
 
         <article className="space-y-12 text-white/85 leading-relaxed text-[15px] md:text-base">
 
@@ -80,9 +80,9 @@ export default function PrivacyPolicyPage() {
             <h3 className="text-white text-lg font-semibold mb-3">2.3. Chat AI (Asystent)</h3>
             <p className="mb-2">
               Nasz Serwis udostępnia chatbota opartego na sztucznej inteligencji. Treści, które wpisujesz
-              w oknie czatu, są przesyłane do zewnętrznego dostawcy AI (OpenAI) w celu wygenerowania
-              odpowiedzi. Wiadomości z czatu nie są zapisywane na naszych serwerach — istnieją wyłącznie
-              w pamięci Twojej przeglądarki na czas trwania sesji.
+              w oknie czatu, wraz z historią rozmowy mogą być przesyłane do modelu OpenAI bezpośrednio lub przez Vercel AI Gateway w celu wygenerowania
+              odpowiedzi. Strona utrzymuje historię rozmowy
+              w pamięci Twojej przeglądarki na czas trwania sesji. Jeśli wybierzesz wysyłkę do zespołu, edytowany przez Ciebie opis i adres e-mail przekazujemy przez Resend do firmowej skrzynki i stosujemy okres przechowywania jak dla formularza kontaktowego.
             </p>
             <p className="mb-6">
               Korzystanie z chatbota jest całkowicie dobrowolne. Zalecamy, aby nie podawać w czacie
@@ -238,7 +238,7 @@ export default function PrivacyPolicyPage() {
                   </tr>
                   <tr>
                     <td className="p-3">Chat AI</td>
-                    <td className="p-3">Brak przechowywania — dane istnieją wyłącznie w trakcie sesji przeglądarki</td>
+                    <td className="p-3">Historia w interfejsie do końca sesji. Wysłane zgłoszenie jak w formularzu kontaktowym.</td>
                   </tr>
                   <tr>
                     <td className="p-3">Logi serwera</td>
@@ -252,7 +252,7 @@ export default function PrivacyPolicyPage() {
               {[
                 { rodzaj: 'Formularz kontaktowy', okres: 'Do 2 lat od ostatniego kontaktu, chyba że dalsze przechowywanie jest wymagane prawem' },
                 { rodzaj: 'Newsletter / lista oczekujących', okres: 'Do momentu cofnięcia zgody (wypisania się)' },
-                { rodzaj: 'Chat AI', okres: 'Brak przechowywania — dane istnieją wyłącznie w trakcie sesji przeglądarki' },
+                { rodzaj: 'Chat AI', okres: 'Historia w interfejsie do końca sesji. Wysłane zgłoszenie jak w formularzu kontaktowym.' },
                 { rodzaj: 'Logi serwera', okres: 'Do 30 dni' },
               ].map((row, i) => (
                 <div key={i} className="bg-white/5 rounded-xl p-4 border border-white/10 text-sm space-y-2">
@@ -288,8 +288,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <p className="mb-4">
               <strong className="text-white">Chat AI w Serwisie</strong> jest narzędziem generującym
-              odpowiedzi na podstawie modelu językowego (GPT-4o-mini, dostarczanego przez OpenAI).
-              Wiadomości wpisywane w oknie czatu są przesyłane do API OpenAI wyłącznie w celu
+              odpowiedzi na podstawie modelu językowego dostarczanego przez OpenAI.
+              Wiadomości wpisywane w oknie czatu są przetwarzane przez model, również za pośrednictwem Vercel AI Gateway, w celu
               wygenerowania odpowiedzi. Zgodnie z warunkami korzystania z API OpenAI, dane przesyłane
               przez interfejs API nie są wykorzystywane do trenowania ani ulepszania modeli OpenAI.
             </p>

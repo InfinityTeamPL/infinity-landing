@@ -19,7 +19,8 @@ const content: SeoLandingContent = {
   path: '/uslugi/agent-glosowy-ai',
   breadcrumbLabel: 'Agent głosowy AI',
   h1: 'Agent głosowy AI — voicebot, który odbiera telefony 24/7',
-  lead: 'Agent głosowy AI to system, który odbiera połączenia telefoniczne i prowadzi naturalną rozmowę z dzwoniącym: odpowiada na pytania, umawia wizyty i przekazuje informacje bez udziału pracownika. W przeciwieństwie do infolinii z nagraniami rozumie swobodną mowę. Działa 24 godziny na dobę i obsługuje wielu dzwoniących jednocześnie.',
+  lead: 'Voicebot odbiera telefony po godzinach, odpowiada na powtarzalne pytania i przekazuje trudniejsze sprawy pracownikowi. W Infinity Tech małe wdrożenie jednego scenariusza zaczyna się od 5 000 zł netto i zwykle trwa 2–4 tygodnie. Jeśli chcesz sprawdzić, jak brzmi rozmowa po polsku, wypróbuj nasze demo z rozkładem jazdy.',
+  leadLink: { label: 'Wypróbuj głosowe demo rozkładu jazdy', href: 'https://pks-gryfice-demo.vercel.app/' },
   serviceName: 'Agent głosowy AI',
   serviceDescription:
     'Wdrożenia agentów głosowych AI dla firm: voicebot do obsługi telefonicznej z naturalną polską mową (ElevenLabs), dostępny 24/7, zintegrowany z kalendarzem, CRM i centralą telefoniczną.',
@@ -233,5 +234,5 @@ const content: SeoLandingContent = {
 };
 
 export default function Page() {
-  return <SeoLanding content={content} />;
+  return <SeoLanding content={content} consultationPilot="voicebot" />;
 }
