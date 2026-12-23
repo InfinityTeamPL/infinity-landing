@@ -1,0 +1,376 @@
+/* Świat AI: wiadomości jako wiersze i karty z włosowymi liniami, w palecie strony głównej. */
+
+.obszar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--wciecie);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.meta > :first-child {
+  color: var(--pomarancz);
+}
+
+/* — wyróżniona wiadomość — */
+.wyrozniona {
+  display: grid;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--linia);
+  border: 1px solid var(--linia);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.glowna,
+.poboczna {
+  display: flex;
+  flex-direction: column;
+  background: var(--czern);
+}
+
+/* Stała wysokość, żeby zmiana wiadomości nie przesuwała strony */
+.glowna {
+  min-height: 27rem;
+}
+
+.glownaLink {
+  flex: 1;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  color: var(--kosc);
+  text-decoration: none;
+}
+
+.glownaLink h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.glownaLink p:not(.meta) {
+  margin: 0 0 1.25rem;
+  max-width: 62ch;
+  color: var(--szary);
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.glownaLink:focus-visible,
+.karta:focus-visible,
+.poboczna a:focus-visible {
+  outline-offset: -4px !important;
+}
+
+.sterowanie {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 1rem 0.75rem;
+}
+
+.sterowanie button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--kosc);
+}
+
+.kropka {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--szary);
+}
+
+.sterowanie [aria-pressed='true'] .kropka {
+  border-color: var(--pomarancz);
+  background: var(--pomarancz);
+}
+
+.poboczna a {
+  flex: 1;
+  padding: 1.75rem;
+  color: var(--kosc);
+  text-decoration: none;
+}
+
+.poboczna a + a {
+  border-top: 1px solid var(--linia);
+}
+
+/* — szukanie i filtry — */
+.narzedzia {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.pole {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid var(--ramka-pola);
+  border-radius: 10px;
+  background: var(--czern);
+  color: var(--kosc);
+  font-size: 1rem;
+}
+
+.pole::placeholder {
+  color: var(--szary);
+  opacity: 1;
+}
+
+.filtry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtry button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--ramka-pola);
+  color: var(--kosc);
+  font-size: 0.92rem;
+}
+
+.filtry [aria-pressed='true'] {
+  background: var(--pomarancz);
+  box-shadow: none;
+  color: var(--atrament);
+  font-weight: 600;
+}
+
+/* — lista i kolumna boczna — */
+.uklad {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 3rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.licznik {
+  display: inline;
+  margin-left: 0.75rem;
+  font-size: 1rem;
+}
+
+.siatka {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.karta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--linia);
+  border-radius: 14px;
+  color: var(--kosc);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.karta img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+/* Grafiki zastępcze są granatowe; w szarości pasują do palety */
+.zastepcza {
+  filter: grayscale(1) brightness(0.9);
+}
+
+.kartaTresc {
+  padding: 1.25rem;
+}
+
+.tytul {
+  margin: 0 0 0.6rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.zajawka {
+  margin: 0;
+  color: var(--szary);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .karta:hover,
+  .poboczna a:hover,
+  .glownaLink:hover {
+    background: var(--panel);
+  }
+
+  .karta:hover {
+    border-color: var(--pomarancz);
+  }
+
+  .filtry button[aria-pressed='false']:hover {
+    box-shadow: inset 0 0 0 1px var(--pomarancz);
+  }
+
+  .popularne a:hover,
+  .kontakt a:hover {
+    color: var(--pomarancz);
+  }
+}
+
+.wiecej {
+  margin-top: 2rem;
+}
+
+.pusto {
+  margin-top: 1.75rem;
+  padding: 3rem 1.5rem;
+  border: 1px solid var(--linia);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--szary);
+}
+
+.pusto button {
+  min-height: 44px;
+  margin-top: 0.5rem;
+}
+
+.bok {
+  display: grid;
+  align-content: start;
+  gap: 2.5rem;
+}
+
+.bok h3 {
+  margin: 0 0 0.75rem;
+}
+
+.bok p {
+  margin: 0 0 1rem;
+  color: var(--szary);
+  line-height: 1.55;
+}
+
+.popularne a {
+  display: block;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--linia);
+  color: var(--kosc);
+  text-decoration: none;
+}
+
+.popularne h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.newsletter {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.newsletter button {
+  justify-content: center;
+}
+
+.zgoda {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--szary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.zgoda input {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  accent-color: var(--pomarancz);
+}
+
+.kontakt {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.kontakt a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ramka-pola);
+  border-radius: 10px;
+  color: var(--kosc);
+}
+
+@media (max-width: 1100px) {
+  .uklad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bok {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .wyrozniona,
+  .narzedzia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .poboczna {
+    display: none;
+  }
+
+  .glowna {
+    min-height: 31rem;
+  }
+
+  .siatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .siatka {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

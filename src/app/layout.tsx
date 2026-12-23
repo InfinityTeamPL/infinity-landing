@@ -3,7 +3,6 @@ import { GeistSans } from "geist/font/sans";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
-import ThemeToggle from "@/components/ThemeToggle";
 import PasekMarki from "@/components/PasekMarki";
 import { fontyMarki } from "./fonty";
 
@@ -148,12 +147,6 @@ export default function RootLayout({
   return (
     <html lang="pl" data-theme="dark" suppressHydrationWarning style={{ '--font-geist': GeistSans.style.fontFamily, '--font-jakarta': plusJakarta.style.fontFamily, '--font-jetbrains': jetbrainsMono.style.fontFamily } as React.CSSProperties}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();",
-          }}
-        />
         <meta name="theme-color" content="#050505" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -178,7 +171,6 @@ export default function RootLayout({
         </a>
         <PasekMarki />
         {children}
-        <ThemeToggle />
         <CookieConsent />
       </body>
     </html>

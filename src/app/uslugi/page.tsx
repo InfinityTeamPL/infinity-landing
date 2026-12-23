@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, PhoneCall, MessagesSquare, Workflow, Wrench, ChevronDown, Check, Minus } from 'lucide-react';
-import Footer from '@/components/Footer';
+import {
+  Faq, ListaCech, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Wiersz, WierszeLinkow, style,
+} from '@/components/wspolne';
 
 export const metadata: Metadata = {
   title: 'Usługi AI dla firm. Agenci, chatboty, automatyzacja',
@@ -19,28 +20,24 @@ export const metadata: Metadata = {
 
 const SERVICES = [
   {
-    icon: PhoneCall,
     href: '/uslugi/agent-glosowy-ai',
     title: 'Agent głosowy AI',
     lead: 'Odbiera telefony przez całą dobę i rozmawia naturalną polszczyzną. Podaje informacje, umawia terminy, przyjmuje zgłoszenia, a trudniejsze sprawy przekazuje człowiekowi.',
     bullets: ['Infolinia bez kolejek', 'Rejestracja i rezerwacje', 'Naturalny głos (ElevenLabs)'],
   },
   {
-    icon: MessagesSquare,
     href: '/uslugi/chatbot-ai',
     title: 'Chatbot AI dla firm',
     lead: 'Jeden agent wpięty w kanały, których już używacie: WhatsApp, Slack, Teams, Telegram i ponad 20 innych. Zna Waszą wiedzę firmową, a trudniejsze sprawy przekazuje człowiekowi.',
     bullets: ['23+ kanałów komunikacji', 'Wiedza z Waszych dokumentów', 'Obsługa klienta 24/7'],
   },
   {
-    icon: Workflow,
     href: '/uslugi/automatyzacja-procesow-ai',
     title: 'Automatyzacja procesów AI',
     lead: 'Agenci, którzy wykonują robotę zamiast odpowiadać na pytania. Przetwarzają dokumenty, uzupełniają systemy, składają raporty i pilnują terminów.',
     bullets: ['Dokumenty i raporty', 'Integracje z CRM/ERP', 'Człowiek w pętli decyzji'],
   },
   {
-    icon: Wrench,
     href: '/uslugi/automatyzacja-hr',
     title: 'Automatyzacja HR i kadr',
     lead: 'Selekcja CV, onboarding, dokumenty kadrowe i pilnowanie terminów ZUS/PIT. Ten wertykał znamy najlepiej, bo zbudowaliśmy w nim własny produkt.',
@@ -160,266 +157,132 @@ const jsonLd = {
 
 export default function UslugiHub() {
   return (
-    <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <Podstrona tutaj="Usługi" dane={jsonLd}>
+      <NaglowekStrony
+        tytul="Usługi AI dla firm"
+        lead="Pracujemy w czterech obszarach. Zwykle zaczyna się od jednego procesu, który zżera najwięcej czasu, a nie od wdrażania wszystkiego naraz. Poniżej zakres każdej usługi; pierwsza rozmowa jest bezpłatna."
+      />
 
-      <header className="max-w-5xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Strona główna
-        </Link>
-        <nav aria-label="breadcrumb" className="text-xs text-white/60">
-          <Link href="/" className="hover:text-white/70">Infinity Tech</Link>
-          <span className="mx-2">/</span>
-          <span className="text-white/70">Usługi</span>
-        </nav>
-      </header>
+      <WierszeLinkow
+        pozycje={SERVICES.map((u) => ({ href: u.href, tytul: u.title, opis: u.lead, tagi: u.bullets }))}
+        dalej="Zobacz szczegóły"
+      />
 
-      <main id="tresc" tabIndex={-1} className="max-w-5xl mx-auto px-6 pb-20">
-        <h1 className="text-3xl md:text-5xl font-bold leading-tight mt-10 mb-5" style={{ letterSpacing: '-0.022em' }}>
-          Usługi AI dla firm
-        </h1>
-        <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-12 max-w-3xl">
-          Pracujemy w czterech obszarach. Zwykle zaczyna się od jednego procesu, który zżera najwięcej czasu, a nie od
-          wdrażania wszystkiego naraz. Poniżej zakres każdej usługi; pierwsza rozmowa jest bezpłatna.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-5">
-          {SERVICES.map((s) => (
-            <Link
-              key={s.href}
-              href={s.href}
-              className="group rounded-2xl p-7 transition-transform hover:-translate-y-1"
-              style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', boxShadow: 'var(--shadow-card, none)' }}
-            >
-              <s.icon className="w-7 h-7 mb-4" style={{ color: 'var(--accent-text)' }} />
-              <h2 className="text-xl font-bold mb-2" style={{ letterSpacing: '-0.012em' }}>{s.title}</h2>
-              <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--fg-70)' }}>{s.lead}</p>
-              <ul className="space-y-1.5 mb-5">
-                {s.bullets.map((b) => (
-                  <li key={b} className="text-sm flex items-center gap-2" style={{ color: 'var(--fg-60)' }}>
-                    <span className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: 'var(--accent-text)' }} />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--accent-text)' }}>
-                Zobacz szczegóły
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        {/* Którą usługę wybrać: lista porównawcza */}
-        <section className="mt-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Która usługa do czego pasuje
-          </h2>
-          <p className="leading-relaxed mb-7 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
+      {/* Którą usługę wybrać: lista porównawcza */}
+      <Sekcja
+        tytul="Która usługa do czego pasuje"
+        opis={
+          <>
             Najczęściej decyduje skala. Ten sam agent, który w jednym miejscu zwraca się w trzy miesiące,
             w innym jest wydatkiem bez pokrycia. Poniżej krótko: kiedy która usługa się sprawdza, a kiedy lepiej
             odpuścić. Pełne porównanie kosztów, czasu wdrożenia i typów spraw między telefonem a czatem znajdziecie
             w artykule{' '}
-            <Link href="/blog/voicebot-czy-chatbot" className="font-semibold hover:underline" style={{ color: 'var(--accent-text)' }}>
+            <Link href="/blog/voicebot-czy-chatbot" className={style.odnosnik}>
               Voicebot czy chatbot
             </Link>
             .
-          </p>
-          <div className="grid md:grid-cols-2 gap-5">
-            {CHOICE.map((c) => (
-              <div
-                key={c.title}
-                className="rounded-2xl p-6"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', boxShadow: 'var(--shadow-card, none)' }}
-              >
-                <h3 className="text-lg font-bold mb-4">
-                  <Link href={c.href} className="hover:underline" style={{ color: 'var(--accent-text)' }}>
-                    {c.title}
-                  </Link>
-                </h3>
-                <div className="mb-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold mb-1.5">
-                    <Check className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--accent-text)' }} />
-                    Dobry wybór, gdy
-                  </div>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--fg-70)' }}>{c.yes}</p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 text-sm font-semibold mb-1.5">
-                    <Minus className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--fg-60)' }} />
-                    Raczej nie, gdy
-                  </div>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--fg-60)' }}>{c.no}</p>
-                </div>
+          </>
+        }
+      >
+        <div className={style.modulyPodstrony}>
+          {CHOICE.map((c) => (
+            <div key={c.title} className={style.modul}>
+              <h3 className={style.h3}>
+                <Link href={c.href} className={style.odnosnik}>
+                  {c.title}
+                </Link>
+              </h3>
+              <div className={style.zaPrzeciw}>
+                <div>Dobry wybór, gdy</div>
+                <p>{c.yes}</p>
+                <div>Raczej nie, gdy</div>
+                <p>{c.no}</p>
               </div>
-            ))}
-          </div>
-          <p className="leading-relaxed mt-8 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Część z Was nie wybiera jednej usługi, tylko łączy telefon i czat w jedną obsługę klienta z jedną bazą
-            wiedzy. Taki układ opisaliśmy osobno na stronie o{' '}
-            <Link
-              href="/uslugi/automatyzacja-obslugi-klienta"
-              className="font-semibold hover:underline"
-              style={{ color: 'var(--accent-text)' }}
-            >
-              automatyzacji obsługi klienta
-            </Link>
-            .
-          </p>
-        </section>
+            </div>
+          ))}
+        </div>
+        <p className={style.podSiatka}>
+          Część z Was nie wybiera jednej usługi, tylko łączy telefon i czat w jedną obsługę klienta z jedną bazą
+          wiedzy. Taki układ opisaliśmy osobno na stronie o{' '}
+          <Link href="/uslugi/automatyzacja-obslugi-klienta" className={style.odnosnik}>
+            automatyzacji obsługi klienta
+          </Link>
+          .
+        </p>
+      </Sekcja>
 
-        {/* Granice agenta: czego nie zrobi */}
-        <section className="mt-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Czego agent nie zrobi
-          </h2>
-          <p className="leading-relaxed mb-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Zanim wejdziemy w szczegóły, kilka rzeczy, których agent po prostu nie robi. Lepiej wiedzieć to teraz
-            niż w trzecim tygodniu wdrożenia.
-          </p>
-          <ul className="space-y-3">
-            {AGENT_LIMITS.map((t) => (
-              <li
-                key={t}
-                className="rounded-2xl px-5 py-4"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', color: 'var(--fg-70)' }}
-              >
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className="leading-relaxed mt-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Najczęstsza obawa, jaką słyszymy, brzmi: klienci nienawidzą botów. W dużej mierze słusznie, bo większość
-            botów w sieci to drzewka decyzyjne, które nie rozumieją pytania zadanego innymi słowami niż przewidziane.
-            U nas agent mówi na wstępie, kim jest, i oddaje rozmowę człowiekowi na pierwsze żądanie. Część osób od razu
-            prosi o konsultanta i to jest w porządku. Agent zbiera wtedy dane sprawy i przekazuje ją dalej, więc
-            pracownik nie zaczyna od pytania „w czym mogę pomóc”.
-          </p>
-        </section>
+      {/* Granice agenta: czego nie zrobi */}
+      <Wiersz tytul="Czego agent nie zrobi">
+        <p>
+          Zanim wejdziemy w szczegóły, kilka rzeczy, których agent po prostu nie robi. Lepiej wiedzieć to teraz
+          niż w trzecim tygodniu wdrożenia.
+        </p>
+        <ListaCech pozycje={AGENT_LIMITS} />
+        <p className={style.poLiscie}>
+          Najczęstsza obawa, jaką słyszymy, brzmi: klienci nienawidzą botów. W dużej mierze słusznie, bo większość
+          botów w sieci to drzewka decyzyjne, które nie rozumieją pytania zadanego innymi słowami niż przewidziane.
+          U nas agent mówi na wstępie, kim jest, i oddaje rozmowę człowiekowi na pierwsze żądanie. Część osób od razu
+          prosi o konsultanta i to jest w porządku. Agent zbiera wtedy dane sprawy i przekazuje ją dalej, więc
+          pracownik nie zaczyna od pytania „w czym mogę pomóc”.
+        </p>
+      </Wiersz>
 
-        {/* Od czego zaczynamy */}
-        <section className="mt-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Od czego zwykle zaczynamy
-          </h2>
-          <p className="leading-relaxed mb-4 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Od jednego procesu. Nie od strategii AI dla całej firmy i nie od pięciu agentów naraz. Wybieramy razem
-            miejsce, w którym najwięcej czasu idzie na powtarzalną robotę, uruchamiamy tam agenta i po kilku tygodniach
-            sprawdzamy liczby. Jeśli działa, rozszerzamy zakres. Jeśli nie, ryzykowaliście jeden proces, a nie budżet
-            na rok. I rzadko wygrywa ten proces, który wszyscy typują na pierwszym spotkaniu.
-          </p>
-          <p className="leading-relaxed mb-7 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Pierwszy proces wybieramy według czterech kryteriów:
-          </p>
-          <ul className="space-y-3">
-            {START_CRITERIA.map((c) => (
-              <li
-                key={c}
-                className="rounded-2xl px-5 py-4"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', color: 'var(--fg-70)' }}
-              >
-                {c}
-              </li>
-            ))}
-          </ul>
-          <p className="leading-relaxed mt-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Jeśli proces nie spełnia trzech z czterech, szukamy lepszego kandydata. Czasem po takiej rozmowie wychodzi,
-            że automatyzacja nie jest teraz potrzebna. Mówimy to od razu.
-          </p>
-          <p className="leading-relaxed mt-4 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Po Waszej stronie potrzebujemy czterech rzeczy. Osoby, która zna proces i ma czas na kilka rozmów.
-            Aktualnych materiałów: cennika, procedur, odpowiedzi na częste pytania. Zgody na dostępy do systemów,
-            które agent ma czytać. I decyzji, kto zatwierdza treść odpowiedzi, zanim zobaczy je klient. Reszta jest
-            po naszej stronie. Dodajmy uczciwie: projekt najczęściej przedłuża nie technologia, tylko szukanie
-            aktualnej wersji dokumentu.
-          </p>
-        </section>
+      <Wiersz tytul="Od czego zwykle zaczynamy">
+        <p>
+          Od jednego procesu. Nie od strategii AI dla całej firmy i nie od pięciu agentów naraz. Wybieramy razem
+          miejsce, w którym najwięcej czasu idzie na powtarzalną robotę, uruchamiamy tam agenta i po kilku tygodniach
+          sprawdzamy liczby. Jeśli działa, rozszerzamy zakres. Jeśli nie, ryzykowaliście jeden proces, a nie budżet
+          na rok. I rzadko wygrywa ten proces, który wszyscy typują na pierwszym spotkaniu.
+        </p>
+        <p>Pierwszy proces wybieramy według czterech kryteriów:</p>
+        <ListaCech pozycje={START_CRITERIA} />
+        <p className={style.poLiscie}>
+          Jeśli proces nie spełnia trzech z czterech, szukamy lepszego kandydata. Czasem po takiej rozmowie wychodzi,
+          że automatyzacja nie jest teraz potrzebna. Mówimy to od razu.
+        </p>
+        <p>
+          Po Waszej stronie potrzebujemy czterech rzeczy. Osoby, która zna proces i ma czas na kilka rozmów.
+          Aktualnych materiałów: cennika, procedur, odpowiedzi na częste pytania. Zgody na dostępy do systemów,
+          które agent ma czytać. I decyzji, kto zatwierdza treść odpowiedzi, zanim zobaczy je klient. Reszta jest
+          po naszej stronie. Dodajmy uczciwie: projekt najczęściej przedłuża nie technologia, tylko szukanie
+          aktualnej wersji dokumentu.
+        </p>
+      </Wiersz>
 
-        {/* Koszty */}
-        <section className="mt-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Ile to kosztuje
-          </h2>
-          <p className="leading-relaxed mb-4 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Wdrożenie zaczyna się od 5 000 zł netto. Tyle kosztuje mały, dobrze zamknięty zakres, na przykład agent
-            na stronie z bazą wiedzy o ofercie. Większe projekty z integracjami do systemów wewnętrznych wyceniamy
-            indywidualnie, po rozpoznaniu zakresu. Do tego dochodzi utrzymanie: Starter 249 zł, Standard 499 zł albo
-            Premium 799 zł miesięcznie, zależnie od skali i tego, ile rozwoju agent potrzebuje po starcie.
-          </p>
-          <p className="leading-relaxed mb-4 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Cena rośnie głównie od integracji. Agent, który odpowiada z bazy wiedzy, jest tani. Agent, który ma coś
-            zapisać w Waszym systemie, potrzebuje API, a gdy API nie ma, potrzebuje obejścia i to jest ta część
-            wyceny, która potrafi zaskoczyć. Dlatego o systemy pytamy już na pierwszej rozmowie, a nie w połowie
-            projektu.
-          </p>
-          <p className="leading-relaxed max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Czas realizacji to od 2 do 4 tygodni przy mniejszych wdrożeniach i od miesiąca do trzech przy większych.
-            Pierwsza konsultacja jest bezpłatna i kończy się konkretną wyceną, nie prezentacją. Rozbicie na pakiety
-            znajdziesz w{' '}
-            <Link href="/cennik" className="font-semibold hover:underline" style={{ color: 'var(--accent-text)' }}>
-              cenniku wdrożeń AI
-            </Link>
-            .
-          </p>
-        </section>
+      <Wiersz tytul="Ile to kosztuje">
+        <p>
+          Wdrożenie zaczyna się od 5 000 zł netto. Tyle kosztuje mały, dobrze zamknięty zakres, na przykład agent
+          na stronie z bazą wiedzy o ofercie. Większe projekty z integracjami do systemów wewnętrznych wyceniamy
+          indywidualnie, po rozpoznaniu zakresu. Do tego dochodzi utrzymanie: Starter 249 zł, Standard 499 zł albo
+          Premium 799 zł miesięcznie, zależnie od skali i tego, ile rozwoju agent potrzebuje po starcie.
+        </p>
+        <p>
+          Cena rośnie głównie od integracji. Agent, który odpowiada z bazy wiedzy, jest tani. Agent, który ma coś
+          zapisać w Waszym systemie, potrzebuje API, a gdy API nie ma, potrzebuje obejścia i to jest ta część
+          wyceny, która potrafi zaskoczyć. Dlatego o systemy pytamy już na pierwszej rozmowie, a nie w połowie
+          projektu.
+        </p>
+        <p>
+          Czas realizacji to od 2 do 4 tygodni przy mniejszych wdrożeniach i od miesiąca do trzech przy większych.
+          Pierwsza konsultacja jest bezpłatna i kończy się konkretną wyceną, nie prezentacją. Rozbicie na pakiety
+          znajdziesz w{' '}
+          <Link href="/cennik" className={style.odnosnik}>
+            cenniku wdrożeń AI
+          </Link>
+          .
+        </p>
+      </Wiersz>
 
-        {/* FAQ w <details>: pełna treść w HTML, zero JS */}
-        <section className="mt-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6" style={{ letterSpacing: '-0.012em' }}>
-            Częste pytania o nasze usługi
-          </h2>
-          <div className="space-y-3">
-            {FAQ.map((f) => (
-              <details
-                key={f.question}
-                className="group rounded-2xl overflow-hidden"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-              >
-                <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-medium list-none [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <ChevronDown className="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" style={{ color: 'var(--accent-text)' }} />
-                </summary>
-                <p className="px-5 pb-5 leading-relaxed" style={{ color: 'var(--fg-70)' }}>{f.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+      <Faq tytul="Częste pytania o nasze usługi" pytania={FAQ} />
 
-        <section className="mt-16 rounded-2xl p-7" style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-          <h2 className="text-xl font-bold mb-3">Jeśli nie wiesz, od czego zacząć</h2>
-          <p className="leading-relaxed mb-5" style={{ color: 'var(--fg-70)' }}>
-            Najczęściej tak właśnie wygląda pierwsza rozmowa. Przechodzimy przez Wasze procesy, wskazujemy te, które
-            najszybciej się zwrócą, i mówimy wprost, jeśli automatyzacja nie ma tu sensu.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/#kontakt"
-              className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
-              style={{ color: '#fff' }}
-            >
-              Umów bezpłatną konsultację
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/cennik"
-              className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2"
-              style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-            >
-              Zobacz orientacyjne koszty
-            </Link>
-            <Link
-              href="/kalkulator"
-              className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2"
-              style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-            >
-              Policz ROI
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+      <PasKontaktu
+        tytul="Jeśli nie wiesz, od czego zacząć"
+        opis="Najczęściej tak właśnie wygląda pierwsza rozmowa. Przechodzimy przez Wasze procesy, wskazujemy te, które najszybciej się zwrócą, i mówimy wprost, jeśli automatyzacja nie ma tu sensu."
+      >
+        <Przycisk href="/#kontakt" wariant="ciemny">Umów bezpłatną konsultację</Przycisk>
+        <Przycisk href="/cennik" wariant="obrysCiemny">Zobacz orientacyjne koszty</Przycisk>
+        <Przycisk href="/kalkulator" wariant="obrysCiemny">Policz ROI</Przycisk>
+      </PasKontaktu>
+    </Podstrona>
   );
 }

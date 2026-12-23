@@ -1,35 +1,175 @@
 /* Strona główna: plakat + maszynownia.
-   Paleta: czerń #050505, kość #F7F1EA (18:1), szarość #A8A29C (8:1),
-   pomarańcz #F37E1C jako jedyny akcent na czerni (7,6:1),
-   gradient #FD2601 → #F37E1C tylko w hero i w pasie, zawsze z atramentem
-   #140500 (≥ 5,2:1). Biały tekst na pomarańczu nie przechodzi 4,5:1.
-   Krój: Anton (nagłówki, z D), Space Grotesk (tekst, z E),
-   JetBrains Mono (etykiety i wartości, z E).
-   Uwaga: globals.css wymusza section { background: transparent !important },
-   więc tła sekcji leżą na wewnętrznych elementach. */
+   Paleta i kontrasty: tokeny w globals.css. Klasy wspólne z podstronami
+   (przyciski, nagłówki, karty, FAQ, kroki…) mieszkają w
+   ../wspolne/wspolne.module.css i trafiają tu przez `composes`.
+   W tym pliku zostaje tylko to, czego podstrony nie używają. */
 
 .strona {
-  --czern: #050505;
-  --panel: #0d0b0a;
-  --kosc: #f7f1ea;
-  --szary: #a8a29c;
-  --czerwien: #fd2601;
-  --pomarancz: #f37e1c;
-  --atrament: #140500;
-  --linia: rgba(247, 241, 234, 0.14);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --wciecie: clamp(1.25rem, 4vw, 3rem);
-
-  background: var(--czern);
-  color: var(--kosc);
-  font-family: var(--font-sg-tekst), system-ui, sans-serif;
-  min-height: 100vh;
+  composes: strona from '../wspolne/wspolne.module.css';
 }
 
-.strona :focus-visible {
-  outline: 2px solid var(--pomarancz);
-  outline-offset: 3px;
+.menu {
+  composes: menu from '../wspolne/wspolne.module.css';
 }
+
+.mono {
+  composes: mono from '../wspolne/wspolne.module.css';
+}
+
+.sekcja {
+  composes: sekcja from '../wspolne/wspolne.module.css';
+}
+
+.naglowekSekcji {
+  composes: naglowekSekcji from '../wspolne/wspolne.module.css';
+}
+
+.h2 {
+  composes: h2 from '../wspolne/wspolne.module.css';
+}
+
+.h2Pas {
+  composes: h2Pas from '../wspolne/wspolne.module.css';
+}
+
+.h3 {
+  composes: h3 from '../wspolne/wspolne.module.css';
+}
+
+.opisSekcji {
+  composes: opisSekcji from '../wspolne/wspolne.module.css';
+}
+
+.linkAkcent {
+  composes: linkAkcent from '../wspolne/wspolne.module.css';
+}
+
+.przyciskJasny {
+  composes: przyciskJasny from '../wspolne/wspolne.module.css';
+}
+
+.przyciskCiemny {
+  composes: przyciskCiemny from '../wspolne/wspolne.module.css';
+}
+
+.usluga {
+  composes: usluga from '../wspolne/wspolne.module.css';
+}
+
+.uslugaEtykieta {
+  composes: uslugaEtykieta from '../wspolne/wspolne.module.css';
+}
+
+.uslugaTytul {
+  composes: uslugaTytul from '../wspolne/wspolne.module.css';
+}
+
+.uslugaOpis {
+  composes: uslugaOpis from '../wspolne/wspolne.module.css';
+}
+
+.pigulki {
+  composes: pigulki from '../wspolne/wspolne.module.css';
+}
+
+.pigulka {
+  composes: pigulka from '../wspolne/wspolne.module.css';
+}
+
+.moduly {
+  composes: moduly from '../wspolne/wspolne.module.css';
+}
+
+.modul {
+  composes: modul from '../wspolne/wspolne.module.css';
+}
+
+.modulOpis {
+  composes: modulOpis from '../wspolne/wspolne.module.css';
+}
+
+.wyrozniki {
+  composes: wyrozniki from '../wspolne/wspolne.module.css';
+}
+
+.wyroznik {
+  composes: wyroznik from '../wspolne/wspolne.module.css';
+}
+
+.pas {
+  composes: pas from '../wspolne/wspolne.module.css';
+}
+
+.pasWnetrze {
+  composes: pasWnetrze from '../wspolne/wspolne.module.css';
+}
+
+.pasTekst {
+  composes: pasTekst from '../wspolne/wspolne.module.css';
+}
+
+.cechy {
+  composes: cechy from '../wspolne/wspolne.module.css';
+}
+
+.krok {
+  composes: krok from '../wspolne/wspolne.module.css';
+}
+
+.krokNumer {
+  composes: krokNumer from '../wspolne/wspolne.module.css';
+}
+
+.ramkaTytul {
+  composes: ramkaTytul from '../wspolne/wspolne.module.css';
+}
+
+.pole {
+  composes: pole from '../wspolne/wspolne.module.css';
+}
+
+.faqPozycja {
+  composes: faqPozycja from '../wspolne/wspolne.module.css';
+}
+
+.uslugiLista,
+.kroki {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.h2Duzy {
+  composes: h2 from '../wspolne/wspolne.module.css';
+  font-size: clamp(2.6rem, 7vw, 6.4rem);
+  max-width: 18ch;
+}
+
+.plakietki,
+.tagi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.plakietki li,
+.tagi li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--pomarancz);
+}
+
+.faq {
+  composes: faq from '../wspolne/wspolne.module.css';
+  margin-bottom: clamp(4.5rem, 10vw, 8rem);
+}
+
 
 .defs {
   position: absolute;
@@ -49,93 +189,9 @@
   z-index: 1;
 }
 
-/* — menu: przycisk ma stałe, ciemne tło, bo leży raz na pomarańczu, raz na czerni — */
-.menu {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-}
-
-.menu :global(.sm-toggle.sm-toggle-hero),
-.menu :global(.sm-toggle.sm-toggle-scroll) {
-  background: var(--atrament);
-  color: var(--kosc);
-}
-
-.menu :global(.sm-toggle:hover) {
-  background: var(--pomarancz);
-  color: var(--atrament);
-}
-
-.menu :global(.sm-brand-center) {
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-}
-
-/* — wspólne — */
-.mono {
-  display: block;
-  font-family: var(--font-sg-mono), ui-monospace, monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  color: var(--szary);
-}
-
 .monoJasne {
   font-family: var(--font-sg-mono), ui-monospace, monospace;
   color: var(--kosc);
-}
-
-.sekcja {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: clamp(4.5rem, 10vw, 8rem) var(--wciecie) 0;
-}
-
-.naglowekSekcji {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 1rem 3rem;
-  align-items: end;
-  margin-bottom: 2.5rem;
-}
-
-.h2,
-.h2Pas,
-.h2Duzy {
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  line-height: 0.95;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.h2 {
-  font-size: clamp(2.4rem, 6vw, 5.2rem);
-}
-
-.h2Duzy {
-  font-size: clamp(2.6rem, 7vw, 6.4rem);
-  max-width: 18ch;
-}
-
-.h3 {
-  font-family: var(--font-sg-tekst), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1.3rem;
-  line-height: 1.25;
-  margin: 0 0 0.6rem;
-}
-
-.opisSekcji {
-  margin: 0;
-  max-width: 46ch;
-  color: var(--szary);
-  font-size: 1.1rem;
-  line-height: 1.6;
 }
 
 .przypis {
@@ -155,61 +211,6 @@
 
 .akcent {
   color: var(--pomarancz);
-}
-
-.linkAkcent {
-  display: inline-block;
-  margin-top: 1.25rem;
-  color: var(--pomarancz);
-  font-weight: 600;
-  text-underline-offset: 5px;
-}
-
-.przyciskJasny,
-.przyciskCiemny {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 1.6rem;
-  border: 0;
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
-}
-
-.przyciskJasny {
-  background: var(--kosc);
-  color: var(--czern);
-}
-
-.przyciskCiemny {
-  background: var(--atrament);
-  color: var(--kosc);
-}
-
-.przyciskJasny:active,
-.przyciskCiemny:active {
-  transform: scale(0.97);
-}
-
-.przyciskJasny:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .przyciskJasny:not(:disabled):hover {
-    background: var(--pomarancz);
-  }
-
-  .przyciskCiemny:hover {
-    background: var(--kosc);
-    color: var(--atrament);
-  }
 }
 
 /* — hero: plakat z D, węzeł z E — */
@@ -396,8 +397,6 @@
   text-underline-offset: 4px;
 }
 
-
-
 .heroDol {
   display: grid;
   gap: 1rem;
@@ -542,64 +541,12 @@
   font-size: 0.95rem;
 }
 
-/* — usługi: wiersze-plakaty z D — */
-.uslugiLista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.usluga {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  grid-template-areas:
-    'etykieta etykieta'
-    'tytul opis';
-  gap: 0.75rem 3rem;
-  align-items: baseline;
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--linia);
-  color: var(--kosc);
-  text-decoration: none;
-}
-
-.uslugaEtykieta {
-  grid-area: etykieta;
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  font-family: var(--font-sg-mono), ui-monospace, monospace;
-  font-size: 0.8rem;
-  color: var(--szary);
-}
-
 .nowosc {
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: var(--pomarancz);
   color: var(--atrament);
   font-weight: 600;
-}
-
-.uslugaTytul {
-  grid-area: tytul;
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-size: clamp(2rem, 5.5vw, 4.6rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  transition: color 200ms ease;
-}
-
-.uslugaOpis {
-  grid-area: opis;
-  line-height: 1.6;
-  color: var(--szary);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .usluga:hover .uslugaTytul {
-    color: var(--pomarancz);
-  }
 }
 
 .skroty {
@@ -613,45 +560,6 @@
   color: var(--szary);
 }
 
-.pigulki,
-.plakietki,
-.tagi {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.pigulka {
-  display: inline-block;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid var(--linia);
-  border-radius: 999px;
-  color: var(--kosc);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: border-color 160ms ease, color 160ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pigulka:hover {
-    border-color: var(--pomarancz);
-    color: var(--pomarancz);
-  }
-}
-
-.plakietki li,
-.tagi li {
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--linia);
-  border-radius: 999px;
-  font-family: var(--font-sg-mono), ui-monospace, monospace;
-  font-size: 0.78rem;
-  color: var(--pomarancz);
-}
-
 .plakietki {
   margin-bottom: 1.5rem;
 }
@@ -660,79 +568,8 @@
   margin-top: 1.25rem;
 }
 
-/* — realizacje: siatka modułów z E — */
-.moduly {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--linia);
-  border: 1px solid var(--linia);
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.modul {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--czern);
-}
-
 .modul .mono {
   margin-bottom: 1rem;
-}
-
-.modulOpis {
-  margin: 0;
-  color: var(--szary);
-  line-height: 1.6;
-}
-
-/* — dlaczego my — */
-.wyrozniki {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem 2.5rem;
-}
-
-.wyroznik {
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--pomarancz);
-}
-
-.wyroznik p {
-  margin: 0;
-  color: var(--szary);
-  line-height: 1.6;
-}
-
-/* — pas „kiedy nie” z D — */
-.pas {
-  padding: clamp(4.5rem, 10vw, 8rem) clamp(0.75rem, 2vw, 1.5rem) 0;
-}
-
-.pasWnetrze {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
-  background: linear-gradient(180deg, var(--czerwien) 0%, var(--pomarancz) 100%);
-  color: var(--atrament);
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 2rem 4rem;
-}
-
-.h2Pas {
-  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
-}
-
-.pasTekst p {
-  margin: 0 0 1.25rem;
-  font-size: 1.08rem;
-  line-height: 1.6;
-  font-weight: 500;
-}
-
-.pasTekst p:last-child {
-  margin-bottom: 0;
 }
 
 /* — stos technologii: specyfikacja z E — */
@@ -996,28 +833,6 @@
   color: transparent;
 }
 
-.cechy {
-  list-style: none;
-  margin: 2rem 0 0;
-  padding: 0;
-}
-
-.cechy li {
-  padding: 0.8rem 0 0.8rem 1.75rem;
-  border-bottom: 1px solid var(--linia);
-  position: relative;
-}
-
-.cechy li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.2rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--pomarancz);
-}
-
 .terminal {
   background: rgba(5, 5, 5, 0.85);
   border: 1px solid var(--linia);
@@ -1147,32 +962,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* — współpraca — */
-.kroki {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.krok {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  gap: 1rem 3rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--linia);
-}
-
 .krokBok {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-}
-
-.krokNumer {
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-size: 3.4rem;
-  line-height: 1;
-  color: var(--pomarancz);
 }
 
 .krokCo {
@@ -1233,16 +1026,6 @@
   padding: 0 1.5rem;
 }
 
-.ramkaTytul {
-  margin: 0;
-  padding: 0.9rem 1.5rem;
-  border-bottom: 1px solid var(--linia);
-  font-family: var(--font-sg-mono), ui-monospace, monospace;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--pomarancz);
-}
-
 .formularz {
   display: grid;
   gap: 0.9rem;
@@ -1255,48 +1038,6 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-
-.pole {
-  display: grid;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  color: var(--szary);
-}
-
-.pole input,
-.pole textarea {
-  width: 100%;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--linia);
-  border-radius: 10px;
-  background: var(--czern);
-  color: var(--kosc);
-  font: inherit;
-  font-size: 1rem;
-  transition: border-color 160ms ease;
-}
-
-.pole textarea {
-  min-height: 7rem;
-  resize: vertical;
-}
-
-.pole input:focus,
-.pole textarea:focus {
-  border-color: var(--pomarancz);
-  outline: none;
-}
-
-.pole input:focus-visible,
-.pole textarea:focus-visible {
-  outline: 2px solid var(--pomarancz);
-  outline-offset: 1px;
-}
-
-.pole input::placeholder,
-.pole textarea::placeholder {
-  color: #77716b;
 }
 
 .zgoda {
@@ -1365,85 +1106,6 @@
   filter: grayscale(1) invert(0.92) contrast(0.9);
 }
 
-/* — FAQ — */
-.faq {
-  border-top: 1px solid var(--linia);
-  margin-bottom: clamp(4.5rem, 10vw, 8rem);
-}
-
-.faqPozycja {
-  border-bottom: 1px solid var(--linia);
-}
-
-.faqPozycja summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.35rem 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-
-.faqPozycja summary::-webkit-details-marker {
-  display: none;
-}
-
-.faqPozycja summary::after {
-  content: '+';
-  flex-shrink: 0;
-  font-family: var(--font-sg-mono), ui-monospace, monospace;
-  font-size: 1.3rem;
-  line-height: 1;
-  color: var(--pomarancz);
-  transition: transform 200ms var(--ease-out);
-}
-
-.faqPozycja[open] summary::after {
-  transform: rotate(45deg);
-}
-
-.faqPozycja p {
-  margin: 0;
-  padding: 0 0 1.5rem;
-  max-width: 72ch;
-  color: var(--szary);
-  line-height: 1.65;
-}
-
-/* — stopka: wspólny komponent, przemalowany na paletę G — */
-.strona :global(footer) {
-  border-top-color: var(--linia) !important;
-}
-
-.strona :global(footer) [class*='text-[#7B9BDB]'],
-.strona :global(footer) [class*='text-[#7B9BDB]'] a {
-  color: var(--szary);
-}
-
-.strona :global(footer) a:hover {
-  color: var(--pomarancz);
-}
-
-.strona :global(footer .gradient-text) {
-  background: none;
-  -webkit-text-fill-color: var(--pomarancz);
-  color: var(--pomarancz);
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.strona :global(footer) [class*='bg-[#2E4AAD]'] {
-  background: var(--pomarancz);
-  color: var(--atrament);
-}
-
-.strona :global(footer) input[type='checkbox'] {
-  accent-color: var(--pomarancz);
-}
-
 /* — wąskie ekrany — */
 @media (max-width: 899px) {
   .heroSiatka {
@@ -1462,25 +1124,10 @@
     opacity: 0.7;
   }
 
-  .naglowekSekcji,
-  .usluga,
-  .pasWnetrze,
   .dwieKolumny,
   .silnikWnetrze,
   .roi,
-  .kontaktSiatka,
-  .moduly {
-    grid-template-columns: 1fr;
-  }
-
-  .usluga {
-    grid-template-areas:
-      'etykieta'
-      'tytul'
-      'opis';
-  }
-
-  .wyrozniki {
+  .kontaktSiatka {
     grid-template-columns: 1fr;
   }
 
@@ -1507,18 +1154,8 @@
     border-top: 1px solid var(--linia);
   }
 
-  .krok {
-    grid-template-columns: 1fr;
-  }
-
   .silnikWezel {
     inset: 0 -40% 50% 0;
     opacity: 0.5;
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1100px) {
-  .wyrozniki {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

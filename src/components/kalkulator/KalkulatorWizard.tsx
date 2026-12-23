@@ -9,6 +9,8 @@ import ProcessSelectionStep from './steps/ProcessSelectionStep';
 import ProcessConfigStep from './steps/ProcessConfigStep';
 import CompanyInfoStep from './steps/CompanyInfoStep';
 import ResultsDashboard from './steps/ResultsDashboard';
+import { style } from '@/components/wspolne';
+import k from './kalkulator.module.css';
 
 export default function KalkulatorWizard() {
   const [state, setState] = useState<WizardState>({
@@ -48,7 +50,7 @@ export default function KalkulatorWizard() {
     setState((prev) => ({ ...prev, currentStep: step }));
     // Scroll to top of wizard
     setTimeout(() => {
-      containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      containerRef.current?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }, 100);
   }, []);
 
@@ -146,62 +148,36 @@ export default function KalkulatorWizard() {
   };
 
   return (
-    /*
-      Kreator jest zbudowany z granatowych kart z półprzezroczystym tłem
-      (rgba(20, 16, 14,·)). Na jasnej stronie te tła kompozytowały się do
-      szarości, a tokeny tekstu szły za motywem strony i robiły się ciemne —
-      stąd napisy nieczytelne albo wręcz niewidoczne. Klasa dark-scope
-      przywraca tu jasną drabinkę tekstu, a własne ciemne tło sprawia, że
-      przezroczyste karty mają się na czym oprzeć w obu motywach.
-    */
-    <div
-      ref={containerRef}
-      className="dark-scope w-full max-w-7xl mx-auto px-4 md:px-6 py-8 rounded-3xl"
-      style={{ background: '#050505' }}
-    >
-      <ProgressBar
-        currentStep={state.currentStep}
-        onStepClick={(step) => goTo(step)}
-      />
+    <section ref={containerRef} className={k.kreator} aria-label="Kalkulator">
+      <ProgressBar currentStep={state.currentStep} onStepClick={goTo} />
 
       {/* Kontent kroku */}
       <div
-        className="transition-all duration-200"
         style={{
           opacity: isTransitioning ? 0 : 1,
-          transform: isTransitioning ? 'translateY(12px)' : 'translateY(0)',
+          transform: isTransitioning ? 'translateY(12px)' : 'none',
+          transition: 'opacity 200ms ease, transform 200ms ease',
         }}
       >
         {renderStep()}
       </div>
 
       {/* Nawigacja dolna */}
-      <div className="flex items-center justify-between mt-10 mb-6">
-        {state.currentStep > 0 ? (
-          <button
-            type="button"
-            onClick={() => goTo(state.currentStep - 1)}
-            className="px-6 py-3 rounded-xl text-sm font-semibold transition-all"
-            style={{
-              backgroundColor: 'rgba(243, 126, 28,0.1)',
-              color: 'var(--fg)',
-              border: '1px solid rgba(243, 126, 28,0.2)',
-            }}
-          >
+      <div className={k.nawigacja}>
+        {state.currentStep > 0 && (
+          <button type="button" onClick={() => goTo(state.currentStep - 1)} className={style.przyciskObrys}>
             Wstecz
           </button>
-        ) : <div />}
+        )}
 
         {/* Mini-podsumowanie (kroki 1-2) */}
         {state.currentStep > 0 && state.currentStep < 3 && enabledCount > 0 && (
-          <div className="hidden md:flex items-center gap-4 text-sm" style={{ color: 'var(--accent-text)' }}>
-            <span>
-              Szacowane oszczędności:{' '}
-              <strong style={{ color: 'var(--accent-text)' }}>
-                {Math.round(results.totalAnnualSavings).toLocaleString('pl-PL')} zł/rok
-              </strong>
-            </span>
-          </div>
+          <span className="hidden md:block">
+            Szacowane oszczędności:{' '}
+            <strong className={k.kwota}>
+              {Math.round(results.totalAnnualSavings).toLocaleString('pl-PL')} zł/rok
+            </strong>
+          </span>
         )}
 
         {state.currentStep < 3 && (
@@ -209,20 +185,14 @@ export default function KalkulatorWizard() {
             type="button"
             onClick={() => goTo(state.currentStep + 1)}
             disabled={!canGoNext()}
-            className="px-8 py-3 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-            style={{
-              backgroundColor: canGoNext() ? '#F37E1C' : '#ccc',
-              /* Kolor idzie za własnym tłem przycisku, nie za motywem strony:
-                 biel na granacie daje 7,4:1, ciemny atrament na szarości 10,5:1.
-                 var(--fg) dawałby ciemny napis na granacie, czyli 2,16:1. */
-              color: canGoNext() ? '#fff' : '#140500',
-              boxShadow: canGoNext() ? '0 4px 20px rgba(243, 126, 28,0.3)' : 'none',
-            }}
+            className={style.przyciskJasny}
           >
             {state.currentStep === 2 ? 'Oblicz ROI' : 'Dalej'}
           </button>
         )}
       </div>
-    </div>
+
+      <p className={`${style.mono} ${k.zrodla}`}>Dane: GUS, ZUS, Eurostat, badania branżowe PL 2026.</p>
+    </section>
   );
 }

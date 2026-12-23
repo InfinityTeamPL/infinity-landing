@@ -3,6 +3,8 @@ import { gsap } from 'gsap';
 import { handleMailto } from '@/lib/mailto';
 import './StaggeredMenu.css';
 
+const ograniczonyRuch = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 interface MenuItem {
   label: string;
   ariaLabel?: string;
@@ -264,6 +266,7 @@ export const StaggeredMenu = ({
         busyRef.current = false;
       });
       tl.play(0);
+      if (ograniczonyRuch()) tl.progress(1);
     } else {
       busyRef.current = false;
     }
@@ -290,7 +293,7 @@ export const StaggeredMenu = ({
 
     closeTweenRef.current = gsap.to(all, {
       xPercent: offscreen,
-      duration: 0.32,
+      duration: ograniczonyRuch() ? 0 : 0.32,
       ease: 'power3.in',
       overwrite: 'auto',
       onComplete: () => {
@@ -321,9 +324,9 @@ export const StaggeredMenu = ({
     spinTweenRef.current?.kill();
 
     if (opening) {
-      spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
+      spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: ograniczonyRuch() ? 0 : 0.8, ease: 'power4.out', overwrite: 'auto' });
     } else {
-      spinTweenRef.current = gsap.to(icon, { rotate: 0, duration: 0.35, ease: 'power3.inOut', overwrite: 'auto' });
+      spinTweenRef.current = gsap.to(icon, { rotate: 0, duration: ograniczonyRuch() ? 0 : 0.35, ease: 'power3.inOut', overwrite: 'auto' });
     }
 
   }, []);
@@ -399,7 +402,7 @@ export const StaggeredMenu = ({
 
     textCycleAnimRef.current = gsap.to(inner, {
       yPercent: -finalShift,
-      duration: 0.5 + lineCount * 0.07,
+      duration: ograniczonyRuch() ? 0 : 0.5 + lineCount * 0.07,
       ease: 'power4.out'
     });
 
@@ -467,8 +470,6 @@ export const StaggeredMenu = ({
     const checkDark = () => {
       const checkY = 40;
       const sections = document.querySelectorAll('section, footer');
-      // Przezroczyste tła sekcji przepuszczają tło strony — ono zależy od motywu
-      const themeIsLight = document.documentElement.getAttribute('data-theme') === 'light';
       let dark = false;
 
       for (let i = 0; i < sections.length; i++) {
@@ -480,7 +481,7 @@ export const StaggeredMenu = ({
           const cls = el.className || '';
           const bg = getComputedStyle(el).backgroundColor;
 
-          // Sekcje oznaczone .dark-scope są ciemne w OBU motywach
+          // Sekcje oznaczone .dark-scope są ciemne
           if (cls.includes('dark-scope')) {
             dark = true; break;
           }
@@ -497,8 +498,8 @@ export const StaggeredMenu = ({
           if (match) {
             const alpha = match[4] === undefined ? 1 : parseFloat(match[4]);
             if (alpha < 0.5) {
-              // Tło (prawie) przezroczyste → decyduje tło strony wg motywu
-              dark = !themeIsLight; break;
+              // Tło (prawie) przezroczyste → prześwituje ciemne tło strony
+              dark = true; break;
             }
             const lum = (parseInt(match[1]) * 299 + parseInt(match[2]) * 587 + parseInt(match[3]) * 114) / 1000;
             if (lum < 140) { dark = true; break; }
@@ -521,10 +522,8 @@ export const StaggeredMenu = ({
     };
     checkDark();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('themechange', checkDark);
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('themechange', checkDark);
     };
   }, [open]);
 

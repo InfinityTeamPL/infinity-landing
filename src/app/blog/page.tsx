@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Okruszki from '@/components/Okruszki';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import Footer from '@/components/Footer';
+import {
+  NaglowekStrony, Podstrona, WierszeLinkow,
+} from '@/components/wspolne';
 
 export const metadata: Metadata = {
   title: 'Blog o agentach AI i automatyzacji w praktyce',
@@ -130,51 +130,25 @@ const blogJsonLd = {
 
 export default function BlogIndex() {
   return (
-    <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
+    <>
       <Okruszki nazwa="Blog" sciezka="/blog" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
-
-      <header className="max-w-3xl mx-auto px-6 pt-8 pb-2">
-        <Link href="/" className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors w-fit">
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Strona główna
-        </Link>
-      </header>
-
-      <main id="tresc" tabIndex={-1} className="max-w-3xl mx-auto px-6 pb-20">
-        <h1 className="text-3xl md:text-5xl font-bold leading-tight mt-10 mb-4" style={{ letterSpacing: '-0.022em' }}>
-          Blog o agentach AI i automatyzacji w praktyce
-        </h1>
-        <p className="text-lg text-white/70 leading-relaxed mb-12 max-w-2xl">
-          Konkretna wiedza z wdrożeń: ile co kosztuje i czego unikać. Piszemy tak, jak rozmawiamy z klientami, bez
-          marketingowej waty. Gdzie technologia ma granice, piszemy o tym wprost, zamiast to przemilczeć.
-        </p>
-
-        <div className="space-y-5">
-          {POSTS.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/blog/${p.slug}`}
-              className="block rounded-2xl p-6 transition-transform hover:-translate-y-0.5"
-              style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', boxShadow: 'var(--shadow-card, none)' }}
-            >
-              <p className="text-xs uppercase tracking-widest mb-2" style={{ color: 'var(--accent-text)' }}>
-                {new Date(p.date + 'T00:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
-              <h2 className="text-xl font-bold mb-2" style={{ letterSpacing: '-0.012em' }}>
-                {p.title}
-              </h2>
-              <p className="text-sm text-white/60 leading-relaxed mb-3">{p.description}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--accent-text)' }}>
-                Czytaj artykuł
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+      <Podstrona tutaj="Blog" dane={blogJsonLd}>
+        <NaglowekStrony
+          dlugi
+          tytul="Blog o agentach AI i automatyzacji w praktyce"
+          lead="Konkretna wiedza z wdrożeń: ile co kosztuje i czego unikać. Piszemy tak, jak rozmawiamy z klientami, bez marketingowej waty. Gdzie technologia ma granice, piszemy o tym wprost, zamiast to przemilczeć."
+        />
+        <WierszeLinkow
+          maly
+          pozycje={POSTS.map((p) => ({
+            href: `/blog/${p.slug}`,
+            tytul: p.title,
+            opis: p.description,
+            nad: new Date(p.date + 'T00:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }),
+          }))}
+          dalej="Czytaj artykuł"
+        />
+      </Podstrona>
+    </>
   );
 }
