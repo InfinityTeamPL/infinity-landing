@@ -88,7 +88,7 @@ export const SKROTY = [
   { label: 'Voicebot dla biur nieruchomości', href: '/branze/voicebot-dla-nieruchomosci' },
   { label: 'Voicebot dla hotelu', href: '/branze/voicebot-dla-hotelu' },
   { label: 'Wszystkie branże', href: '/branze' },
-  { label: 'Akademia Głosowa: bezpłatny kurs', href: '/akademia' },
+  { label: 'Akademia AI: kurs Claude i Codex', href: '/akademia' },
 ];
 
 // Zastosowania AI, o które firmy pytają najczęściej (frazy z wyszukiwarki

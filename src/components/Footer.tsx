@@ -68,7 +68,7 @@ export default function Footer() {
               <a href="/swiat-ai">Świat AI</a>
               <a href="/#o-nas">O nas</a>
               <a href="/case-studies">Realizacje</a>
-              <a href="/akademia">Akademia Głosowa</a>
+              <a href="/akademia">Akademia AI</a>
               <a href="/blog">Blog</a>
               <a href="/slownik">Słownik AI</a>
               <a href="/uslugi">Usługi</a>

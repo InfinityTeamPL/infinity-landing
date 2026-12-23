@@ -232,7 +232,7 @@ const content: SeoLandingContent = {
     { label: 'Automatyzacja obsługi klienta', href: '/uslugi/automatyzacja-obslugi-klienta' },
     { label: 'Voicebot dla przychodni', href: '/branze/voicebot-dla-przychodni' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
-    { label: 'Bezpłatny kurs o voicebotach', href: '/akademia' },
+    { label: 'Bezpłatny kurs o voicebotach', href: '/akademia#podstawy' },
   ],
 };
 

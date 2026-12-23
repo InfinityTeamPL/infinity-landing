@@ -1,4 +1,4 @@
-/* /akademia/[slug] — pojedyncza lekcja Akademii Głosowej.
+/* /akademia/[slug] — pojedyncza lekcja Akademii AI.
    Statycznie prerenderowana z każdego wpisu w LESSONS.
    Style na tokenach motywu, więc strona działa w trybie jasnym i ciemnym. */
 
@@ -47,7 +47,7 @@ function buildJsonLd(slug: string) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Strona główna', item: BASE },
-        { '@type': 'ListItem', position: 2, name: 'Akademia Głosowa', item: `${BASE}/akademia` },
+        { '@type': 'ListItem', position: 2, name: 'Akademia AI', item: `${BASE}/akademia` },
         { '@type': 'ListItem', position: 3, name: lesson.title, item: url },
       ],
     },
@@ -59,12 +59,13 @@ function buildJsonLd(slug: string) {
       inLanguage: 'pl-PL',
       learningResourceType: 'Lekcja',
       educationalLevel: 'Poziom podstawowy',
+      ...(lesson.updated ? { dateModified: lesson.updated } : {}),
       timeRequired: `PT${readingMinutes(lesson)}M`,
       isAccessibleForFree: true,
       teaches: lesson.takeaways,
       isPartOf: {
         '@type': 'Course',
-        name: 'Akademia Głosowa: agenci telefoniczni od zera',
+        name: 'Akademia AI: Claude, Codex, agenci i voiceboty',
         url: `${BASE}/akademia`,
         provider: { '@type': 'Organization', name: 'Infinity Tech', url: BASE },
       },
@@ -91,6 +92,7 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
   // gdy doszła druga ścieżka, a lekcja 13 z etykietą "z 10" wygląda na błąd.
   const rodzenstwo = getTrackLessons(lesson.track ?? 'podstawy');
   const pozycja = rodzenstwo.findIndex((l) => l.slug === lesson.slug) + 1;
+  const oAI = lesson.track === 'claude-codex';
   const sciezka = getTrack(lesson.track ?? 'podstawy');
 
   return (
@@ -108,7 +110,7 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
           className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors w-fit"
         >
           <ArrowRight className="w-4 h-4 rotate-180" />
-          Akademia Głosowa
+          Akademia AI
         </Link>
       </header>
 
@@ -127,6 +129,11 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
             <Clock className="w-3.5 h-3.5" />
             {readingMinutes(lesson)} min czytania
           </span>
+          {lesson.updated && (
+            <time dateTime={lesson.updated} className="text-xs text-white/60">
+              Sprawdzone {lesson.updated.split('-').reverse().join('.')}
+            </time>
+          )}
         </div>
 
         <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-5" style={{ letterSpacing: '-0.022em' }}>
@@ -156,6 +163,24 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
                   </li>
                 ))}
               </ul>
+            )}
+            {s.prompt && (
+              <figure
+                className="mt-6 rounded-xl p-5"
+                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
+              >
+                <figcaption className="text-xs font-semibold mb-3" style={{ color: 'var(--accent-text)' }}>
+                  {s.prompt.label}
+                </figcaption>
+                <pre
+                  tabIndex={0}
+                  aria-label={s.prompt.label}
+                  className="text-[14px] text-white/80 leading-relaxed whitespace-pre-wrap font-mono"
+                  style={{ overflowWrap: 'anywhere' }}
+                >
+                  {s.prompt.text}
+                </pre>
+              </figure>
             )}
           </section>
         ))}
@@ -217,6 +242,27 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
           </section>
         )}
 
+        {lesson.sources && lesson.sources.length > 0 && (
+          <section className="mb-11">
+            <h2 className="text-lg font-bold mb-3">Źródła</h2>
+            <ul className="space-y-2">
+              {lesson.sources.map((z) => (
+                <li key={z.href}>
+                  <a
+                    href={z.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block py-1 text-[15px] hover:underline"
+                    style={{ color: 'var(--accent-text)' }}
+                  >
+                    {z.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <nav
           className="flex flex-col sm:flex-row gap-3 pt-8"
           style={{ borderTop: '1px solid var(--border-soft)' }}
@@ -249,10 +295,11 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
           className="mt-10 rounded-2xl p-7 text-center"
           style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
         >
-          <h2 className="text-xl font-bold mb-2">Chcesz to przeliczyć na swoich danych?</h2>
+          <h2 className="text-xl font-bold mb-2">{oAI ? 'Chcesz przećwiczyć to na swoim zadaniu?' : 'Chcesz to przeliczyć na swoich danych?'}</h2>
           <p className="text-[15px] text-white/65 leading-relaxed mb-5 max-w-lg mx-auto">
-            Pierwsza rozmowa jest bezpłatna. Przejdziemy przez Wasz ruch telefoniczny i powiemy wprost,
-            jeśli voicebot się u Was nie opłaca.
+            {oAI
+              ? 'Uczymy zespoły pracy z Claude i Codexem na ich własnych zadaniach. Napisz, co chcesz zautomatyzować, a zaproponujemy zakres. Pierwsza rozmowa jest bezpłatna.'
+              : 'Pierwsza rozmowa jest bezpłatna. Przejdziemy przez Wasz ruch telefoniczny i powiemy wprost, jeśli voicebot się u Was nie opłaca.'}
           </p>
           <Link
             href="/#kontakt"
