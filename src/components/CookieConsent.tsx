@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import s from './wspolne/wspolne.module.css';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -21,63 +22,18 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[9999] p-4 md:p-6">
-      {/* dark = dotychczasowy wygląd (default), light = biała karta hairline */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        .cc-card {
-          background: var(--surface-1);
-        }
-        [data-theme="light"] .cc-card.cc-card {
-          background: #ffffff;
-          border-color: var(--border-soft);
-          box-shadow: var(--shadow-card-hover);
-        }
-        /* Strona główna ma własną paletę: czerń, kość i pomarańcz zamiast granatu */
-        body:has([data-strona-glowna]) .cc-card.cc-card {
-          background: #0d0b0a;
-          border-color: rgba(247, 241, 234, 0.16);
-          border-radius: 0;
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-        body:has([data-strona-glowna]) .cc-card p {
-          color: #F7F1EA;
-        }
-        body:has([data-strona-glowna]) .cc-link {
-          color: #F37E1C;
-        }
-        body:has([data-strona-glowna]) .cc-link:hover {
-          color: #F7F1EA;
-        }
-        body:has([data-strona-glowna]) .cc-btn.cc-btn {
-          background: #F37E1C;
-          color: #140500 !important;
-          border-radius: 0;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-        }
-        body:has([data-strona-glowna]) .cc-btn.cc-btn:hover {
-          background: #F7F1EA;
-        }
-      ` }} />
-      <div className="cc-card max-w-4xl mx-auto backdrop-blur-md border border-[#F37E1C]/40 rounded-2xl p-3 md:p-6 shadow-2xl shadow-black/40">
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-4">
-          <div className="flex-1 text-sm text-white/80 leading-relaxed">
-            <p>
-              Google Maps może zapisywać pliki cookies. Nie używamy własnych cookies ani
-              narzędzi analitycznych. Szczegóły w{' '}
-              <Link href="/polityka-prywatnosci" className="cc-link text-[#F37E1C] underline hover:text-white">
-                Polityce Prywatności
-              </Link>.
-            </p>
-          </div>
-          <button
-            onClick={accept}
-            className="cc-btn shrink-0 px-6 py-2.5 bg-[#F37E1C] hover:bg-[#FD2601] text-white text-sm font-semibold rounded-lg transition-colors"
-            style={{ color: '#fff' }}
-          >
-            Rozumiem
-          </button>
-        </div>
+    <div className={s.cookies}>
+      <div className={s.cookiesKarta}>
+        <p>
+          Google Maps może zapisywać pliki cookies. Nie używamy własnych cookies ani
+          narzędzi analitycznych. Szczegóły w{' '}
+          <Link href="/polityka-prywatnosci" className={s.odnosnik}>
+            Polityce Prywatności
+          </Link>.
+        </p>
+        <button type="button" onClick={accept} className={s.cookiesPrzycisk}>
+          Rozumiem
+        </button>
       </div>
     </div>
   );

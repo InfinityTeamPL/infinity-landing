@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import Footer from '@/components/Footer';
+import {
+  NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Wiersz, style,
+} from '@/components/wspolne';
 
 export const metadata: Metadata = {
   title: 'Słownik AI — pojęcia wyjaśnione po ludzku',
@@ -276,85 +277,45 @@ const jsonLd = {
 
 export default function SlownikPage() {
   return (
-    <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <Podstrona tutaj="Słownik" dane={jsonLd}>
+      <NaglowekStrony
+        tytul="Słownik AI"
+        lead="Żargon wokół AI potrafi utrudnić rozmowę o rzeczach prostych. Zebraliśmy pojęcia, które najczęściej padają na spotkaniach z klientami, i wyjaśniliśmy je tak, jak tłumaczymy je na co dzień."
+      />
 
-      <header className="max-w-3xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Strona główna
-        </Link>
-        <nav aria-label="breadcrumb" className="text-xs text-white/60">
-          <Link href="/" className="hover:text-white/70">Infinity Tech</Link>
-          <span className="mx-2">/</span>
-          <span className="text-white/70">Słownik</span>
-        </nav>
-      </header>
-
-      <main id="tresc" tabIndex={-1} className="max-w-3xl mx-auto px-6 pb-20">
-        <h1 className="text-3xl md:text-5xl font-bold leading-tight mt-10 mb-5" style={{ letterSpacing: '-0.022em' }}>
-          Słownik AI
-        </h1>
-        <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-12">
-          Żargon wokół AI potrafi utrudnić rozmowę o rzeczach prostych. Zebraliśmy pojęcia, które najczęściej padają na
-          spotkaniach z klientami, i wyjaśniliśmy je tak, jak tłumaczymy je na co dzień.
-        </p>
-
-        {GROUPS.map((group) => {
-          const inGroup = TERMS.filter((t) => t.group === group);
-          if (inGroup.length === 0) return null;
-          return (
-            <section key={group} className="mb-10">
-              <h2 className="text-2xl font-bold mb-1 mt-10" style={{ letterSpacing: '-0.012em' }}>
-                {group}
-              </h2>
-              <dl className="space-y-0">
-                {inGroup.map((t) => (
-                  <div key={t.term} className="py-6" style={{ borderTop: '1px solid var(--border-soft)' }}>
-                    <dt className="text-xl font-semibold mb-2.5" style={{ letterSpacing: '-0.012em' }}>
-                      {t.term}
-                    </dt>
-                    <dd className="leading-relaxed" style={{ color: 'var(--fg-70)' }}>
-                      {t.definition}
-                      {t.href && (
-                        <Link
-                          href={t.href}
-                          className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold transition-opacity hover:opacity-70"
-                          style={{ color: 'var(--accent-text)' }}
-                        >
+      {GROUPS.map((group) => {
+        const inGroup = TERMS.filter((t) => t.group === group);
+        if (inGroup.length === 0) return null;
+        return (
+          <Wiersz key={group} tytul={group}>
+            <dl className={style.pojecia}>
+              {inGroup.map((t) => (
+                <div key={t.term}>
+                  <dt>{t.term}</dt>
+                  <dd>
+                    {t.definition}
+                    {t.href && (
+                      <>
+                        <br />
+                        <Link href={t.href} className={style.dalej}>
                           {t.hrefLabel}
-                          <ArrowRight className="w-4 h-4" />
                         </Link>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          );
-        })}
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Wiersz>
+        );
+      })}
 
-        <section
-          className="mt-12 rounded-2xl p-7"
-          style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-        >
-          <h2 className="text-xl font-bold mb-3">Brakuje jakiegoś pojęcia?</h2>
-          <p className="leading-relaxed mb-5" style={{ color: 'var(--fg-70)' }}>
-            Napisz, to je dopiszemy. A jeśli wolisz przejść od słów do konkretu, umów bezpłatną rozmowę i zapytaj
-            wprost o swój przypadek.
-          </p>
-          <Link
-            href="/#kontakt"
-            className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
-            style={{ color: '#fff' }}
-          >
-            Umów bezpłatną konsultację
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+      <PasKontaktu
+        tytul="Brakuje jakiegoś pojęcia?"
+        opis="Napisz, to je dopiszemy. A jeśli wolisz przejść od słów do konkretu, umów bezpłatną rozmowę i zapytaj wprost o swój przypadek."
+      >
+        <Przycisk href="/#kontakt" wariant="ciemny">Umów bezpłatną konsultację</Przycisk>
+      </PasKontaktu>
+    </Podstrona>
   );
 }

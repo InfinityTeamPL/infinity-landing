@@ -1,0 +1,1540 @@
+/* Wspólne klasy strony głównej i podstron. Tokeny (--czern, --kosc, …) i opis
+   kontrastów są w globals.css. Strona główna bierze stąd style przez
+   `composes`, podstrony przez komponenty z ./index.tsx.
+   Uwaga: globals.css wymusza section { background: transparent !important },
+   więc tła sekcji leżą na wewnętrznych elementach. */
+
+.strona {
+  background: var(--czern);
+  color: var(--kosc);
+  font-family: var(--font-sg-tekst), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.strona :focus-visible {
+  outline: 2px solid var(--pomarancz);
+  outline-offset: 3px;
+}
+
+.strona main:focus {
+  outline: none;
+}
+
+/* — menu: przycisk ma stałe, ciemne tło, bo leży raz na pomarańczu, raz na czerni — */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.menu :global(.sm-toggle.sm-toggle-hero),
+.menu :global(.sm-toggle.sm-toggle-scroll) {
+  background: var(--atrament);
+  color: var(--kosc);
+}
+
+.menu :global(.sm-toggle:hover) {
+  background: var(--pomarancz);
+  color: var(--atrament);
+}
+
+.menu :global(.sm-brand-center) {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+/* Na podstronach logo jest linkiem w pasku (PasekMarki), więc menu daje sam przycisk */
+.menuPodstrony {
+  composes: menu;
+}
+
+.menuPodstrony :global(.sm-logo) {
+  visibility: hidden;
+}
+
+.menuPodstrony :global(.sm-toggle) {
+  box-shadow: 0 0 0 1px var(--linia);
+}
+
+.menuPodstrony :global(.sm-toggle:focus-visible) {
+  outline: 2px solid var(--pomarancz);
+}
+
+/* Wysokość równa nagłówkowi menu, żeby logo, przycisk i „Menu” stały w jednej linii */
+.pasek {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 5.25rem;
+  padding: 0 2rem;
+  background: var(--czern);
+  color: var(--kosc);
+}
+
+.pasekLogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--kosc);
+  text-decoration: none;
+}
+
+.pasekZnak {
+  width: 36px;
+  height: 34px;
+  background: currentColor;
+  -webkit-mask: url(/znak.png) center / contain no-repeat;
+  mask: url(/znak.png) center / contain no-repeat;
+}
+
+.pasekNapis {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 1.24rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pasekKontakt {
+  margin-left: auto;
+  /* miejsce na przycisk „Menu”, który jest przyklejony osobno */
+  margin-right: 10.5rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--kosc);
+  color: var(--czern);
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pasekKontakt:hover {
+    background: var(--pomarancz);
+  }
+}
+
+@media (max-width: 640px) {
+  .pasekKontakt {
+    display: none;
+  }
+}
+
+/* — typografia i układ — */
+.mono {
+  display: block;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--szary);
+}
+
+.sekcja {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 10vw, 8rem) var(--wciecie) 0;
+}
+
+.naglowekSekcji {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.h2 {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+}
+
+.h2Pas {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+}
+
+.h3 {
+  font-family: var(--font-sg-tekst), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  margin: 0 0 0.6rem;
+}
+
+.opisSekcji {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--szary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.linkAkcent {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--pomarancz);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* — przyciski — */
+.przyciskJasny,
+.przyciskCiemny,
+.przyciskObrys {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.6rem;
+  border: 0;
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+}
+
+.przyciskJasny {
+  background: var(--kosc);
+  color: var(--czern);
+}
+
+.przyciskCiemny {
+  background: var(--atrament);
+  color: var(--kosc);
+}
+
+.przyciskObrys {
+  background: transparent;
+  color: var(--kosc);
+  box-shadow: inset 0 0 0 1px rgba(247, 241, 234, 0.4);
+}
+
+/* Drugi przycisk na gradiencie: atrament, bo kość na pomarańczu nie ma kontrastu */
+.przyciskObrysCiemny {
+  composes: przyciskObrys;
+  color: var(--atrament);
+  box-shadow: inset 0 0 0 2px var(--atrament);
+}
+
+.przyciskJasny:active,
+.przyciskCiemny:active,
+.przyciskObrys:active {
+  transform: scale(0.97);
+}
+
+.przyciskJasny:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .przyciskJasny:not(:disabled):hover {
+    background: var(--pomarancz);
+  }
+
+  .przyciskCiemny:hover {
+    background: var(--kosc);
+    color: var(--atrament);
+  }
+
+  .przyciskObrys:hover {
+    background: var(--pomarancz);
+    color: var(--atrament);
+  }
+}
+
+.akcje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* — wiersze-plakaty — */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.usluga {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'etykieta etykieta'
+    'tytul opis';
+  gap: 0.75rem 3rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--linia);
+  color: var(--kosc);
+  text-decoration: none;
+}
+
+.uslugaEtykieta {
+  grid-area: etykieta;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--szary);
+}
+
+.uslugaTytul {
+  grid-area: tytul;
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: clamp(2rem, 5.5vw, 4.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  transition: color 200ms ease;
+}
+
+.uslugaOpis {
+  grid-area: opis;
+  line-height: 1.6;
+  color: var(--szary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .usluga:hover .uslugaTytul {
+    color: var(--pomarancz);
+  }
+}
+
+/* — pigułki — */
+.pigulki {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pigulka {
+  display: inline-block;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  color: var(--kosc);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pigulka:hover {
+    border-color: var(--pomarancz);
+    color: var(--pomarancz);
+  }
+}
+
+.plakietka {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--pomarancz);
+}
+
+/* — siatka modułów (karty) — */
+.moduly {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--linia);
+  border: 1px solid var(--linia);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.modul {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--czern);
+}
+
+.modulOpis {
+  margin: 0;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+.wyrozniki {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2.5rem;
+}
+
+.wyroznik {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--pomarancz);
+}
+
+.wyroznik p {
+  margin: 0;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+/* — pas na gradiencie: najwyżej jeden na stronę, zawsze z atramentem — */
+.pas {
+  padding: clamp(4.5rem, 10vw, 8rem) clamp(0.75rem, 2vw, 1.5rem) 0;
+}
+
+.pasWnetrze {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+  background: linear-gradient(180deg, var(--czerwien) 0%, var(--pomarancz) 100%);
+  color: var(--atrament);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem 4rem;
+}
+
+.pasWnetrze :focus-visible {
+  outline-color: var(--atrament);
+}
+
+.pasTekst p {
+  margin: 0 0 1.25rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.pasTekst p:last-child {
+  margin-bottom: 0;
+}
+
+/* — lista z kwadratami — */
+.cechy {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.cechy li {
+  padding: 0.8rem 0 0.8rem 1.75rem;
+  border-bottom: 1px solid var(--linia);
+  position: relative;
+}
+
+.cechy li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--pomarancz);
+}
+
+/* — kroki — */
+.krok {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--linia);
+}
+
+.krokNumer {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--pomarancz);
+}
+
+/* — ramki i pola formularzy — */
+.ramka {
+  border: 1px solid var(--linia);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.ramkaTytul {
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--linia);
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pomarancz);
+}
+
+.pole {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--szary);
+}
+
+.pole input,
+.pole select,
+.pole textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ramka-pola, var(--linia));
+  border-radius: 10px;
+  background: var(--czern);
+  color: var(--kosc);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 160ms ease;
+}
+
+.pole textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.pole input:focus,
+.pole select:focus,
+.pole textarea:focus {
+  border-color: var(--pomarancz);
+  outline: none;
+}
+
+.pole input:focus-visible,
+.pole select:focus-visible,
+.pole textarea:focus-visible {
+  outline: 2px solid var(--pomarancz);
+  outline-offset: 1px;
+}
+
+.pole input::placeholder,
+.pole textarea::placeholder {
+  color: #8a837c;
+}
+
+/* — FAQ — */
+.faq {
+  border-top: 1px solid var(--linia);
+}
+
+.faqPozycja {
+  border-bottom: 1px solid var(--linia);
+}
+
+.faqPozycja summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqPozycja summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqPozycja summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--pomarancz);
+  transition: transform 200ms var(--ease-out);
+}
+
+.faqPozycja[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faqPozycja p {
+  margin: 0;
+  padding: 0 0 1.5rem;
+  max-width: 72ch;
+  color: var(--szary);
+  line-height: 1.65;
+}
+
+/* ===== Tylko podstrony ===== */
+
+.podstrona {
+  /* ramka pól formularza: 5,3:1 na czerni (próg dla kontrolek to 3:1) */
+  --ramka-pola: #8a837c;
+  composes: strona;
+}
+
+/* Odstęp przed stopką: ostatnia sekcja nie ma dolnego marginesu */
+.podstrona > main {
+  padding-bottom: clamp(4.5rem, 10vw, 8rem);
+}
+
+.okruszki {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.25rem) var(--wciecie) 0;
+}
+
+.okruszki ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--szary);
+}
+
+.okruszki li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+}
+
+.okruszki li + li::before {
+  content: '/';
+  margin-right: 0.6rem;
+}
+
+.okruszki a {
+  padding: 0.25rem 0;
+  color: var(--kosc);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.okruszki a:hover {
+  color: var(--pomarancz);
+}
+
+.naglowek {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 3.25rem) var(--wciecie) 0;
+}
+
+/* Polskie znaki nad wersalikami (Ś, Ż, Ó) potrzebują odrobiny więcej interlinii niż 0.95 */
+.h1 {
+  margin: 0;
+  max-width: 21ch;
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.6vw, 5.8rem);
+  line-height: 1.16;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.h1Dlugi {
+  composes: h1;
+  max-width: 26ch;
+  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+  line-height: 1.14;
+}
+
+.naglowekDol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--kosc);
+  font-size: clamp(1.08rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.naglowekDol .akcje {
+  justify-content: flex-end;
+}
+
+/* Krótkie punkty w nagłówku */
+.punkty {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.punkty li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linia);
+  color: var(--szary);
+}
+
+.punkty strong {
+  font-weight: 600;
+  color: var(--kosc);
+}
+
+/* Zwykła sekcja: nagłówek po lewej, treść po prawej */
+.wiersz {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) var(--wciecie) 0;
+}
+
+.wierszSiatka {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.5rem 4rem;
+  align-items: start;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--linia);
+}
+
+.h2Wiersz {
+  composes: h2;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.16;
+  overflow-wrap: break-word;
+}
+
+.tresc {
+  max-width: 68ch;
+  color: var(--tekst);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.tresc > p {
+  margin: 0 0 1.1rem;
+}
+
+.tresc > :last-child {
+  margin-bottom: 0;
+}
+
+.tresc > .cechy {
+  margin-top: 1.25rem;
+}
+
+.tresc > .cechy li:first-child {
+  border-top: 1px solid var(--linia);
+}
+
+.tresc > * + .akcje {
+  margin-top: 1.75rem;
+}
+
+.poLiscie {
+  padding-top: 1.5rem;
+}
+
+.zaPrzeciw > div {
+  margin: 1.25rem 0 0.35rem;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--kosc);
+}
+
+.zaPrzeciw p {
+  margin: 0;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+.modulLink {
+  composes: modul;
+  display: block;
+  color: var(--kosc);
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.modulLink > span {
+  display: block;
+}
+
+.modulLink:focus-visible {
+  outline-offset: -4px !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modulLink:hover {
+    background: var(--panel);
+  }
+
+  .modulLink:hover > :first-child {
+    color: var(--pomarancz);
+  }
+}
+
+.podSiatka {
+  margin-top: 2rem;
+  max-width: 68ch;
+  color: var(--tekst);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Nagłówek w kroju tekstowym: artykuły, gdzie H2 to całe zdania */
+.h2Tekst {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Treść bez nagłówka trzyma się prawej kolumny, w jednej linii z resztą */
+.samaTresc {
+  grid-column: 2;
+}
+
+.odnosnik {
+  color: var(--pomarancz);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.odnosnik:hover {
+  color: var(--kosc);
+}
+
+/* Ostatni, nieparzysty moduł zajmuje cały wiersz, żeby nie została pusta kratka */
+.modulyPodstrony {
+  composes: moduly;
+}
+
+.modulyPodstrony > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Wiersze-plakaty z dłuższymi tytułami niż na stronie głównej */
+.wierszLink {
+  composes: usluga;
+}
+
+.wierszLink .uslugaTytul {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.wierszLink .uslugaOpis p {
+  margin: 0;
+}
+
+.wierszLink .uslugaOpis ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.listaWierszy > :last-child {
+  border-bottom: 1px solid var(--linia);
+}
+
+.dalej {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--pomarancz);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Tytuły w formie zdań, np. wpisy na blogu */
+.wierszLinkMaly {
+  composes: wierszLink;
+}
+
+.wierszLinkMaly .uslugaTytul {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.14;
+}
+
+/* Realizacja: po lewej tytuł i linki, po prawej opis w trzech częściach */
+.realizacja {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.75rem 4rem;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--linia);
+  scroll-margin-top: 1rem;
+}
+
+.realizacja h2 {
+  margin: 0.75rem 0 1rem;
+}
+
+.realizacjaMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.realizacjaCzesc + .realizacjaCzesc {
+  margin-top: 1.75rem;
+}
+
+.realizacjaCzesc p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--tekst);
+  line-height: 1.7;
+}
+
+/* Słownik */
+.pojecia {
+  margin: 0;
+}
+
+.pojecia > div + div {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--linia);
+}
+
+.pojecia dt {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--kosc);
+}
+
+.pojecia dd {
+  margin: 0;
+}
+
+/* Kalkulatory: pola po lewej, wynik po prawej */
+.symulacja {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.symulacjaPola {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.symulacjaPola > p {
+  margin: 0;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+.symulacjaWynik {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-left: 1px solid var(--linia);
+}
+
+.symulacjaWynik p {
+  margin: 0;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+.symulacjaWynik strong {
+  display: block;
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--kosc);
+}
+
+/* Kroki numerowane w CSS: kolejność i tak niesie <ol> */
+.krokiNumerowane {
+  composes: lista;
+  counter-reset: krok;
+}
+
+.krokNumerowany {
+  composes: krok;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  counter-increment: krok;
+}
+
+.krokNumerowany::before {
+  content: counter(krok, decimal-leading-zero);
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--pomarancz);
+}
+
+.krokNumerowany p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--tekst);
+  line-height: 1.65;
+}
+
+/* Cennik: prawdziwa tabela, na telefonie wiersze układają się w stos */
+.cennik {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cennik th,
+.cennik td {
+  padding: 1.25rem 2rem 1.25rem 0;
+  border-bottom: 1px solid var(--linia);
+  vertical-align: baseline;
+}
+
+.cennik thead th {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--linia);
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--szary);
+}
+
+.cennikNazwa {
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.cennikCena {
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  color: var(--pomarancz);
+  white-space: nowrap;
+}
+
+.cennikOpis {
+  max-width: 52ch;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+/* Tekst ciągły: artykuły i dokumenty prawne */
+.proza {
+  max-width: 46rem;
+  color: var(--tekst);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+/* W środku długiego tekstu nagłówki zostają w kroju tekstowym:
+   zdania pisane wersalikami w Antonie źle się tam czyta. */
+.proza h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--kosc);
+  text-wrap: balance;
+}
+
+.proza h3 {
+  margin: 1.75rem 0 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--kosc);
+}
+
+.proza strong {
+  color: var(--kosc);
+  font-weight: 600;
+}
+
+.proza p {
+  margin: 0 0 1.1rem;
+}
+
+.proza section + section {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.proza section > :last-child {
+  margin-bottom: 0;
+}
+
+.proza a {
+  color: var(--pomarancz);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.proza a:hover {
+  color: var(--kosc);
+}
+
+.proza ul {
+  margin: 0 0 1.1rem;
+  padding-left: 1.4rem;
+  list-style: square;
+}
+
+.proza li {
+  margin-bottom: 0.4rem;
+}
+
+.proza li::marker {
+  color: var(--pomarancz);
+}
+
+.dokRamki {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.dokRamka {
+  margin-bottom: 1.1rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--linia);
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.dokRamki > .dokRamka {
+  margin-bottom: 0;
+}
+
+.dokRamka p {
+  margin: 0 0 0.3rem;
+}
+
+.dokRamka > :last-child {
+  margin-bottom: 0;
+}
+
+.dokTytul {
+  color: var(--kosc);
+  font-weight: 600;
+}
+
+.dokUwaga {
+  composes: dokRamka;
+  border-color: var(--pomarancz);
+}
+
+.dokTabela {
+  width: 100%;
+  margin-bottom: 1.1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.dokTabela th,
+.dokTabela td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--linia);
+  text-align: left;
+  vertical-align: top;
+}
+
+.dokTabela th {
+  font-weight: 600;
+  color: var(--kosc);
+}
+
+.kolumnaProzy {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--wciecie) 0;
+}
+
+.kolumnaProzy > .proza {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--linia);
+}
+
+@media (min-width: 1100px) {
+  .kolumnaProzy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46rem;
+  }
+
+  .kolumnaProzy > .proza {
+    grid-column: 2;
+  }
+}
+
+/* — stopka — */
+.stopka {
+  border-top: 1px solid var(--linia);
+  color: var(--kosc);
+}
+
+.stopkaWnetrze {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4rem var(--wciecie);
+}
+
+.stopkaSiatka {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 1.1fr 1.3fr;
+  gap: 2.5rem 3rem;
+}
+
+.stopkaMarka {
+  margin-bottom: 1rem;
+  font-family: var(--font-sg-display), Impact, sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--pomarancz);
+}
+
+.stopkaTekst {
+  margin: 0 0 1.25rem;
+  color: var(--szary);
+  line-height: 1.6;
+}
+
+.stopkaTytul {
+  margin: 0 0 1rem;
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pomarancz);
+}
+
+.stopkaLinki {
+  display: grid;
+  gap: 0.1rem 1.5rem;
+}
+
+.stopkaLinkiDwie {
+  composes: stopkaLinki;
+  grid-template-columns: 1fr 1fr;
+}
+
+.stopkaLinki a,
+.stopkaDol a {
+  padding: 0.3rem 0;
+  color: var(--szary);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.stopkaLinki a:hover,
+.stopkaDol a:hover,
+.stopkaSpolecznosci a:hover {
+  color: var(--pomarancz);
+}
+
+.stopkaSpolecznosci {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.stopkaSpolecznosci a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  color: var(--kosc);
+}
+
+.newsletter {
+  display: flex;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--linia);
+  border-right: 0;
+  background: var(--czern);
+  color: var(--kosc);
+  font: inherit;
+}
+
+.newsletter input::placeholder {
+  color: #8a837c;
+}
+
+.newsletter button {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  background: var(--pomarancz);
+  color: var(--atrament);
+}
+
+.newsletter button:not(:disabled):hover {
+  background: var(--kosc);
+}
+
+.newsletter button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.newsletterZgoda {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  color: var(--szary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.newsletterZgoda input {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  accent-color: var(--pomarancz);
+}
+
+.newsletterZgoda a {
+  color: var(--kosc);
+  text-decoration: underline;
+}
+
+.stopkaStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.stopkaDol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--linia);
+  color: var(--szary);
+  font-size: 0.9rem;
+}
+
+.stopkaDol p {
+  margin: 0 0 0.35rem;
+}
+
+.stopkaRejestr {
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.stopkaPrawne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+@media (max-width: 1100px) {
+  .stopkaSiatka {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .stopkaSiatka {
+    grid-template-columns: 1fr;
+  }
+
+  .stopkaLinki a,
+  .stopkaPrawne a {
+    padding: 0.55rem 0;
+  }
+}
+
+/* — baner cookies — */
+.cookies {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 9999;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  pointer-events: none;
+}
+
+.cookiesKarta {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid rgba(247, 241, 234, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  color: var(--kosc);
+  font-family: var(--font-sg-tekst), system-ui, sans-serif;
+}
+
+.cookiesKarta p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookiesPrzycisk {
+  composes: przyciskJasny;
+  flex-shrink: 0;
+  padding: 0.8rem 1.3rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .cookiesKarta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 899px) {
+  .naglowekSekcji,
+  .usluga,
+  .pasWnetrze,
+  .moduly,
+  .wyrozniki,
+  .krok,
+  .naglowekDol,
+  .wierszSiatka,
+  .realizacja,
+  .symulacja {
+    grid-template-columns: 1fr;
+  }
+
+  .usluga {
+    grid-template-areas:
+      'etykieta'
+      'tytul'
+      'opis';
+  }
+
+  .naglowekDol .akcje {
+    justify-content: flex-start;
+  }
+
+  .samaTresc {
+    grid-column: 1;
+  }
+
+  .symulacjaWynik {
+    border-left: 0;
+    border-top: 1px solid var(--linia);
+  }
+
+  .krokNumerowany {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .krokNumerowany::before {
+    font-size: 2.2rem;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  .wyrozniki {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pasek {
+    padding: 0 1.25rem;
+  }
+
+  .naglowek .akcje > *,
+  .pasWnetrze .akcje > * {
+    width: 100%;
+  }
+
+  .cennik,
+  .cennik tbody,
+  .cennik tr,
+  .cennik td {
+    display: block;
+  }
+
+  .cennik thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .cennik tr {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--linia);
+  }
+
+  .cennik tr:first-child {
+    border-top: 1px solid var(--linia);
+  }
+
+  .cennik td {
+    padding: 0;
+    border: 0;
+  }
+
+  .cennikCena {
+    margin: 0.4rem 0 0.6rem;
+    white-space: normal;
+  }
+}
+
+@media print {
+  .pasek,
+  .menu,
+  .okruszki {
+    display: none;
+  }
+}

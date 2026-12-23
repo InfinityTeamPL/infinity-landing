@@ -1,23 +1,10 @@
 'use client';
 
-import { Printer } from 'lucide-react';
+import { style } from '@/components/wspolne';
 
 export default function ExportButton() {
-  const handleExport = () => {
-    window.print();
-  };
-
   return (
-    <button
-      type="button"
-      onClick={handleExport}
-      className="dark-scope inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all hover:scale-105"
-      style={{
-        backgroundColor: '#050505',
-        color: 'var(--fg)',
-      }}
-    >
-      <Printer className="w-4 h-4" />
+    <button type="button" onClick={() => window.print()} className={style.przyciskObrys}>
       Pobierz raport PDF
     </button>
   );

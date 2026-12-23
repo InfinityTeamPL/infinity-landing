@@ -45,27 +45,6 @@ function XIcon({ className = '' }: { className?: string }) {
   );
 }
 
-// Strona główna ma jeden, ciemny wygląd: menu, stopka i czat biorą kolory
-// z [data-theme], więc ustawiamy dark na czas pobytu tutaj. Przełącznik motywu
-// jest tu schowany (globals.css). Nie zapisujemy tego w localStorage, więc na
-// pozostałych stronach zostaje motyw, który użytkownik wybrał.
-function useCiemnyMotyw() {
-  useEffect(() => {
-    const html = document.documentElement;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const poprzedni = html.getAttribute('data-theme');
-    const poprzedniKolor = meta?.getAttribute('content') ?? null;
-    html.setAttribute('data-theme', 'dark');
-    meta?.setAttribute('content', '#050505');
-    window.dispatchEvent(new CustomEvent('themechange', { detail: 'dark' }));
-    return () => {
-      if (poprzedni) html.setAttribute('data-theme', poprzedni);
-      if (poprzedniKolor) meta?.setAttribute('content', poprzedniKolor);
-      window.dispatchEvent(new CustomEvent('themechange', { detail: poprzedni }));
-    };
-  }, []);
-}
-
 function Hero({ ograniczony }: { ograniczony: boolean }) {
   return (
     <section className={s.hero} aria-labelledby="hero-g">
@@ -633,7 +612,6 @@ function Pytania() {
 
 export default function StronaGlowna({ fontClass }: { fontClass: string }) {
   const ograniczony = useOgraniczonyRuch();
-  useCiemnyMotyw();
 
   return (
     <div className={`${s.strona} ${fontClass}`} data-strona-glowna="">

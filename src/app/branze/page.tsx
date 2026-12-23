@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, Stethoscope, Users, Bus, Building2, Scale, Store, ChevronDown, ExternalLink, ShoppingCart, UtensilsCrossed, Gavel, KeyRound, Hotel } from 'lucide-react';
-import Footer from '@/components/Footer';
+import {
+  Faq, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Wiersz, WierszeLinkow, Wyrozniki, style,
+} from '@/components/wspolne';
 
 export const metadata: Metadata = {
   title: 'AI dla branż: gdzie agenci sprawdzają się najlepiej',
@@ -20,67 +20,56 @@ export const metadata: Metadata = {
 // Branże z własną stroną
 const WITH_PAGE = [
   {
-    icon: Stethoscope,
     href: '/branze/voicebot-dla-przychodni',
     title: 'Przychodnie i gabinety',
     lead: 'Całodobowa obsługa telefonów. W zależności od dostępu do terminarza agent może zapisać wizytę lub przekazać rejestracji prośbę o kontakt.',
   },
   {
-    icon: Users,
     href: '/branze/ai-w-rekrutacji',
     title: 'Rekrutacja i agencje pracy',
     lead: 'Selekcja CV według Waszych kryteriów, wstępny screening i umawianie rozmów. Decyzje zostają po stronie rekrutera. AI zdejmuje z niego przeklikiwanie i telefony.',
   },
   {
-    icon: Bus,
     href: '/branze/voicebot-dla-transportu',
     title: 'Transport i przewozy',
     lead: 'Infolinia z rozkładami jazdy, statusami kursów i reklamacjami. Nasze demo na publicznych danych rozkładowych regionalnego przewoźnika pokazuje, jak to brzmi.',
   },
   {
-    icon: Store,
     href: '/branze/voicebot-dla-salonow',
     title: 'Salony, warsztaty i usługi',
     lead: 'Recepcja, która odbiera telefon, gdy pracownik ma ręce zajęte klientem. Rezerwuje terminy, przekłada wizyty i przypomina o nich dzień wcześniej.',
   },
   {
-    icon: Building2,
     href: '/branze/ai-dla-administracji',
     title: 'Administracja i urzędy',
     lead: 'Infolinia bez kolejki: statusy spraw, wymagane dokumenty, kierowanie do właściwego wydziału. Dane obywateli zostają na serwerach w Polsce.',
   },
   {
-    icon: ShoppingCart,
     href: '/branze/chatbot-dla-sklepu-internetowego',
     title: 'Sklepy internetowe i e-commerce',
     lead: 'Odpowiedzi na „gdzie jest moja paczka" o drugiej w nocy, zwroty, dostępność wariantów i pytania przed zakupem. Jeden agent na czacie, w Messengerze i na WhatsAppie.',
   },
   {
-    icon: UtensilsCrossed,
     href: '/branze/voicebot-dla-gastronomii',
     title: 'Restauracje i gastronomia',
     lead: 'Telefon dzwoni w piątek o dziewiętnastej, czyli wtedy, gdy nikt nie ma go jak odebrać. Agent przyjmuje rezerwacje, odpowiada o menu i potwierdza terminy.',
   },
   {
-    icon: KeyRound,
     href: '/branze/voicebot-dla-nieruchomosci',
     title: 'Biura nieruchomości',
     lead: 'Telefon o ofercie dzwoni, gdy agent stoi na prezentacji. Bot odpowiada o metrażu i cenie, wstępnie kwalifikuje zainteresowanego i umawia oglądanie.',
   },
   {
-    icon: Gavel,
     href: '/branze/ai-dla-kancelarii',
     title: 'Kancelarie prawne',
     lead: 'Sekretariat odciążony z powtarzalnych pytań i przeszukiwanie własnego archiwum pism z podaniem źródła. Agent nie udziela porad prawnych i nie zastępuje prawnika.',
   },
   {
-    icon: Scale,
     href: '/uslugi/automatyzacja-hr',
     title: 'Kadry, płace i biura rachunkowe',
     lead: 'Agent, który zna Kodeks pracy, cytuje konkretny artykuł i pokazuje źródło. Generuje dokumenty kadrowe i pilnuje terminów ZUS oraz PIT.',
   },
   {
-    icon: Hotel,
     href: '/branze/voicebot-dla-hotelu',
     title: 'Hotele, pensjonaty i agroturystyka',
     lead: 'Po godzinach pracy recepcji agent odpowiada na pytania gości. Jeśli hotelowy system rezerwacji pozwala na zapis, może również potwierdzić pobyt.',
@@ -226,192 +215,75 @@ const jsonLd = {
 
 export default function BranzeHub() {
   return (
-    <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <Podstrona tutaj="Branże" dane={jsonLd}>
+      <NaglowekStrony
+        tytul="AI dla branż"
+        lead="Technologia jest ta sama, ale sensowne zastosowanie wygląda inaczej w przychodni, a inaczej w firmie transportowej. Poniżej branże, w których pracujemy najczęściej, razem z tym, co agent w nich faktycznie robi. I z tym, czego nie zrobi."
+      />
 
-      <header className="max-w-5xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Strona główna
-        </Link>
-        <nav aria-label="breadcrumb" className="text-xs text-white/60">
-          <Link href="/" className="hover:text-white/70">Infinity Tech</Link>
-          <span className="mx-2">/</span>
-          <span className="text-white/70">Branże</span>
-        </nav>
-      </header>
+      <WierszeLinkow
+        maly
+        pozycje={WITH_PAGE.map((b) => ({ href: b.href, tytul: b.title, opis: b.lead }))}
+        dalej="Zobacz szczegóły"
+      />
 
-      <main id="tresc" tabIndex={-1} className="max-w-5xl mx-auto px-6 pb-20">
-        <h1 className="text-3xl md:text-5xl font-bold leading-tight mt-10 mb-5" style={{ letterSpacing: '-0.022em' }}>
-          AI dla branż
-        </h1>
-        <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-12 max-w-3xl">
-          Technologia jest ta sama, ale sensowne zastosowanie wygląda inaczej w przychodni, a inaczej w firmie
-          transportowej. Poniżej branże, w których pracujemy najczęściej, razem z tym, co agent w nich faktycznie robi.
-          I z tym, czego nie zrobi.
+      <Sekcja
+        tytul="Co łączy branże, w których AI faktycznie pomaga"
+        opis="Wdrożenie w przychodni wygląda inaczej niż w firmie transportowej, ale problem pod spodem bywa ten sam. Sprawdzamy zwykle pięć rzeczy. Jeśli widać przynajmniej dwie z nich, jest o czym rozmawiać."
+      >
+        <Wyrozniki pozycje={PATTERNS} />
+      </Sekcja>
+
+      <Sekcja
+        tytul="Czego agent nie zrobi"
+        opis="Najgorsze wdrożenia to te, w których ktoś na starcie obiecał za dużo. Dlatego granice pokazujemy od razu."
+      >
+        <Wyrozniki pozycje={LIMITS} />
+        <p className={style.podSiatka}>
+          Zdarza się, że po konsultacji odradzamy wdrożenie. Przy 20 telefonach w tygodniu sam koszt utrzymania
+          zwracałby się latami.
         </p>
+      </Sekcja>
 
-        <div className="grid md:grid-cols-2 gap-5 mb-12">
-          {WITH_PAGE.map((s) => (
-            <Link
-              key={s.href}
-              href={s.href}
-              className="group rounded-2xl p-7 transition-transform hover:-translate-y-1"
-              style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', boxShadow: 'var(--shadow-card, none)' }}
-            >
-              <s.icon className="w-7 h-7 mb-4" style={{ color: 'var(--accent-text)' }} />
-              <h2 className="text-xl font-bold mb-2" style={{ letterSpacing: '-0.012em' }}>{s.title}</h2>
-              <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--fg-70)' }}>{s.lead}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--accent-text)' }}>
-                Zobacz szczegóły
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          ))}
+      <Sekcja
+        tytul="Co warto mieć przed pierwszą rozmową z nami"
+        opis="Nic z tego nie jest wymagane, konsultacja jest bezpłatna i nikt nie odeśle Was z listą zadań domowych. Ale gdy te cztery rzeczy są pod ręką, zamiast godziny ogólników wychodzi konkretna odpowiedź, czy to się u Was spina."
+      >
+        <Wyrozniki pozycje={PREP} />
+      </Sekcja>
+
+      <Wiersz tytul="Przykłady z naszych dem">
+        <p>
+          Zamiast opisywać, jak to brzmi, wolimy pokazać. Demo głosowe zbudowaliśmy sami, na publicznie dostępnych
+          danych rozkładowych regionalnego przewoźnika. To nasza prezentacja techniczna. Przewoźnik nie jest naszym klientem i
+          nie będziemy tego sugerować. Agent zna 6 przystanków i 276 odjazdów, a przy każdej odpowiedzi podaje
+          źródło, z którego wziął godzinę. To ważniejsze, niż się wydaje: agenta, który pokazuje dane, można
+          sprawdzić. Adres: pks-gryfice-demo.vercel.app.
+        </p>
+        <p>
+          Drugie demo to pięcioro asystentów z różnych branż: Tomek obsługuje transport, Ewa medycynę, Zofia
+          nieruchomości, Ola usługi, a Kuba administrację. Każde ma inny scenariusz rozmowy i inny zakres wiedzy.
+          Dobrze słychać, jak ten sam silnik zmienia charakter w zależności od tego, czym się go nakarmi. Adres:
+          asystenci-glosowi.vercel.app.
+        </p>
+        <div className={style.akcje}>
+          <Przycisk href="https://pks-gryfice-demo.vercel.app" zewnetrzny>
+            Demo głosowe na rozkładach jazdy
+          </Przycisk>
+          <Przycisk href="https://asystenci-glosowi.vercel.app" zewnetrzny wariant="obrys">
+            Pięcioro asystentów branżowych
+          </Przycisk>
         </div>
+      </Wiersz>
 
+      <Faq pytania={FAQ} />
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Co łączy branże, w których AI faktycznie pomaga
-          </h2>
-          <p className="leading-relaxed mb-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Wdrożenie w przychodni wygląda inaczej niż w firmie transportowej, ale problem pod spodem bywa ten sam.
-            Sprawdzamy zwykle pięć rzeczy. Jeśli widać przynajmniej dwie z nich, jest o czym rozmawiać.
-          </p>
-          <div className="space-y-5">
-            {PATTERNS.map((p) => (
-              <div key={p.title} className="pl-4" style={{ borderLeft: '2px solid var(--border-soft)' }}>
-                <h3 className="font-semibold mb-1.5">{p.title}</h3>
-                <p className="text-sm leading-relaxed max-w-3xl" style={{ color: 'var(--fg-70)' }}>{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Czego agent nie zrobi
-          </h2>
-          <p className="leading-relaxed mb-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Najgorsze wdrożenia to te, w których ktoś na starcie obiecał za dużo. Dlatego granice pokazujemy od razu.
-          </p>
-          <div className="space-y-5">
-            {LIMITS.map((l) => (
-              <div key={l.title} className="pl-4" style={{ borderLeft: '2px solid var(--border-soft)' }}>
-                <h3 className="font-semibold mb-1.5">{l.title}</h3>
-                <p className="text-sm leading-relaxed max-w-3xl" style={{ color: 'var(--fg-70)' }}>{l.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="leading-relaxed mt-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Zdarza się, że po konsultacji odradzamy wdrożenie. Przy 20 telefonach w tygodniu sam koszt utrzymania
-            zwracałby się latami.
-          </p>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Co warto mieć przed pierwszą rozmową z nami
-          </h2>
-          <p className="leading-relaxed mb-6 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Nic z tego nie jest wymagane, konsultacja jest bezpłatna i nikt nie odeśle Was z listą zadań domowych.
-            Ale gdy te cztery rzeczy są pod ręką, zamiast godziny ogólników wychodzi konkretna odpowiedź, czy to
-            się u Was spina.
-          </p>
-          <div className="space-y-5">
-            {PREP.map((p) => (
-              <div key={p.title} className="pl-4" style={{ borderLeft: '2px solid var(--border-soft)' }}>
-                <h3 className="font-semibold mb-1.5">{p.title}</h3>
-                <p className="text-sm leading-relaxed max-w-3xl" style={{ color: 'var(--fg-70)' }}>{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Przykłady z naszych dem
-          </h2>
-          <p className="leading-relaxed mb-4 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Zamiast opisywać, jak to brzmi, wolimy pokazać. Demo głosowe zbudowaliśmy sami, na publicznie dostępnych
-            danych rozkładowych regionalnego przewoźnika. To nasza prezentacja techniczna. Przewoźnik nie jest naszym klientem i
-            nie będziemy tego sugerować. Agent zna 6 przystanków i 276 odjazdów, a przy każdej odpowiedzi podaje
-            źródło, z którego wziął godzinę. To ważniejsze, niż się wydaje: agenta, który pokazuje dane, można
-            sprawdzić. Adres: pks-gryfice-demo.vercel.app.
-          </p>
-          <p className="leading-relaxed mb-5 max-w-3xl" style={{ color: 'var(--fg-70)' }}>
-            Drugie demo to pięcioro asystentów z różnych branż: Tomek obsługuje transport, Ewa medycynę, Zofia
-            nieruchomości, Ola usługi, a Kuba administrację. Każde ma inny scenariusz rozmowy i inny zakres wiedzy.
-            Dobrze słychać, jak ten sam silnik zmienia charakter w zależności od tego, czym się go nakarmi. Adres:
-            asystenci-glosowi.vercel.app.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="https://pks-gryfice-demo.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors"
-              style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-            >
-              Demo głosowe na rozkładach jazdy
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="https://asystenci-glosowi.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors"
-              style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-            >
-              Pięcioro asystentów branżowych
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-5" style={{ letterSpacing: '-0.012em' }}>
-            Częste pytania
-          </h2>
-          <div className="space-y-3">
-            {FAQ.map((f) => (
-              <details
-                key={f.question}
-                className="group rounded-2xl overflow-hidden"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-              >
-                <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-medium list-none [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <ChevronDown
-                    className="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180"
-                    style={{ color: 'var(--accent-text)' }}
-                  />
-                </summary>
-                <p className="px-5 pb-5 text-sm leading-relaxed" style={{ color: 'var(--fg-70)' }}>{f.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className="rounded-2xl p-7" style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-          <h2 className="text-xl font-bold mb-3">Nie ma tu Twojej branży?</h2>
-          <p className="leading-relaxed mb-5" style={{ color: 'var(--fg-70)' }}>
-            To nie problem, wzorce się powtarzają. Jeśli w firmie ktoś odbiera te same telefony albo przepisuje dane
-            między systemami, jest co automatyzować. Opowiedz nam o swoim procesie, a powiemy, czy to ma sens.
-          </p>
-          <Link
-            href="/#kontakt"
-            className="px-6 py-3 rounded-full font-semibold inline-flex items-center gap-2 bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
-            style={{ color: '#fff' }}
-          >
-            Umów bezpłatną konsultację
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+      <PasKontaktu
+        tytul="Nie ma tu Twojej branży?"
+        opis="To nie problem, wzorce się powtarzają. Jeśli w firmie ktoś odbiera te same telefony albo przepisuje dane między systemami, jest co automatyzować. Opowiedz nam o swoim procesie, a powiemy, czy to ma sens."
+      >
+        <Przycisk href="/#kontakt" wariant="ciemny">Umów bezpłatną konsultację</Przycisk>
+      </PasKontaktu>
+    </Podstrona>
   );
 }

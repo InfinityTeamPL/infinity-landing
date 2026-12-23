@@ -1,5 +1,3 @@
-@import '../components/GlareHover.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,21 +6,34 @@
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ===== THEME TOKENS =====
-   --ink-rgb steruje całą drabinką tekstów/overlayów (biały w dark, granat w light).
-   Klasa .dark-scope przywraca ciemny kontekst (hero na wideo, terminal, kafle brandowe). */
+   --ink-rgb steruje całą drabinką tekstów/overlayów (kość).
+   Serwis ma jeden, ciemny motyw, taki sam na stronie głównej i podstronach. */
 :root {
   color-scheme: dark;
+
+  /* Paleta marki: strona główna i podstrony (src/components/wspolne).
+     Kontrasty na czerni #050505: kość 18:1, tekst ciągły 12:1, szarość 8:1,
+     pomarańcz 7,6:1. Gradient czerwień → pomarańcz tylko w hero strony głównej
+     i w jednym pasie na stronę, zawsze z atramentem (≥ 5,2:1); biały tekst na
+     pomarańczu nie przechodzi 4,5:1. */
+  --czern: #050505;
+  --panel: #0d0b0a;
+  --kosc: #f7f1ea;
+  --tekst: rgba(247, 241, 234, 0.82);
+  --szary: #a8a29c;
+  --czerwien: #fd2601;
+  --pomarancz: #f37e1c;
+  --atrament: #140500;
+  --linia: rgba(247, 241, 234, 0.14);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --wciecie: clamp(1.25rem, 4vw, 3rem);
+
   --foreground-rgb: 20, 5, 0;
   --background-rgb: 5, 5, 5;
   --ink-rgb: 247, 241, 234;           /* kość #F7F1EA, jak na stronie głównej */
   --bg-page: #050505;
 
   /* DRABINKA PRZEZROCZYSTOŚCI TEKSTU.
-     Trzyma się w osobnych zmiennych, bo ta sama alfa daje w obu motywach
-     zupełnie inny kontrast: jasny tekst na ciemnym tle blaknie wolniej niż
-     ciemny na jasnym. Przy 50% mamy 5,31:1 w ciemnym i tylko 3,21:1 w jasnym,
-     czyli poniżej progu 4,5:1 z WCAG 1.4.3. Dlatego motyw jasny nadpisuje
-     poniższe wartości własnymi, a .dark-scope przywraca te ciemne.
      Wartości dotyczą wyłącznie tekstu — tła i obramowania mają własne, stałe. */
   --a-90: 0.9;
   --a-85: 0.85;
@@ -60,53 +71,10 @@
   --scrollbar-track: #0D0B0A;
 }
 
-/* Motyw jasny w palecie strony głównej: tło kości, tekst atramentowy,
-   ciepłe białe karty, akcent przyciemniony do czytelności na jasnym tle.
-   Domyślny jest motyw ciemny (jak strona główna). */
-:root[data-theme='light'] {
-  color-scheme: light;
-  --ink-rgb: 20, 5, 0;                /* atrament #140500 */
-  --bg-page: #F7F1EA;
-
-  /* Własna drabinka alfy — patrz komentarz przy :root.
-     Stopnie od 50 w górę muszą przechodzić próg 4,5:1 na tle #F7F1EA,
-     a to zaczyna się dopiero przy alfie ~0,62. Cała skala jest więc
-     przesunięta w górę, żeby zachować kolejność stopni. Zmierzone
-     kontrasty: 50 → 4,6:1, 55 → 5,0:1, 60 → 5,4:1, 70 → 6,8:1.
-     Stopnie 20–40 zostają poniżej progu, bo służą do rzeczy
-     dekoracyjnych; tekst treściowy nigdy nie powinien ich używać. */
-  --a-90: 0.94;
-  --a-85: 0.90;
-  --a-80: 0.85;
-  --a-70: 0.78;
-  --a-65: 0.73;
-  --a-60: 0.69;
-  --a-55: 0.655;
-  --a-50: 0.62;
-  --a-40: 0.55;
-  --a-35: 0.50;
-  --a-30: 0.45;
-  --a-20: 0.32;
-  --accent-text-rgb: 169, 58, 0;      /* #A93A00 na kości: 5,69:1 */
-  --surface-1: #FFFBF6;
-  --surface-2: #FFFBF6;
-  --surface-3: rgba(255, 251, 246, 0.92);
-  --surface-tile: #FFFBF6;
-  --card-gradient: linear-gradient(180deg, #FFFBF6 0%, #FBF5EE 100%);
-  --border-soft: rgba(20, 5, 0, 0.1);
-  --scrollbar-track: #EDE4D8;
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.05), 0 20px 44px rgba(0, 0, 0, 0.10);
-  --fog-opacity: 0.35;                 /* mgły hero wyciszone w light */
-}
-
 .dark-scope {
   --ink-rgb: 247, 241, 234;
   --accent-text-rgb: 243, 126, 28;
 
-  /* Ciemna wyspa na jasnej stronie wraca do skali ciemnej. Bez tego
-     odziedziczyłaby przesuniętą drabinkę motywu jasnego i biały tekst
-     zrobiłby się na tych kafelkach niepotrzebnie kontrastowy. */
   --a-90: 0.9;
   --a-85: 0.85;
   --a-80: 0.8;
@@ -780,6 +748,16 @@ section {
   .print\:hidden {
     display: none !important;
   }
+  /* Raport z kalkulatora drukuje się ciemnym tekstem na bieli */
+  :root {
+    --czern: #ffffff;
+    --panel: #ffffff;
+    --kosc: #140500;
+    --tekst: #2b2522;
+    --szary: #57504a;
+    --linia: #c9c2bb;
+    --pomarancz: #a34700;
+  }
   body {
     background: white !important;
     color: black !important;
@@ -790,13 +768,14 @@ section {
   }
   #kalkulator-results * {
     break-inside: avoid;
+    print-color-adjust: exact;
   }
 }
 
 /* =========================================================
    THEME REMAPS — utility klasy *-white/* przechodzą na drabinkę
-   --ink-rgb, dzięki czemu działają w dark i light. Elementy, które
-   mają zostać ciemne w obu motywach, dostają klasę .dark-scope.
+   --ink-rgb (kość zamiast czystej bieli). Używają ich jeszcze strony
+   Akademii; podstrony na wspólnych komponentach ich nie potrzebują.
    ========================================================= */
 [data-theme] .text-white { color: rgb(var(--ink-rgb)); }
 [data-theme] .text-white\/90 { color: rgba(var(--ink-rgb), var(--a-90)); }
@@ -827,39 +806,16 @@ section {
 [data-theme] .border-white\/30 { border-color: rgba(var(--ink-rgb), 0.3); }
 [data-theme] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(var(--ink-rgb), 0.05); }
 /* Tekst zastępczy w polach też jest tekstem i podlega progowi kontrastu.
-   Stopień 30 jest w tej drabince dekoracyjny (2,4:1 w ciemnym, 2,8:1
-   w jasnym), więc mimo nazwy klasy renderujemy go na stopniu 55. */
+   Stopień 30 jest w tej drabince dekoracyjny (2,4:1), więc mimo nazwy klasy renderujemy go na stopniu 55. */
 [data-theme] .placeholder\:text-white\/30::placeholder { color: rgba(var(--ink-rgb), var(--a-55)); }
 
-/* Akcentowy tekst — #F37E1C czytelny w dark, przyciemniany w light */
-[data-theme] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
-/* #F37E1C to kolor wypełnień (przyciski, ramki), nie tekstu. Jako tekst
-   działa na jasnym tle (7,15:1), ale na ciemnym daje 2,33:1. Przepinamy go
-   na token akcentu, który w każdym motywie jest po właściwej stronie. */
+/* Pomarańcz jako tekst idzie na token akcentu. */
 [data-theme] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
 /* To samo dotyczy jaśniejszego wariantu marki: jako tekst na ciemnej
    powierzchni daje 3,94:1, więc też idzie na token akcentu. */
 [data-theme] .text-\[\#FD2601\] { color: rgb(var(--accent-text-rgb)); }
-/* 0,7 nie wystarcza w żadnym motywie dla drobnego tekstu: 3,62:1 na jasnym
-   i 3,97:1 na ciemnym, a tak złożone są numery KRS, NIP i REGON w stopce.
-   Przy 0,85 wychodzi odpowiednio 5,01:1 i 5,31:1. */
+/* 0,7 to za mało dla drobnego tekstu (3,97:1); 0,85 daje 5,31:1. */
 [data-theme] .text-\[\#F37E1C\]\/70 { color: rgba(var(--accent-text-rgb), 0.85); }
-[data-theme='light'] .text-\[\#F7F1EA\] { color: rgb(var(--accent-text-rgb)); }
-[data-theme='light'] .text-slate-300 { color: rgba(var(--ink-rgb), 0.75); }
-[data-theme='light'] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
-
-/* Metryka kategorii w kalkulatorze. Kolor kategorii bywa nieczytelny jako
-   tekst — raz na jasnym tle, raz na ciemnym — więc komponent podaje oba
-   warianty jako zmienne inline (src/lib/kontrast.ts), a tutaj wybieramy.
-   Wariant jasny jest domyślny, żeby kolor istniał również w tej krótkiej
-   chwili, zanim skrypt inicjalizujący ustawi data-theme. */
-.metryka-kategorii { color: var(--kat-jasny); }
-[data-theme='dark'] .metryka-kategorii { color: var(--kat-ciemny); }
-.dark-scope .metryka-kategorii { color: var(--kat-ciemny); }
-
-/* Ciemne granatowe tło stron statycznych przechodzi na tło strony */
-[data-theme='light'] .bg-\[\#050505\] { background-color: var(--bg-page); }
-[data-theme='light'] .bg-\[\#050505\]\/60 { background-color: rgba(243, 246, 252, 0.6); }
 
 /* Elementy na pełnych pomarańczowych tłach mają ciemny (atramentowy) tekst:
    biały na #F37E1C daje tylko 2,6:1. Atrament: 7,43:1 na pomarańczu, 5,3:1 na czerwieni. */
@@ -868,175 +824,6 @@ section {
   --a-90: 1; --a-85: 1; --a-80: 1; --a-70: 1; --a-65: 1; --a-60: 1; --a-55: 1; --a-50: 1;
   --accent-text-rgb: 20, 5, 0;
   color: #140500;
-}
-
-/* Przełącznik motywu — wyśrodkowany w pasku nawigacji */
-.theme-toggle {
-  position: fixed;
-  top: 1.9em;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 40;
-  width: 42px;
-  height: 42px;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(var(--ink-rgb), 0.08);
-  border: 1px solid rgba(var(--ink-rgb), 0.18);
-  color: rgb(var(--ink-rgb));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.25s ease, opacity 0.25s ease;
-}
-.theme-toggle:hover {
-  background: rgba(var(--ink-rgb), 0.16);
-  transform: translateX(-50%) scale(1.06);
-}
-
-/* Strona główna ma jeden, ciemny wygląd, więc przełącznika tam nie ma */
-body:has([data-strona-glowna]) .theme-toggle {
-  display: none;
-}
-
-/* Chowanie przy scrollu w dół — jak pasek nawigacji */
-.theme-toggle--hidden {
-  transform: translateX(-50%) translateY(-200%);
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* =========================================================
-   THEME: light overrides klas komponentowych
-   (dark pozostaje 1:1 jak dotychczas — poniżej wyłącznie
-   jasne odpowiedniki ciemnych teł/glow/cieni)
-   ========================================================= */
-
-/* Bento cards — płaska biel, hairline, miękki cień; bez kolorowego glow */
-[data-theme='light'] .bento-card {
-  background: #ffffff;
-  border-color: var(--border-soft);
-  box-shadow: var(--shadow-card);
-}
-
-[data-theme='light'] .bento-card:hover {
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: var(--shadow-card-hover);
-}
-
-[data-theme='light'] .bento-card::after {
-  background: radial-gradient(
-    var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-    rgba(243, 126, 28, calc(var(--glow-intensity) * 0.12)) 0%,
-    transparent 55%
-  );
-}
-
-/* Tech tiles — białe kafle, hairline, neutralny cień */
-[data-theme='light'] .tech-tile {
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-card);
-}
-[data-theme='light'] .tech-tile:hover {
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Raycast-style cards — neutralne cienie zamiast kolorowych glow */
-[data-theme='light'] .rc-card {
-  box-shadow: var(--shadow-card);
-}
-[data-theme='light'] .rc-card:hover {
-  box-shadow: var(--shadow-card-hover);
-}
-
-[data-theme='light'] .rc-card::before {
-  opacity: 0.08;
-}
-
-[data-theme='light'] .rc-card:hover::before {
-  opacity: 0.18;
-}
-
-/* Stat number — pełny granat, bez gradientowej łuny */
-[data-theme='light'] .rc-num {
-  background: linear-gradient(180deg, #140500, #F37E1C) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-}
-
-/* =========================================================
-   APPLE CLEAR — typografia i przyciski (tylko light)
-   ========================================================= */
-[data-theme='light'] h1,
-[data-theme='light'] h2 {
-  letter-spacing: -0.022em;
-}
-[data-theme='light'] h3 {
-  letter-spacing: -0.012em;
-}
-
-/* Pigułkowe przyciski akcentowe — czysty granat, bez ziarna i glow */
-[data-theme='light'] .btn-grain {
-  background-image: none !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  border-color: transparent !important;
-}
-[data-theme='light'] .btn-grain:hover {
-  box-shadow: 0 4px 14px rgba(243, 126, 28, 0.32);
-}
-
-/* Sekcje w light oddychają — subtelnie większe światło między blokami */
-[data-theme='light'] .liquid-glass,
-[data-theme='light'] .liquid-glass-strong {
-  background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(22px) saturate(1.6);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-/* FAQ — biały pasek z hairline zamiast gwiezdnej ramki */
-[data-theme='light'] .inner-content {
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-card);
-}
-
-/* Hero jest w pełni theme-aware (wideo z kulą usunięte 2026-07-25 —
-   pierwszym wrażeniem jest AgentDemoCard, „agent w akcji").
-   Tagline: jasnoniebieski w dark, ciemniejszy akcent w light. */
-[data-theme='light'] .text-\[\#F37E1C\] { color: rgb(var(--accent-text-rgb)); }
-
-/* =========================================================
-   Tło "siatka Vercel" — OBA motywy (WebGL usunięty 2026-07-25):
-   statyczna kratka z włoskowatych linii + spotlight podążający
-   za scrollem (--spot-y ustawia Background3D). Kolory z tokenów:
-   dark = białe linie na granacie, light = grafitowe na #F7F1EA.
-   ========================================================= */
-.bg-grid-light {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 62% 46% at 50% var(--spot-y, 30%), rgba(var(--accent-text-rgb), 0.05), transparent 70%),
-    linear-gradient(to right, rgba(var(--ink-rgb), 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(var(--ink-rgb), 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 44px 44px, 44px 44px;
-  /* siatka mięknie przy krawędziach ekranu */
-  -webkit-mask-image: radial-gradient(ellipse 130% 95% at 50% 45%, black 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 130% 95% at 50% 45%, black 55%, transparent 100%);
-}
-
-/* Logo w nagłówku podstron — białe tylko w ciemnym motywie.
-   Wcześniej zaszyte 'brightness-0 invert' czyniło je niewidocznym na jasnym tle. */
-.site-logo {
-  filter: none;
-}
-[data-theme='dark'] .site-logo {
-  filter: brightness(0) invert(1);
 }
 
 /* =========================================================
@@ -1051,7 +838,7 @@ body {
   font-family: var(--font-sg-tekst), system-ui, sans-serif;
 }
 
-:not([data-strona-glowna]) > main h1 {
+:not([data-strona-glowna], [data-podstrona]) > main h1 {
   font-family: var(--font-sg-display), Impact, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
@@ -1061,7 +848,7 @@ body {
   text-wrap: balance;
 }
 
-:not([data-strona-glowna]) > main h2:not(article h2) {
+:not([data-strona-glowna], [data-podstrona]) > main h2:not(article h2) {
   font-family: var(--font-sg-display), Impact, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
@@ -1070,14 +857,14 @@ body {
   letter-spacing: 0 !important;
 }
 
-:not([data-strona-glowna]) > main article h2 {
+:not([data-strona-glowna], [data-podstrona]) > main article h2 {
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 
 /* Etykiety i drobne dane monospace, jak na stronie głównej */
-:not([data-strona-glowna]) > main code,
-:not([data-strona-glowna]) > main kbd {
+:not([data-strona-glowna], [data-podstrona]) > main code,
+:not([data-strona-glowna], [data-podstrona]) > main kbd {
   font-family: var(--font-sg-mono), ui-monospace, monospace;
 }
 
@@ -1088,66 +875,12 @@ body {
 }
 
 /* Tekst pomocniczy (dawny jasnoniebieski #7B9BDB poza linkami) jest teraz
-   szary jak na stronie głównej. Przez drabinkę alfy działa w obu motywach:
-   0,65 daje ok. 7,6:1 na czerni i 6,3:1 na kości. */
+   szary jak na stronie głównej. 0,65 daje ok. 7,6:1 na czerni. */
 [data-theme] .text-\[\#A8A29C\] { color: rgba(var(--ink-rgb), var(--a-65)); }
 [data-theme] .text-\[\#A8A29C\]\/70 { color: rgba(var(--ink-rgb), var(--a-60)); }
 
 /* Nagłówki kart (h2 w zaokrąglonych kafelkach) mniejsze niż nagłówki sekcji */
-:not([data-strona-glowna]) > main [class*="rounded"] h2:not(article h2) {
+:not([data-strona-glowna], [data-podstrona]) > main [class*="rounded"] h2:not(article h2) {
   font-size: clamp(1.45rem, 2.3vw, 1.9rem);
   line-height: 1.08;
-}
-
-/* Pasek marki na podstronach (PasekMarki.tsx) */
-.pasek-marki {
-  position: relative;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.4rem clamp(1.25rem, 4vw, 3rem) 0.6rem;
-}
-.pasek-marki__logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: rgb(var(--ink-rgb));
-  text-decoration: none;
-}
-.pasek-marki__znak {
-  width: 30px;
-  height: 28px;
-  background: currentColor;
-  -webkit-mask: url(/znak.png) center / contain no-repeat;
-  mask: url(/znak.png) center / contain no-repeat;
-}
-.pasek-marki__napis {
-  font-family: var(--font-sg-display), Impact, sans-serif;
-  font-size: 1.35rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1;
-}
-.pasek-marki__cta {
-  padding: 0.65rem 1.2rem;
-  border-radius: 9999px;
-  background: var(--accent);
-  color: var(--on-accent, #140500);
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
-}
-.pasek-marki__cta:hover { background: var(--accent-strong); }
-.pasek-marki__cta:active { transform: scale(0.97); }
-[data-theme='light'] .pasek-marki__cta { --on-accent: #140500; }
-@media (max-width: 520px) {
-  .pasek-marki__cta { padding: 0.55rem 0.9rem; font-size: 0.8rem; }
-  .pasek-marki__napis { font-size: 1.1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pasek-marki__cta { transition: none; }
 }

@@ -1,20 +1,19 @@
 import Link from 'next/link';
-import { ArrowRight, Building2, CheckCircle2, ExternalLink, Mic, Server, Sprout } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import Footer from '@/components/Footer';
+import {
+  NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Wiersz, ZobaczTakze, style,
+} from '@/components/wspolne';
 
 /* =========================================================
    /case-studies — „Realizacje": prawdziwe wdrożenia i produkty.
    Trzy z publicznymi demami (demo transportowe, Superkadrowa, ClawLabs),
    jedno wdrożenie pod NDA. Server component, zero zdjęć stockowych,
-   zero zmyślonych metryk. Style w 100% na tokenach motywu (light + dark).
+   zero zmyślonych metryk.
    ========================================================= */
 
 const BASE = 'https://www.infinityteam.io';
 
 type Realizacja = {
   id: string;
-  icon: LucideIcon;
   sector: string;
   client: string;
   badge: string;
@@ -29,7 +28,6 @@ type Realizacja = {
 const REALIZACJE: Realizacja[] = [
   {
     id: 'pks-gryfice',
-    icon: Mic,
     sector: 'Transport autobusowy',
     client: 'Nasze własne demo. Przewoźnik nie jest naszym klientem',
     badge: 'Nasze demo',
@@ -45,7 +43,6 @@ const REALIZACJE: Realizacja[] = [
   },
   {
     id: 'superkadrowa-janina',
-    icon: Building2,
     sector: 'Kadry i płace',
     client: 'Superkadrowa: produkt własny na naszej platformie ClawLabs',
     badge: 'Na produkcji',
@@ -61,7 +58,6 @@ const REALIZACJE: Realizacja[] = [
   },
   {
     id: 'gospodarstwo-rolne',
-    icon: Sprout,
     sector: 'Rolnictwo',
     client: 'Klient: Gospodarstwo rolne (wdrożenie pod NDA)',
     badge: 'Na produkcji',
@@ -77,7 +73,6 @@ const REALIZACJE: Realizacja[] = [
   },
   {
     id: 'clawlabs',
-    icon: Server,
     sector: 'SaaS, hosting agentów AI',
     client: 'ClawLabs: produkt własny Infinity Tech Group sp. z o.o.',
     badge: 'Na produkcji',
@@ -131,215 +126,98 @@ const jsonLd = {
 
 export default function CaseStudiesPage() {
   return (
-    <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <Podstrona tutaj="Realizacje" dane={jsonLd}>
+      <NaglowekStrony
+        dlugi
+        tytul="Realizacje: wdrożenia agentów AI i nasze własne dema"
+        lead="Cztery projekty i jedno zastrzeżenie na start. Dwa z nich to nasze własne produkty (Superkadrowa i platforma ClawLabs), jeden to wdrożenie u klienta pod NDA, a asystent z rozkładami przewoźnika jest naszym demo, nie zleceniem. Przewoźnik nie jest naszym klientem i nie chcemy, żeby ktokolwiek wyczytał tu coś innego. Trzy z czterech możesz kliknąć i sprawdzić sam. Nie znajdziesz tu wymyślonych procentów ani logotypów firm, z którymi nigdy nie pracowaliśmy."
+      >
+        <Przycisk href="/#kontakt">Umów bezpłatną konsultację</Przycisk>
+        <Przycisk href="/cennik" wariant="obrys">Sprawdź cennik wdrożeń</Przycisk>
+      </NaglowekStrony>
 
-      {/* Top bar */}
-      <header className="max-w-4xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors">
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Strona główna
-        </Link>
-        <nav aria-label="breadcrumb" className="text-xs text-white/60">
-          <Link href="/" className="hover:text-white/70">Infinity Tech</Link>
-          <span className="mx-2">/</span>
-          <span className="text-white/70">Realizacje</span>
-        </nav>
-      </header>
+      <div className={style.wiersz}>
+        {REALIZACJE.map((r) => (
+          <article key={r.id} id={r.id} className={style.realizacja}>
+            <div>
+              <div className={style.realizacjaMeta}>
+                <span className={style.mono}>{r.sector}</span>
+                <span className={style.plakietka}>{r.badge}</span>
+              </div>
+              <h2 className={style.h2Wiersz}>{r.title}</h2>
+              <p className={style.modulOpis}>{r.client}</p>
+            </div>
+            <div>
+              <div className={style.realizacjaCzesc}>
+                <h3 className={style.h3}>Problem</h3>
+                <p>{r.problem}</p>
+              </div>
+              <div className={style.realizacjaCzesc}>
+                <h3 className={style.h3}>Co zbudowaliśmy</h3>
+                <p>{r.solution}</p>
+              </div>
+              <div className={style.realizacjaCzesc}>
+                <h3 className={style.h3}>Efekt</h3>
+                <p>{r.result}</p>
+              </div>
+              <div className={`${style.akcje} ${style.realizacjaCzesc}`}>
+                {r.demo && (
+                  <Przycisk href={r.demo.href} zewnetrzny>
+                    {r.demo.label}
+                  </Przycisk>
+                )}
+                <Link href={r.related.href} className={style.odnosnik}>
+                  {r.related.label}
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
 
-      <main id="tresc" tabIndex={-1} className="max-w-4xl mx-auto px-6 pb-20">
-        <h1 className="text-3xl md:text-5xl font-bold leading-tight mt-10 mb-6" style={{ letterSpacing: '-0.022em' }}>
-          Realizacje: wdrożenia agentów AI i nasze własne dema
-        </h1>
-        <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-3xl">
-          Cztery projekty i jedno zastrzeżenie na start. Dwa z nich to nasze własne produkty
-          (Superkadrowa i platforma ClawLabs), jeden to wdrożenie u klienta pod NDA, a asystent
-          z rozkładami przewoźnika jest naszym demo, nie zleceniem. Przewoźnik nie jest naszym
-          klientem i nie chcemy, żeby ktokolwiek wyczytał tu coś innego. Trzy z czterech możesz
-          kliknąć i sprawdzić sam. Nie znajdziesz tu wymyślonych procentów ani logotypów firm,
-          z którymi nigdy nie pracowaliśmy.
+      <Wiersz tytul="Dema publiczne i NDA">
+        <p>
+          Część naszych projektów ma publiczne dema, więc nie musisz wierzyć nam na słowo:
+          linkujemy wprost i możesz je przeklikać, jak asystenta na rozkładach jazdy,
+          Superkadrową czy platformę ClawLabs. Udostępniamy też demo pięciu branżowych
+          asystentów głosowych (transport, medycyna, nieruchomości, usługi i rezerwacje,
+          administracja):{' '}
+          <a
+            href="https://asystenci-glosowi.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={style.odnosnik}
+          >
+            porozmawiaj z nimi na żywo
+          </a>
+          .
         </p>
+        <p>
+          Demo to nie to samo co wdrożenie i mieszanie tych dwóch rzeczy jest w tej branży
+          plagą. Nasze dema pokazują technologię na wąskim, wybranym przez nas zakresie:
+          czyste dane, jeden temat, żadnych integracji z systemami, których nie kontrolujemy.
+          W prawdziwym wdrożeniu dochodzi cała reszta, czyli bałagan w bazie wiedzy, stare
+          systemy bez API, wyjątki, o których nikt nie pamiętał, i pytania klientów, na które
+          nie da się odpowiedzieć jednym zdaniem. Dlatego demo robi się w kilka dni, a wdrożenie
+          w kilka tygodni.
+        </p>
+        <p>
+          Pozostałe wdrożenia realizujemy pod NDA. Wtedy opisujemy branżę, zakres prac i użyte
+          technologie, bez nazwy firmy. Nie publikujemy zmyślonych statystyk. Jeśli nie potrafimy
+          czegoś rzetelnie policzyć, opisujemy efekt słowami, tak jak wygląda w praktyce. Wolimy
+          to od tabelki z liczbą 47%, której nikt nie umie wyjaśnić. Szczegóły konkretnych
+          wdrożeń omawiamy na bezpłatnej rozmowie.
+        </p>
+      </Wiersz>
 
-        <div className="flex flex-wrap gap-4 mb-14">
-          <Link
-            href="/#kontakt"
-            className="px-7 py-3.5 rounded-full font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
-            style={{ color: '#fff' }}
-          >
-            Umów bezpłatną konsultację
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/cennik"
-            className="px-7 py-3.5 rounded-full font-semibold inline-flex items-center gap-2 transition-colors"
-            style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-          >
-            Sprawdź cennik wdrożeń
-          </Link>
-        </div>
+      <ZobaczTakze linki={RELATED_LINKS} />
 
-        {/* Realizacje */}
-        <div className="space-y-8 mb-14">
-          {REALIZACJE.map((r) => {
-            const Icon = r.icon;
-            return (
-              <article
-                key={r.id}
-                id={r.id}
-                className="rounded-3xl p-6 md:p-8 scroll-mt-8"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', boxShadow: 'var(--shadow-card, none)' }}
-              >
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: 'rgba(243, 126, 28, 0.12)', color: 'var(--accent-text)' }}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="text-sm font-medium" style={{ color: 'var(--accent-text)' }}>
-                    {r.sector}
-                  </span>
-                  <span
-                    className="ml-auto inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full"
-                    style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    {r.badge}
-                  </span>
-                </div>
-
-                <h2 className="text-xl md:text-2xl font-bold mb-1.5" style={{ letterSpacing: '-0.012em' }}>
-                  {r.title}
-                </h2>
-                <p className="text-sm text-white/50 mb-6">{r.client}</p>
-
-                <div className="space-y-5">
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">Problem</h3>
-                    <p className="text-white/70 leading-relaxed">{r.problem}</p>
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">Co zbudowaliśmy</h3>
-                    <p className="text-white/70 leading-relaxed">{r.solution}</p>
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-1.5">Efekt</h3>
-                    <p className="text-white/70 leading-relaxed">{r.result}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
-                  {r.demo && (
-                    <a
-                      href={r.demo.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
-                      style={{ color: '#fff' }}
-                    >
-                      {r.demo.label}
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
-                  <Link
-                    href={r.related.href}
-                    className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-white"
-                    style={{ color: 'var(--accent-text)' }}
-                  >
-                    {r.related.label}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Dema publiczne i NDA */}
-        <section className="mb-14">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-            Dema publiczne i NDA
-          </h2>
-          <p className="text-white/70 leading-relaxed mb-4">
-            Część naszych projektów ma publiczne dema, więc nie musisz wierzyć nam na słowo:
-            linkujemy wprost i możesz je przeklikać, jak asystenta na rozkładach jazdy,
-            Superkadrową czy platformę ClawLabs. Udostępniamy też demo pięciu branżowych
-            asystentów głosowych (transport, medycyna, nieruchomości, usługi i rezerwacje,
-            administracja):{' '}
-            <a
-              href="https://asystenci-glosowi.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium underline underline-offset-4 transition-colors hover:text-white"
-              style={{ color: 'var(--accent-text)' }}
-            >
-              porozmawiaj z nimi na żywo
-            </a>
-            .
-          </p>
-          <p className="text-white/70 leading-relaxed mb-4">
-            Demo to nie to samo co wdrożenie i mieszanie tych dwóch rzeczy jest w tej branży
-            plagą. Nasze dema pokazują technologię na wąskim, wybranym przez nas zakresie:
-            czyste dane, jeden temat, żadnych integracji z systemami, których nie kontrolujemy.
-            W prawdziwym wdrożeniu dochodzi cała reszta, czyli bałagan w bazie wiedzy, stare
-            systemy bez API, wyjątki, o których nikt nie pamiętał, i pytania klientów, na które
-            nie da się odpowiedzieć jednym zdaniem. Dlatego demo robi się w kilka dni, a wdrożenie
-            w kilka tygodni.
-          </p>
-          <p className="text-white/70 leading-relaxed">
-            Pozostałe wdrożenia realizujemy pod NDA. Wtedy opisujemy branżę, zakres prac i użyte
-            technologie, bez nazwy firmy. Nie publikujemy zmyślonych statystyk. Jeśli nie potrafimy
-            czegoś rzetelnie policzyć, opisujemy efekt słowami, tak jak wygląda w praktyce. Wolimy
-            to od tabelki z liczbą 47%, której nikt nie umie wyjaśnić. Szczegóły konkretnych
-            wdrożeń omawiamy na bezpłatnej rozmowie.
-          </p>
-        </section>
-
-        {/* Powiązane strony */}
-        <section className="mb-14">
-          <h2 className="text-xl font-bold mb-4">Zobacz także</h2>
-          <div className="flex flex-wrap gap-3">
-            {RELATED_LINKS.map((r) => (
-              <Link
-                key={r.href}
-                href={r.href}
-                className="px-4 py-2 rounded-full text-sm transition-colors hover:text-white"
-                style={{ color: 'var(--accent-text)', border: '1px solid var(--border-soft)' }}
-              >
-                {r.label}
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section
-          className="rounded-3xl p-8 md:p-12 text-center"
-          style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', boxShadow: 'var(--shadow-card, none)' }}
-        >
-          <h2 className="text-2xl md:text-3xl font-bold mb-3" style={{ letterSpacing: '-0.012em' }}>
-            Masz podobny problem w swojej firmie?
-          </h2>
-          <p className="text-white/60 mb-7 max-w-xl mx-auto">
-            Opowiedz nam, co zabiera Twojemu zespołowi najwięcej czasu. Pierwsza konsultacja jest
-            bezpłatna, a wdrożenia zaczynają się od 5 000 zł netto. Jeśli po rozmowie uznamy, że
-            u Ciebie to się nie zwróci, powiemy to wprost i nie wystawimy za to faktury.
-          </p>
-          <Link
-            href="/#kontakt"
-            className="px-8 py-4 rounded-full font-semibold text-white bg-[#F37E1C] hover:bg-[#FD2601] transition-colors inline-flex items-center gap-2"
-            style={{ color: '#fff' }}
-          >
-            Porozmawiajmy o Twojej firmie
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+      <PasKontaktu
+        tytul="Masz podobny problem w swojej firmie?"
+        opis="Opowiedz nam, co zabiera Twojemu zespołowi najwięcej czasu. Pierwsza konsultacja jest bezpłatna, a wdrożenia zaczynają się od 5 000 zł netto. Jeśli po rozmowie uznamy, że u Ciebie to się nie zwróci, powiemy to wprost i nie wystawimy za to faktury."
+      >
+        <Przycisk href="/#kontakt" wariant="ciemny">Porozmawiajmy o Twojej firmie</Przycisk>
+      </PasKontaktu>
+    </Podstrona>
   );
 }
