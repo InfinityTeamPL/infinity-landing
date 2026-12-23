@@ -192,7 +192,7 @@ const content: SeoLandingContent = {
     { label: 'Voicebot dla restauracji', href: '/branze/voicebot-dla-gastronomii' },
     { label: 'Voicebot dla biur nieruchomości', href: '/branze/voicebot-dla-nieruchomosci' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
-    { label: 'Bezpłatny kurs o voicebotach', href: '/akademia' },
+    { label: 'Bezpłatny kurs o voicebotach', href: '/akademia#podstawy' },
     { label: 'Ile kosztuje voicebot', href: '/blog/ile-kosztuje-voicebot' },
     { label: 'Voicebot a IVR', href: '/blog/voicebot-a-ivr' },
   ],
