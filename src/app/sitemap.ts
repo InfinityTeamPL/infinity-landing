@@ -48,10 +48,10 @@ const ENTRIES: Entry[] = [
   { path: '/case-studies', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
 
   // Treści
-  { path: '/akademia', lastModified: '2026-07-27', changeFrequency: 'weekly', priority: 0.85 },
+  { path: '/akademia', lastModified: '2026-12-23', changeFrequency: 'weekly', priority: 0.85 },
   ...LESSONS.map((l) => ({
     path: `/akademia/${l.slug}`,
-    lastModified: l.slug === 'scenariusz-administracja' ? '2026-12-11' : '2026-07-27',
+    lastModified: l.updated ?? (l.slug === 'scenariusz-administracja' ? '2026-12-11' : '2026-07-27'),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   })),

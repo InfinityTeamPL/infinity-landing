@@ -1,23 +1,24 @@
 /* =========================================================
-   Akademia Głosowa — bezpłatny kurs o agentach telefonicznych.
+   Akademia AI — bezpłatny kurs. Trzy ścieżki:
+   1. claude-codex: Claude, Codex i agenci AI od podstaw (akademia-ai.ts)
+   2. podstawy: voicebot w firmie
+   3. scenariusze: rozmowa telefoniczna w konkretnej branży
 
-   PODZIAŁ WZGLĘDEM clawlabs.pro/akademia (WAŻNE, nie łamać):
-   ClawLabs uczy budowania agentów TEKSTOWYCH na własnej platformie,
-   samodzielnie. Ten kurs jest o GŁOSIE: telefon, rozmowa, latencja,
-   nagrywanie, eskalacja do człowieka. Oba serwisy są nasze, więc
-   dublowanie tematów oznaczałoby konkurowanie samemu ze sobą.
-   Nowa lekcja o promptach, modelach czy hostingu należy do ClawLabs,
-   nie tutaj.
-
-   Treść trzymamy w jednym miejscu, żeby dodanie lekcji było
-   dopisaniem obiektu, a nie tworzeniem strony.
+   Od grudnia 2026 Claude i Codex są na pierwszym planie, decyzją
+   właściciela. Zastępuje to dawny podział „tekst tylko na ClawLabs".
+   Lekcje o głosie zostają pod starymi adresami, bo mają widoczność
+   w Google i linkują do nich strony branżowe.
    ========================================================= */
+
+import { LEKCJE_AI } from './akademia-ai';
 
 export interface LessonSection {
   h2: string;
   paragraphs: string[];
   /** Lista wypunktowana pod ostatnim akapitem sekcji. */
   list?: string[];
+  /** Gotowe polecenie albo komenda do skopiowania. */
+  prompt?: { label: string; text: string };
 }
 
 /**
@@ -26,7 +27,7 @@ export interface LessonSection {
  * brzmieć rozmowa w mojej branży" (scenariusze). Wrzucone do jednej listy
  * kanibalizowały się nawzajem w nawigacji.
  */
-export type TrackId = 'podstawy' | 'scenariusze';
+export type TrackId = 'claude-codex' | 'podstawy' | 'scenariusze';
 
 export interface Track {
   id: TrackId;
@@ -36,13 +37,18 @@ export interface Track {
 
 export const TRACKS: Track[] = [
   {
+    id: 'claude-codex',
+    name: 'Claude, Codex i agenci AI',
+    lead: 'Dla osób, które chcą same zacząć pracę z AI. Od wyboru narzędzia, przez pierwsze zadanie, po własnego agenta i dane firmy, których nie wolno wkleić do czatu.',
+  },
+  {
     id: 'podstawy',
-    name: 'Podstawy',
+    name: 'Voicebot w firmie',
     lead: 'Od tego, jak działa rozmowa z agentem, po decyzję czy wdrażać i jak to zmierzyć. Jeśli dopiero rozważacie voicebota, zacznijcie tutaj.',
   },
   {
     id: 'scenariusze',
-    name: 'Scenariusze branżowe',
+    name: 'Scenariusze rozmów telefonicznych',
     lead: 'Konkretne rozmowy, zdanie po zdaniu: co agent mówi, gdzie oddaje słuchawkę człowiekowi i co w danej branży psuje się najczęściej.',
   },
 ];
@@ -70,9 +76,14 @@ export interface Lesson {
   faq?: Array<{ q: string; a: string }>;
   /** Linki do stron usługowych i branżowych, do których lekcja pasuje. */
   related?: Array<{ label: string; href: string }>;
+  /** Oficjalne źródła, z których sprawdzaliśmy fakty. */
+  sources?: Array<{ label: string; href: string }>;
+  /** Data ostatniego sprawdzenia treści, RRRR-MM-DD. */
+  updated?: string;
 }
 
 export const LESSONS: Lesson[] = [
+  ...LEKCJE_AI,
   {
     slug: 'jak-dziala-voicebot',
     number: 1,
@@ -139,7 +150,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         q: 'Czy klient pozna, że rozmawia z AI?',
-        a: 'Przy krótkiej, prostej sprawie często nie. Przy dłuższej rozmowie zwykle tak, bo agent trzyma się tematu bardziej konsekwentnie niż człowiek. Niezależnie od tego od 2 sierpnia 2026 roku unijne przepisy nakazują poinformować rozmówcę, że rozmawia z systemem AI, więc kwestia i tak przestaje być hipotetyczna.',
+        a: 'Przy krótkiej, prostej sprawie często nie. Przy dłuższej rozmowie zwykle tak, bo agent trzyma się tematu bardziej konsekwentnie niż człowiek. Niezależnie od tego od 2 sierpnia 2026 roku unijne przepisy nakazują poinformować rozmówcę, że rozmawia z systemem AI, więc i tak trzeba to powiedzieć na początku.',
       },
       {
         q: 'Czy voicebot poradzi sobie z gwarą albo mocnym akcentem?',
@@ -411,7 +422,7 @@ export const LESSONS: Lesson[] = [
     faq: [
     {
       q: "Czy voicebot musi informować, że jest sztuczną inteligencją?",
-      a: "Tak. Obowiązek wynika z unijnych przepisów o AI, a termin ich stosowania to 2 sierpnia 2026. Zakres, papiery i to, kto za co odpowiada, rozkładamy w lekcji siódmej i tam odsyłamy po szczegóły. Z punktu widzenia scenariusza sprawa jest prosta: w pierwszym zdaniu powitania pada „asystent AI” albo „asystentka AI” i temat zamknięty.",
+      a: "Tak. Obowiązek wynika z unijnych przepisów o AI, stosowanych od 2 sierpnia 2026. Zakres, papiery i to, kto za co odpowiada, rozkładamy w lekcji siódmej i tam odsyłamy po szczegóły. Z punktu widzenia scenariusza sprawa jest prosta: w pierwszym zdaniu powitania pada „asystent AI” albo „asystentka AI” i temat zamknięty.",
     },
     {
       q: "Jak długie powinno być powitanie?",
@@ -648,7 +659,7 @@ export const LESSONS: Lesson[] = [
     {
       h2: "Rozmówca ma wiedzieć, z kim rozmawia",
       paragraphs: [
-        "Unijne przepisy o AI wprowadzają obowiązek poinformowania człowieka, że rozmawia z systemem sztucznej inteligencji. Termin stosowania to 2 sierpnia 2026. W praktyce zamyka to drogę pomysłom, w których agent udaje pracownika i nikt się do tego nie przyznaje.",
+        "Unijne przepisy o AI wprowadzają obowiązek poinformowania człowieka, że rozmawia z systemem sztucznej inteligencji. Stosuje się go od 2 sierpnia 2026. W praktyce zamyka to drogę pomysłom, w których agent udaje pracownika i nikt się do tego nie przyznaje.",
         "Wykonanie jest banalne. Wystarczy pierwsze zdanie powitania: „Dzień dobry, tu asystent AI przychodni Zdrowie”. Nikt nie wymaga czytania regulaminu przez pół minuty. Wymagane jest to, żeby informacja padła na początku i była zrozumiała dla osoby, która dzwoni w biegu, z ulicy, z dzieckiem na ręku. Samo „automatyczny asystent” bywa odbierane jako zapowiedź starej infolinii, więc lepiej powiedzieć wprost, że rozmówcą jest asystent AI.",
         "Właściciele firm często boją się, że ludzie zaczną się rozłączać. Z tego, co obserwujemy przy odbiorach, część rozmówców faktycznie od razu prosi o człowieka. To w porządku i agent powinien umieć takie przełączenie wykonać bez dyskusji. Ukrywanie natury systemu i tak wychodzi po dwóch pytaniach, tylko wtedy klient czuje się oszukany zamiast poinformowany. Niezależnie od reakcji rozmówcy powitanie ma zmieścić te same cztery elementy, które w lekcji czwartej mieszczą się w jednym oddechu.",
       ],
@@ -1183,7 +1194,7 @@ export const LESSONS: Lesson[] = [
         h2: "Dwa telefony na jednym numerze",
         paragraphs: [
           "Do firmy transportowej dzwonią dwie osoby o zupełnie różnych potrzebach. Pierwsza chce wiedzieć, o której odjeżdża autobus i czy zdąży na przesiadkę. Druga pyta, gdzie jest jej paleta i czy dojedzie przed weekendem. Jeśli agent zacznie rozmowę od ogólnego „w czym mogę pomóc”, obie osoby zaczną opowiadać po swojemu, a wy dostaniecie transkrypcje, z których niewiele wynika.",
-          "Dlatego pierwsze zdanie ma rozdzielić ruch. Brzmi to tak: „Dzień dobry, tu automatyczny asystent [nazwa firmy]. Rozmawia Pan z systemem AI. Dzwoni Pan w sprawie kursu i rozkładu, czy w sprawie przesyłki?”. Informacja o AI nie jest grzecznościowym dodatkiem. Unijny obowiązek informowania rozmówcy, że po drugiej stronie jest sztuczna inteligencja, ma termin stosowania 2 sierpnia 2026, więc lepiej wpisać to zdanie od razu, niż dopisywać je potem w pośpiechu.",
+          "Dlatego pierwsze zdanie ma rozdzielić ruch. Brzmi to tak: „Dzień dobry, tu automatyczny asystent [nazwa firmy]. Rozmawia Pan z systemem AI. Dzwoni Pan w sprawie kursu i rozkładu, czy w sprawie przesyłki?”. Informacja o AI nie jest grzecznościowym dodatkiem. Unijny obowiązek informowania rozmówcy, że po drugiej stronie jest sztuczna inteligencja, obowiązuje od 2 sierpnia 2026, więc to zdanie musi być w scenariuszu od pierwszego dnia.",
           "Rozdzielenie na starcie daje jeszcze jedną rzecz: dwa osobne zestawy danych. Gałąź pasażerska sięga do rozkładu. Gałąź przesyłkowa sięga do systemu zleceń. Agent, który miesza jedno z drugim, prędzej czy później odpowie na pytanie o paletę godziną odjazdu autobusu.",
           "Zbudowaliśmy publiczne demo transportowe, żeby pokazać, jak agent zachowuje się na prawdziwych, nierównych danych rozkładowych. Stoi ono na publicznie dostępnym rozkładzie regionalnego przewoźnika: 6 przystanków i 276 odjazdów. Przewoźnik nie jest naszym klientem, a dane pochodzą ze źródła jawnego. Traktujcie to jako poligon, nie jako opis wdrożenia.",
         ],
@@ -1269,7 +1280,7 @@ export const LESSONS: Lesson[] = [
         h2: "Piątkowy szczyt i pierwsze zdanie",
         paragraphs: [
           "W restauracji telefon dzwoni najgęściej wtedy, kiedy nikt nie ma na niego czasu. Kelner idzie z czterema talerzami, kuchnia woła o wydanie, przy barze czeka rachunek. Telefon przegrywa z gościem, który siedzi na sali, i słusznie przegrywa. Tylko że po drugiej stronie ktoś właśnie chciał zarezerwować stolik na osiem osób.",
-          "Agent odbiera od pierwszego sygnału i od razu segreguje ruch: „Dzień dobry, restauracja [nazwa], tu automatyczny asystent, rozmawia Pani z AI. Rezerwacja stolika, zamówienie na wynos, czy inna sprawa?”. Zdanie o AI ma paść na początku, a nie po minucie rozmowy. Unijny obowiązek informowania, że rozmówcą jest sztuczna inteligencja, ma termin stosowania 2 sierpnia 2026.",
+          "Agent odbiera od pierwszego sygnału i od razu segreguje ruch: „Dzień dobry, restauracja [nazwa], tu automatyczny asystent, rozmawia Pani z AI. Rezerwacja stolika, zamówienie na wynos, czy inna sprawa?”. Zdanie o AI ma paść na początku, a nie po minucie rozmowy. Unijny obowiązek informowania, że rozmówcą jest sztuczna inteligencja, obowiązuje od 2 sierpnia 2026.",
           "Zanim zajmiecie się rezerwacjami, opłaca się wpisać odpowiedzi na pytania, które wracają codziennie w tym samym brzmieniu. Agent zamyka je w kilka sekund i rozmowa się kończy, bez zajmowania kelnera. Poniżej cztery, które słychać najczęściej, w formie gotowych kwestii do przerobienia na wasze realia.",
         ],
           list: [
@@ -1363,7 +1374,7 @@ export const LESSONS: Lesson[] = [
         h2: "Powitanie: kto odbiera i w czyim imieniu",
         paragraphs: [
           "Rozmowa z urzędem zaczyna się inaczej niż rozmowa ze sklepem. Dzwoniący nie wybrał Was z reklamy, tylko musi coś załatwić, a często dzwoni już drugi albo trzeci raz. Pierwsze zdanie agenta załatwia cztery sprawy naraz: mówi, gdzie człowiek trafił, uprzedza, że rozmawia z programem, zarysowuje zakres pomocy i oddaje głos rozmówcy. Krótko.",
-          "Brzmi to mniej więcej tak: „Urząd Miasta, infolinia ogólna. Rozmawia Pani z asystentem głosowym, czyli programem. Mogę powiedzieć, jakie dokumenty są potrzebne, w jakich godzinach przyjmują wydziały i gdzie sprawę złożyć. W czym mogę pomóc?”. Informacja o tym, że rozmówcą jest AI, przestaje być dobrym zwyczajem i staje się obowiązkiem, bo unijne przepisy trzeba stosować od 2 sierpnia 2026. W urzędzie ta jedna linijka robi jeszcze coś: ustawia oczekiwania. Człowiek od razu wie, że po drugiej stronie nie siedzi urzędnik prowadzący jego sprawę.",
+          "Brzmi to mniej więcej tak: „Urząd Miasta, infolinia ogólna. Rozmawia Pani z asystentem głosowym, czyli programem. Mogę powiedzieć, jakie dokumenty są potrzebne, w jakich godzinach przyjmują wydziały i gdzie sprawę złożyć. W czym mogę pomóc?”. Informacja o tym, że rozmówcą jest AI, to już nie dobry zwyczaj, tylko obowiązek, bo unijne przepisy stosuje się od 2 sierpnia 2026. W urzędzie ta jedna linijka robi jeszcze coś: ustawia oczekiwania. Człowiek od razu wie, że po drugiej stronie nie siedzi urzędnik prowadzący jego sprawę.",
           "Druga rzecz, o której komercyjne scenariusze nie muszą myśleć, to podział kompetencji między urzędami. Mieszkaniec dzwoni do gminy w sprawie rejestracji auta, do starostwa w sprawie meldunku, do skarbówki w sprawie odpadów. Agent musi rozpoznać taką pomyłkę i nie odbić się od niej zdaniem „to nie u nas”. Zamiast tego: „Tu urząd gminy. Rejestracją pojazdów zajmuje się starostwo powiatowe, to osobny urząd. Mogę podać numer i godziny, w jakich przyjmują. Podyktować?”.",
           "Granicę kompetencji agenta stawiacie od razu, zanim rozmówca zdąży zapytać o rozstrzygnięcie. Agent informuje o procedurze i nie ocenia sprawy: „Mogę powiedzieć, co jest wymagane i ile trwa procedura. Nie oceniam, czy w Pana sytuacji decyzja będzie pozytywna, bo to należy do urzędnika prowadzącego”. To zdanie zapisujecie w scenariuszu raz i wracacie do niego przy każdym pytaniu, które zaczyna się od „a czy mi się należy”.",
         ],
@@ -1605,12 +1616,17 @@ const SLOW_NA_MINUTE = 190;
 export function readingMinutes(l: Lesson): number {
   const tekst = [
     l.lead,
-    ...l.sections.flatMap((s) => [s.h2, ...s.paragraphs, ...(s.list ?? [])]),
+    ...l.sections.flatMap((s) => [s.h2, ...s.paragraphs, ...(s.list ?? []), s.prompt?.text ?? '']),
     ...l.takeaways,
     ...(l.faq ?? []).flatMap((f) => [f.q, f.a]),
   ].join(' ');
   const slow = tekst.split(/\s+/).filter(Boolean).length;
   return Math.max(2, Math.round(slow / SLOW_NA_MINUTE));
+}
+
+/** Pozycja lekcji w jej ścieżce, liczona od 1. */
+export function lessonPosition(l: Lesson): number {
+  return getTrackLessons(l.track ?? 'podstawy').findIndex((x) => x.slug === l.slug) + 1;
 }
 
 export const TOTAL_MINUTES = () => LESSONS.reduce((s, l) => s + readingMinutes(l), 0);

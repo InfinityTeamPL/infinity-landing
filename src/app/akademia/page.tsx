@@ -1,22 +1,22 @@
-/* /akademia — hub bezpłatnego kursu o agentach głosowych. */
+/* /akademia — hub Akademii AI: Claude, Codex, agenci i voiceboty. */
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
 import Footer from '@/components/Footer';
-import { LESSONS, TRACKS, TOTAL_MINUTES, readingMinutes, getTrackLessons } from '@/lib/akademia';
+import { LESSONS, TRACKS, TOTAL_MINUTES, readingMinutes, getTrackLessons, lessonPosition } from '@/lib/akademia';
 
 const BASE = 'https://www.infinityteam.io';
 
 export const metadata: Metadata = {
-  title: 'Akademia Głosowa — bezpłatny kurs o voicebotach',
+  title: 'Akademia AI: kurs Claude i Codex po polsku, za darmo',
   description:
-    'Kurs po polsku o agentach telefonicznych: jak działa voicebot, kiedy się opłaca, jak zaprojektować rozmowę i co mówi prawo. Bez zapisu.',
+    'Bezpłatny kurs po polsku: Claude i Codex od podstaw, pierwszy agent AI, MCP i bezpieczne dane firmy. Osobna ścieżka o voicebotach. Bez zapisu.',
   alternates: { canonical: '/akademia' },
   openGraph: {
-    title: 'Akademia Głosowa Infinity Tech — bezpłatny kurs o voicebotach',
+    title: 'Akademia AI: Claude, Codex i agenci od podstaw',
     description:
-      'Kurs dla firm, które rozważają voicebota. Konkretnie, z sekcjami o tym, kiedy się nie opłaca.',
+      'Lekcje po polsku dla osób, które chcą same zacząć z Claude i Codexem. Z gotowymi poleceniami do skopiowania.',
     url: `${BASE}/akademia`,
     type: 'website',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
@@ -30,14 +30,14 @@ const jsonLd = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Strona główna', item: BASE },
-        { '@type': 'ListItem', position: 2, name: 'Akademia Głosowa', item: `${BASE}/akademia` },
+        { '@type': 'ListItem', position: 2, name: 'Akademia AI', item: `${BASE}/akademia` },
       ],
     },
     {
       '@type': 'Course',
-      name: 'Akademia Głosowa: agenci telefoniczni od zera',
+      name: 'Akademia AI: Claude, Codex, agenci i voiceboty',
       description:
-        'Bezpłatny kurs po polsku o wdrażaniu agentów głosowych w firmie: jak działa rozmowa z AI, kiedy automatyzacja telefonu ma sens, projektowanie scenariusza, obowiązki prawne, pomiar efektu i typowe błędy wdrożeń.',
+        'Bezpłatny kurs po polsku o pracy z Claude i Codexem: wybór narzędzia, pierwsze zadanie, własny agent AI, MCP i ochrona danych firmy. Druga część uczy wdrażania voicebotów i projektowania rozmów telefonicznych.',
       url: `${BASE}/akademia`,
       inLanguage: 'pl-PL',
       isAccessibleForFree: true,
@@ -47,12 +47,12 @@ const jsonLd = {
         courseMode: 'online',
         courseWorkload: `PT${TOTAL_MINUTES()}M`,
       },
-      syllabusSections: LESSONS.map((l) => ({
+      syllabusSections: LESSONS.map((l, i) => ({
         '@type': 'Syllabus',
         name: l.title,
         description: l.metaDescription,
         url: `${BASE}/akademia/${l.slug}`,
-        position: l.number,
+        position: i + 1,
       })),
     },
   ],
@@ -81,11 +81,12 @@ export default function AkademiaIndex() {
           Kurs bezpłatny, bez zapisu
         </span>
         <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4" style={{ letterSpacing: '-0.022em' }}>
-          Akademia Głosowa
+          Akademia AI: Claude, Codex i agenci od podstaw
         </h1>
         <p className="text-lg text-white/70 leading-relaxed mb-6 max-w-2xl">
-          Kurs dla firm, w których dzwoni telefon i ktoś musi go odbierać. Tłumaczymy, jak działa agent
-          głosowy, kiedy jego wdrożenie ma sens, a kiedy szkoda pieniędzy. Piszemy z wdrożeń, nie z broszur.
+          Kurs po polsku dla osób, które chcą zacząć same, bez zaplecza technicznego. Pokazujemy, co wybrać,
+          co wpisać i czego nie wklejać do czatu. Kto szuka wiedzy o voicebotach, znajdzie ją w dwóch
+          kolejnych ścieżkach.
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/50 mb-12">
           <span>
@@ -102,7 +103,7 @@ export default function AkademiaIndex() {
           const lekcje = getTrackLessons(track.id);
           if (lekcje.length === 0) return null;
           return (
-            <section key={track.id} className="mb-14">
+            <section key={track.id} id={track.id} className="mb-14 scroll-mt-24">
               <h2 className="text-2xl font-bold mb-2" style={{ letterSpacing: '-0.015em' }}>
                 Ścieżka: {track.name}
               </h2>
@@ -126,7 +127,7 @@ export default function AkademiaIndex() {
                         className="text-sm font-mono pt-0.5 flex-shrink-0"
                         style={{ color: 'var(--accent-text)' }}
                       >
-                        {String(l.number).padStart(2, '0')}
+                        {String(lessonPosition(l)).padStart(2, '0')}
                       </span>
                       <span className="min-w-0">
                         <span
@@ -157,14 +158,13 @@ export default function AkademiaIndex() {
         >
           <h2 className="text-xl font-bold mb-3">Dla kogo jest ten kurs</h2>
           <p className="text-[16px] text-white/70 leading-[1.75] mb-4">
-            Dla właścicieli firm i osób odpowiedzialnych za obsługę klienta, do których dzwonią ludzie
-            i którym telefon zaczyna zjadać dzień. Nie zakładamy wiedzy technicznej. Zakładamy, że wiecie,
-            z czym dzwonią Wasi klienci.
+            Pierwsza ścieżka jest dla osób, które słyszały o Claude i Codexie, ale nie wiedzą, od czego
+            zacząć. Nie trzeba umieć programować. Wystarczy komputer i jedno powtarzalne zadanie, które
+            zabiera Ci czas.
           </p>
           <p className="text-[16px] text-white/70 leading-[1.75]">
-            Czego tu nie ma: obietnic o kilkusetprocentowym zwrocie. W kilku lekcjach piszemy wprost, kiedy
-            voicebota lepiej odpuścić, bo z naszych rozmów handlowych taki wniosek wychodzi częściej,
-            niż mogłoby się wydawać.
+            Dwie kolejne są dla firm, do których dużo się dzwoni. W kilku lekcjach piszemy wprost, kiedy
+            voicebota lepiej odpuścić.
           </p>
         </section>
 
@@ -172,9 +172,9 @@ export default function AkademiaIndex() {
           className="mt-4 rounded-2xl p-7"
           style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
         >
-          <h2 className="text-xl font-bold mb-3">Kurs a strony branżowe</h2>
+          <h2 className="text-xl font-bold mb-3">Voicebot w Twojej branży</h2>
           <p className="text-[16px] text-white/70 leading-[1.75] mb-5">
-            Druga ścieżka kursu uczy projektowania rozmowy w konkretnej branży: co agent mówi
+            Ostatnia ścieżka kursu uczy projektowania rozmowy w konkretnej branży: co agent mówi
             i kiedy oddaje słuchawkę. Strony branżowe odpowiadają na inne pytanie, czyli jak wygląda
             u nas wdrożenie i ile kosztuje. Jeśli szukacie tego drugiego, zacznijcie stąd.
           </p>
@@ -204,21 +204,14 @@ export default function AkademiaIndex() {
           className="mt-4 rounded-2xl p-7"
           style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
         >
-          <h2 className="text-xl font-bold mb-3">Szukasz kursu o agentach tekstowych?</h2>
-          <p className="text-[16px] text-white/70 leading-[1.75]">
-            Ten kurs dotyczy telefonu. Jeśli interesuje Cię budowanie agentów tekstowych na własną rękę,
-            prowadzimy osobny, również bezpłatny kurs na{' '}
-            <a
-              href="https://clawlabs.pro/akademia"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-              style={{ color: 'var(--accent-text)' }}
-            >
-              platformie ClawLabs
-            </a>
-            .
+          <h2 className="text-xl font-bold mb-3">Wolisz przećwiczyć to z kimś?</h2>
+          <p className="text-[16px] text-white/70 leading-[1.75] mb-4">
+            Uczymy zespoły pracy z Claude i Codexem na ich własnych zadaniach. Napisz, ile osób ma wziąć
+            udział i co zabiera Wam najwięcej czasu.
           </p>
+          <Link href="/#kontakt" className="inline-block py-1 hover:underline" style={{ color: 'var(--accent-text)' }}>
+            Napisz do nas
+          </Link>
         </section>
       </main>
 

@@ -80,7 +80,7 @@ const content: BlogArticleContent = {
       heading: 'Uruchomienie to nie jeden dzień',
       paragraphs: [
         'Jedna rzecz, o której mało kto myśli przy planowaniu. Moment, w którym agent jest gotowy, to nie moment, w którym przejmuje cały ruch. Przy voicebotach zaczynamy od połączeń po godzinach pracy, w weekendy i święta, bo tam nawet przeciętna rozmowa z automatem jest lepsza niż sygnał w słuchawce. Dopiero potem agent dostaje część ruchu w ciągu dnia.',
-        'Między etapami zostawiamy co najmniej dwa tygodnie normalnego ruchu, żeby zobaczyć powtarzające się wzorce, a nie pojedyncze wpadki. To wydłuża całość, ale czeka się na dane, nie na programistów. Firma, która chciała mieć temat z głowy w dwa tygodnie, musi się z tym pogodzić. Sporo firm zresztą zatrzymuje się na drugim etapie i tak zostaje, i to nie jest porażka. Cały plan etapów, z listą rzeczy do sprawdzenia przed przełączeniem, opisujemy w lekcji Akademii Głosowej o uruchomieniu etapami.',
+        'Między etapami zostawiamy co najmniej dwa tygodnie normalnego ruchu, żeby zobaczyć powtarzające się wzorce, a nie pojedyncze wpadki. To wydłuża całość, ale czeka się na dane, nie na programistów. Firma, która chciała mieć temat z głowy w dwa tygodnie, musi się z tym pogodzić. Sporo firm zresztą zatrzymuje się na drugim etapie i tak zostaje, i to nie jest porażka. Cały plan etapów, z listą rzeczy do sprawdzenia przed przełączeniem, opisujemy w lekcji naszej Akademii o uruchomieniu etapami.',
         'Druga rzecz to plan wycofania. Nasz voicebot siedzi na przekierowaniu numeru i nie zastępuje centrali, więc powrót do poprzedniego układu trwa minuty. Dzięki temu pilotaż nie jest ryzykiem dla infolinii, a tylko testem.',
       ],
     },
