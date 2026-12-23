@@ -1538,3 +1538,104 @@
     display: none;
   }
 }
+
+/* — Akademia: lista lekcji, polecenia do skopiowania, źródła — */
+.kotwica {
+  scroll-margin-top: 5.5rem;
+}
+
+.tresc > .lekcje {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lekcje li {
+  border-top: 1px solid var(--linia);
+}
+
+.lekcje a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  text-decoration: none;
+}
+
+.lekcje a:focus-visible {
+  outline: 2px solid var(--pomarancz);
+  outline-offset: 4px;
+}
+
+.lekcjaNumer,
+.lekcjaCzas {
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.lekcjaNumer {
+  padding-top: 0.25rem;
+  color: var(--pomarancz);
+}
+
+.lekcjaTytul {
+  display: block;
+  color: var(--kosc);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lekcje a:hover .lekcjaTytul {
+    color: var(--pomarancz);
+  }
+}
+
+.lekcjaOpis {
+  display: block;
+  margin: 0.4rem 0 0.5rem;
+  color: var(--szary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.lekcjaCzas {
+  color: var(--szary);
+}
+
+.polecenie {
+  margin: 1.5rem 0 0;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--linia);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.polecenie figcaption {
+  margin-bottom: 0.75rem;
+  color: var(--pomarancz);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.polecenie pre {
+  margin: 0;
+  color: var(--kosc);
+  font-family: var(--font-sg-mono), ui-monospace, monospace;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.zrodla {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zrodla li {
+  padding: 0.3rem 0;
+}

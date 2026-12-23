@@ -1,12 +1,12 @@
 /* /akademia/[slug] — pojedyncza lekcja Akademii AI.
    Statycznie prerenderowana z każdego wpisu w LESSONS.
-   Style na tokenach motywu, więc strona działa w trybie jasnym i ciemnym. */
+   Układ ze wspólnych komponentów podstron, jak na blogu. */
 
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Check, Clock } from 'lucide-react';
-import Footer from '@/components/Footer';
+import {
+  Faq, ListaCech, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Wiersz, WierszeLinkow, ZobaczTakze, style,
+} from '@/components/wspolne';
 import {
   LESSONS,
   getLesson,
@@ -95,225 +95,82 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
   const oAI = lesson.track === 'claude-codex';
   const sciezka = getTrack(lesson.track ?? 'podstawy');
 
+  const sasiedzi = [
+    ...(prev ? [{ href: `/akademia/${prev.slug}`, tytul: prev.title, opis: prev.lead, nad: 'Poprzednia lekcja' }] : []),
+    ...(next ? [{ href: `/akademia/${next.slug}`, tytul: next.title, opis: next.lead, nad: 'Następna lekcja' }] : []),
+  ];
+
   return (
-    <div className="min-h-screen relative" style={{ background: 'var(--bg-page)', color: 'var(--fg)' }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(lesson.slug)) }}
-      />
-
-      <header className="max-w-3xl mx-auto px-6 pt-8 pb-2">
-        {/* py-1.5 nie jest kosmetyką: bez niego link ma 20 px wysokości,
-            czyli poniżej progu 24 px z WCAG 2.5.8 dla celów dotykowych. */}
-        <Link
-          href="/akademia"
-          className="flex items-center gap-2 py-1.5 text-sm text-white/60 hover:text-white transition-colors w-fit"
-        >
-          <ArrowRight className="w-4 h-4 rotate-180" />
-          Akademia AI
-        </Link>
-      </header>
-
-      {/* main jako punkt orientacyjny dla czytników i cel linku pomijającego
-          nawigację; article zostaje, bo treść lekcji jest samodzielna. */}
-      <main id="tresc" tabIndex={-1}>
-      <article className="max-w-3xl mx-auto px-6 pb-20">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-10 mb-4">
-          <span
-            className="text-xs uppercase tracking-widest font-medium"
-            style={{ color: 'var(--accent-text)' }}
-          >
-            {sciezka?.name}: lekcja {pozycja} z {rodzenstwo.length}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs text-white/50">
-            <Clock className="w-3.5 h-3.5" />
-            {readingMinutes(lesson)} min czytania
-          </span>
-          {lesson.updated && (
-            <time dateTime={lesson.updated} className="text-xs text-white/60">
-              Sprawdzone {lesson.updated.split('-').reverse().join('.')}
-            </time>
-          )}
-        </div>
-
-        <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-5" style={{ letterSpacing: '-0.022em' }}>
-          {lesson.title}
-        </h1>
-        <p className="text-lg text-white/70 leading-relaxed mb-12">{lesson.lead}</p>
+    <Podstrona sciezka={[{ label: 'Akademia AI', href: '/akademia' }]} dane={buildJsonLd(lesson.slug)}>
+      <article>
+        <NaglowekStrony
+          dlugi
+          nad={
+            <>
+              {sciezka?.name}: lekcja {pozycja} z {rodzenstwo.length} · {readingMinutes(lesson)} min czytania
+              {lesson.updated && (
+                <>
+                  {' · '}Sprawdzone{' '}
+                  <time dateTime={lesson.updated}>{lesson.updated.split('-').reverse().join('.')}</time>
+                </>
+              )}
+            </>
+          }
+          tytul={lesson.title}
+          lead={lesson.lead}
+        />
 
         {lesson.sections.map((s) => (
-          <section key={s.h2} className="mb-11">
-            <h2 className="text-xl md:text-2xl font-bold mb-4" style={{ letterSpacing: '-0.012em' }}>
-              {s.h2}
-            </h2>
-            {s.paragraphs.map((p, i) => (
-              <p key={i} className="text-[16.5px] text-white/70 leading-[1.75] mb-4">
-                {p}
-              </p>
-            ))}
-            {s.list && (
-              <ul className="mt-5 space-y-2.5">
-                {s.list.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15.5px] text-white/70 leading-relaxed">
-                    <span
-                      className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
-                      style={{ background: 'var(--accent-text)' }}
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <Wiersz key={s.h2} tytul={s.h2} artykul>
+            {s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            {s.list && <ListaCech pozycje={s.list} />}
             {s.prompt && (
-              <figure
-                className="mt-6 rounded-xl p-5"
-                style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-              >
-                <figcaption className="text-xs font-semibold mb-3" style={{ color: 'var(--accent-text)' }}>
-                  {s.prompt.label}
-                </figcaption>
-                <pre
-                  tabIndex={0}
-                  aria-label={s.prompt.label}
-                  className="text-[14px] text-white/80 leading-relaxed whitespace-pre-wrap font-mono"
-                  style={{ overflowWrap: 'anywhere' }}
-                >
-                  {s.prompt.text}
-                </pre>
+              <figure className={style.polecenie}>
+                <figcaption>{s.prompt.label}</figcaption>
+                <pre tabIndex={0} aria-label={s.prompt.label}>{s.prompt.text}</pre>
               </figure>
             )}
-          </section>
+          </Wiersz>
         ))}
 
-        <div
-          className="rounded-2xl p-7 mb-11"
-          style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-        >
-          <h2 className="text-lg font-bold mb-4">Co warto zapamiętać</h2>
-          <ul className="space-y-3">
-            {lesson.takeaways.map((t) => (
-              <li key={t} className="flex gap-3 text-[15px] text-white/70 leading-relaxed">
-                <Check className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: 'var(--accent-text)' }} />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Wiersz tytul="Co warto zapamiętać" artykul>
+          <ListaCech pozycje={lesson.takeaways} />
+        </Wiersz>
 
         {lesson.faq && lesson.faq.length > 0 && (
-          <section className="mb-11">
-            <h2 className="text-xl md:text-2xl font-bold mb-5" style={{ letterSpacing: '-0.012em' }}>
-              Częste pytania
-            </h2>
-            <div className="space-y-3">
-              {lesson.faq.map(({ q, a }) => (
-                <details
-                  key={q}
-                  className="group rounded-xl px-5 py-4"
-                  style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-                >
-                  <summary className="cursor-pointer font-semibold text-[15.5px] list-none flex justify-between gap-4 min-h-[24px] items-center">
-                    {q}
-                    <span className="text-white/40 group-open:rotate-45 transition-transform flex-shrink-0">+</span>
-                  </summary>
-                  <p className="mt-3 text-[15px] text-white/65 leading-relaxed">{a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
+          <Faq pytania={lesson.faq.map(({ q, a }) => ({ question: q, answer: a }))} />
         )}
-
-        {lesson.related && lesson.related.length > 0 && (
-          <section className="mb-11">
-            <h2 className="text-lg font-bold mb-3">Powiązane strony</h2>
-            <ul className="space-y-2">
-              {lesson.related.map((r) => (
-                <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    className="inline-block py-1 text-[15px] hover:underline"
-                    style={{ color: 'var(--accent-text)' }}
-                  >
-                    {r.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <ZobaczTakze linki={lesson.related} />
 
         {lesson.sources && lesson.sources.length > 0 && (
-          <section className="mb-11">
-            <h2 className="text-lg font-bold mb-3">Źródła</h2>
-            <ul className="space-y-2">
+          <Wiersz tytul="Źródła">
+            <ul className={style.zrodla}>
               {lesson.sources.map((z) => (
                 <li key={z.href}>
-                  <a
-                    href={z.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block py-1 text-[15px] hover:underline"
-                    style={{ color: 'var(--accent-text)' }}
-                  >
+                  <a href={z.href} target="_blank" rel="noopener noreferrer" className={style.odnosnik}>
                     {z.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </section>
+          </Wiersz>
         )}
-
-        <nav
-          className="flex flex-col sm:flex-row gap-3 pt-8"
-          style={{ borderTop: '1px solid var(--border-soft)' }}
-        >
-          {prev ? (
-            <Link
-              href={`/akademia/${prev.slug}`}
-              className="flex-1 rounded-xl px-5 py-4 transition-transform hover:-translate-y-0.5"
-              style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-            >
-              <span className="block text-xs uppercase tracking-widest mb-1.5 text-white/60">Poprzednia</span>
-              <span className="block text-[15px] font-semibold leading-snug">{prev.title}</span>
-            </Link>
-          ) : (
-            <span className="flex-1" />
-          )}
-          {next && (
-            <Link
-              href={`/akademia/${next.slug}`}
-              className="flex-1 rounded-xl px-5 py-4 transition-transform hover:-translate-y-0.5 sm:text-right"
-              style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-            >
-              <span className="block text-xs uppercase tracking-widest mb-1.5 text-white/60">Następna</span>
-              <span className="block text-[15px] font-semibold leading-snug">{next.title}</span>
-            </Link>
-          )}
-        </nav>
-
-        <div
-          className="mt-10 rounded-2xl p-7 text-center"
-          style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}
-        >
-          <h2 className="text-xl font-bold mb-2">{oAI ? 'Chcesz przećwiczyć to na swoim zadaniu?' : 'Chcesz to przeliczyć na swoich danych?'}</h2>
-          <p className="text-[15px] text-white/65 leading-relaxed mb-5 max-w-lg mx-auto">
-            {oAI
-              ? 'Uczymy zespoły pracy z Claude i Codexem na ich własnych zadaniach. Napisz, co chcesz zautomatyzować, a zaproponujemy zakres. Pierwsza rozmowa jest bezpłatna.'
-              : 'Pierwsza rozmowa jest bezpłatna. Przejdziemy przez Wasz ruch telefoniczny i powiemy wprost, jeśli voicebot się u Was nie opłaca.'}
-          </p>
-          <Link
-            href="/#kontakt"
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold bg-[#F37E1C] hover:bg-[#FD2601] transition-colors"
-            style={{ color: '#fff' }}
-          >
-            Umów bezpłatną konsultację
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </article>
-      </main>
 
-      <Footer />
-    </div>
+      <nav aria-label="Sąsiednie lekcje">
+        <WierszeLinkow maly dalej="Czytaj lekcję" pozycje={sasiedzi} />
+      </nav>
+
+      <PasKontaktu
+        tytul={oAI ? 'Chcesz przećwiczyć to na swoim zadaniu?' : 'Chcesz to przeliczyć na swoich danych?'}
+        opis={
+          oAI
+            ? 'Uczymy zespoły pracy z Claude i Codexem na ich własnych zadaniach. Napisz, co chcesz zautomatyzować, a zaproponujemy zakres. Pierwsza rozmowa jest bezpłatna.'
+            : 'Pierwsza rozmowa jest bezpłatna. Przejdziemy przez Wasz ruch telefoniczny i powiemy wprost, jeśli voicebot się u Was nie opłaca.'
+        }
+      >
+        <Przycisk href="/#kontakt" wariant="ciemny">Umów bezpłatną konsultację</Przycisk>
+      </PasKontaktu>
+    </Podstrona>
   );
 }
