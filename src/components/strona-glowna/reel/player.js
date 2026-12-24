@@ -1,17 +1,14 @@
-import { createFleetPreview } from "./fleet";
-
 const reelProjects = {
   agri: {duration:30000, beats:[], href:'https://agripol.xyz', copy:'Film produktu AgriClaw: zaznaczasz pole, agent co kilka dni ogląda je z satelity, a rano rolnik dostaje w telefonie konkretną radę z uzasadnieniem.'},
   invopay: {duration:6500, beats:[.10,.21,.33,.45,.56,.67,.79], href:'https://invopay.pl', copy:'Dokumenty trafiają kolejno do paczek faktur, wypłat i podatków. Faktura z nowym rachunkiem dostawcy czeka osobno na sprawdzenie.'},
   requests: {duration:7600, beats:[0,.16,.42,.61,.87], href:'https://zlecmi.to', copy:'W przykładowej rozmowie Ada dopytuje o miejsce i termin naprawy, a potem przechodzi do ustalenia budżetu.'},
-  jasiel: {duration:6200, beats:[.05,.23,.47,.63], href:'#realizacje', copy:'Demo dla przewoźników na danych przykładowych: system sygnalizuje tankowanie 382 l przy baku 300 l, a obok mapa odtwarza trasy z dema GPS. U PGZK-Jasiel produkcyjnie działa analiza przychodów z kursów.'},
+  jasiel: {duration:24000, beats:[], href:'/branze/program-dla-przewoznikow-autobusowych', copy:'Film na danych przykładowych: mapa pokazuje przychód na kilometr każdej linii, a wykres wyłapuje kurs, który traci pasażerów. U PGZK-Jasiel analiza przychodów z kursów działa na co dzień. Drogi: © OpenStreetMap.'},
   wave: {duration:6400, beats:[.1,.42], href:'https://www.asystenciglosowi.xyz', copy:'Tomek obsługuje pytania o połączenia, bilety i zgłoszenia. Obok oryginalnego ekranu pokazujemy przykładową rozmowę.'},
   cloud: {duration:60000, beats:[], href:'https://clawlabs.pro', copy:'Film produktu ClawLabs: opisujesz agenta, platforma stawia mu serwer w chmurze UE i od razu można z nim pracować.'},
   hr: {duration:35000, beats:[], href:'https://superkadrowa.pl', copy:'Film produktu Superkadrowa.pl: Janina przygotowuje dokumenty kadrowe, sprawdza faktury i odpowiada z odwołaniem do konkretnego przepisu.'}
 };
 
 export function mountProjectShowcase(reel) {
-  const fleetPreview = createFleetPreview(reel);
   const listeners = new AbortController();
   const on = (target, name, handler) => target.addEventListener(name, handler, {signal:listeners.signal});
   const stage = reel.querySelector('#reel-stage');
@@ -108,7 +105,6 @@ export function mountProjectShowcase(reel) {
         lastAdaMessage = visible;
       }
     }
-    if (project === 'jasiel') fleetPreview.draw(progress);
     if (project === 'wave') {
       const phase = progress < .1 ? 'Przychodzące połączenie' : progress < .42 ? 'Mówi klient' : progress < .76 ? 'Mówi Tomek' : 'Sprawdzenie połączenia';
       if (callState.textContent !== phase) callState.textContent = phase;
@@ -274,6 +270,5 @@ export function mountProjectShowcase(reel) {
     opening.disconnect();
     cut?.cancel();
     pause();
-    fleetPreview.dispose();
   };
 }

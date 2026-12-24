@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>Transport: które kursy zarabiają</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Onest;font-weight:500;src:url(assets/fonts/onest-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+201D-201E,U+2212}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/fonts/onest-latin-ext-500-normal.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:Onest;font-weight:700;src:url(assets/fonts/onest-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+201D-201E,U+2212}
+@font-face{font-family:Onest;font-weight:700;src:url(assets/fonts/onest-latin-ext-700-normal.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/fonts/onest-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+201D-201E,U+2212}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/fonts/onest-latin-ext-800-normal.woff2);unicode-range:U+0100-02BA}
+*{box-sizing:border-box;margin:0}
+body{background:#0e1917}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0e1917;color:#fff5e3;font-family:Onest,sans-serif}
+#scena{position:absolute;inset:0;width:1920px;height:1080px}
+.t{position:absolute;left:110px;font-weight:800;font-size:122px;line-height:1.02;letter-spacing:-.045em}
+.t span{display:inline-block;white-space:pre}
+.t em{font-style:normal;color:#f4a16f}
+.s{position:absolute;left:114px;font-weight:500;font-size:54px;line-height:1.25;letter-spacing:-.02em;color:#c9d2c8}
+#nota{position:absolute;right:60px;bottom:38px;font-size:28px;font-weight:500;color:#8fa19a}
+#kon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:34px}
+#kon b{font-weight:800;font-size:150px;line-height:1;letter-spacing:-.05em}
+#kon i{font-style:normal;font-weight:500;font-size:58px;color:#c9d2c8;letter-spacing:-.02em}
+#kon u{text-decoration:none;font-weight:700;font-size:52px;color:#14211e;background:#f4a16f;border-radius:999px;padding:20px 48px 24px;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080">
+  <canvas id="scena" width="1920" height="1080"></canvas>
+  <h1 class="t clip" id="t1" data-start="0.5" data-duration="4.5" data-track-index="2" style="top:104px">Trzydzieści linii.</h1>
+  <p class="s clip" id="s1" data-start="1.4" data-duration="3.6" data-track-index="3" style="top:246px">Na mapie wszystkie wyglądają tak samo.</p>
+  <h1 class="t clip" id="t2" data-start="5" data-duration="5.7" data-track-index="2" style="top:104px">Im wyżej, tym więcej zarabia.</h1>
+  <p class="s clip" id="s2" data-start="5.9" data-duration="4.8" data-track-index="3" style="top:246px">Przychód na kilometr każdej linii</p>
+  <h1 class="t clip" id="t3" data-start="11" data-duration="3.3" data-track-index="2" style="top:104px">Linia 104 wygląda dobrze.</h1>
+  <p class="s clip" id="s3" data-start="11.7" data-duration="2.6" data-track-index="3" style="top:246px">5,79 zł na kilometr, średnia sieci to 5,00 zł</p>
+  <h1 class="t clip" id="t4" data-start="16" data-duration="4.4" data-track-index="2" style="top:104px">A straciła <em>co trzeciego</em> pasażera.</h1>
+  <p class="s clip" id="s4" data-start="16.8" data-duration="3.6" data-track-index="3" style="top:246px">Od września do października. Cała sieć: −3%</p>
+  <div class="clip" id="kon" data-start="20.6" data-duration="3.4" data-track-index="2"><b>Wiadomo, gdzie zajrzeć.</b><i>Analiza przychodów z kursów dla przewoźników</i><u>Działa w PGZK-Jasiel</u></div>
+  <p class="clip" id="nota" data-start="0" data-duration="24" data-track-index="5">Dane przykładowe · drogi © OpenStreetMap</p>
+</div>
+<script src="assets/siec.js"></script>
+<script>
+const W=1920,H=1080,cv=document.getElementById('scena'),g=cv.getContext('2d');
+const S={yaw:-.5,pitch:.62,zoom:1150,fx:0,fy:0,cy:640,rys:0,wys:0,kol:0,inne:1,cel:0,most:0,os:0,siec:0,spadek:0,alfa:1,bus:0,pin:0};
+const LON=22.98,LAT=50.60,K=Math.cos(LAT*Math.PI/180);
+const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>t<0?0:t>1?1:t,gl=t=>{t=cl(t);return t*t*(3-2*t)};
+// Trasy: punkty co stały odcinek, żeby rysowanie i ruch autobusów miały równe tempo.
+const linie=SIEC.lines.map((l,i)=>{
+  const p=l.path.map(([x,y])=>[(x-LON)*K,y-LAT]),d=[0];
+  for(let k=1;k<p.length;k++)d.push(d[k-1]+Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]));
+  const L=d.at(-1),n=Math.max(24,Math.min(260,Math.round(L/.0055))),q=[];
+  for(let k=0,j=0;k<=n;k++){const s=L*k/n;while(j<d.length-2&&d[j+1]<s)j++;const u=(s-d[j])/((d[j+1]-d[j])||1);q.push([lerp(p[j][0],p[j+1][0],u),lerp(p[j][1],p[j+1][1],u)])}
+  return {...l,q,L,i,h:Math.max(0,(l.zl-2.6))*.052};
+});
+const c104=linie.find(l=>l.id==='104');
+// Skala: słabe czerwone, średnia piaskowa, dobre zielone.
+const SK=[[3.3,[255,99,80]],[4.4,[246,161,111]],[5.2,[240,214,150]],[6.4,[126,214,164]]];
+function barwa(z){let i=0;while(i<SK.length-2&&z>SK[i+1][0])i++;const [a,x]=SK[i],[b,y]=SK[i+1],t=cl((z-a)/(b-a));return x.map((v,k)=>lerp(v,y[k],t))}
+const kre=[205,220,208];
+const rgb=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+function rzut(x,y,h){
+  x-=S.fx;y-=S.fy;const c=Math.cos(S.yaw),s=Math.sin(S.yaw),X=x*c-y*s,Y=x*s+y*c;
+  const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),dep=Y*sp-h*cp,per=1.9/(1.9+dep);
+  return [W/2+X*per*S.zoom,S.cy-(Y*cp+h*sp)*per*S.zoom,per,dep];
+}
+const wid=p=>p[0]>-200&&p[0]<W+200&&p[1]>-200&&p[1]<H+200;
+function siatka(){ // podłoże: siatka, która daje głębię
+  g.lineWidth=1.5;
+  for(let k=-14;k<=14;k++)for(const o of[0,1]){
+    g.beginPath();let on=false;
+    for(let m=-14;m<=14;m++){const a=k*.1,b=m*.1,p=o?rzut(a,b,0):rzut(b,a,0);if(p[2]<0||p[2]>6){on=false;continue}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true}
+    g.strokeStyle=`rgba(130,170,155,${.10*S.alfa*(1-S.most)})`;g.stroke();
+  }
+}
+function linia(l,t){
+  const moja=l===c104,a=S.alfa*(moja?1:S.inne);if(a<.01)return;
+  const pocz=(l.i%10)*.035,r=gl((S.rys-pocz)/(1-.35)),n=l.q.length-1,do_=n*r;if(do_<=0)return;
+  const w=gl((S.wys*1.5)-(l.i%15)/15*.5),h=l.h*w*(moja?1-S.cel:1),c=kre.map((v,k)=>lerp(v,barwa(l.zl)[k],S.kol));
+  const P=[],G=[];
+  for(let k=0;k<=Math.floor(do_);k++){P.push(rzut(l.q[k][0],l.q[k][1],h));if(h>.001)G.push(rzut(l.q[k][0],l.q[k][1],0))}
+  if(h>.001)for(let k=1;k<P.length;k++){ // wstęga między drogą a wysokością wyniku
+    if(!wid(P[k])&&!wid(G[k]))continue;
+    const gr=g.createLinearGradient(0,P[k][1],0,G[k][1]+.01);gr.addColorStop(0,rgb(c,.34*a));gr.addColorStop(1,rgb(c,.02*a));
+    g.fillStyle=gr;g.beginPath();g.moveTo(P[k-1][0],P[k-1][1]);g.lineTo(P[k][0],P[k][1]);g.lineTo(G[k][0],G[k][1]);g.lineTo(G[k-1][0],G[k-1][1]);g.fill();
+  }
+  const kr=(sz,al)=>{g.beginPath();P.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineWidth=sz;g.strokeStyle=rgb(c,al*a);g.stroke()};
+  kr(16,.07);kr(moja&&S.cel?lerp(4,11,S.cel):4,.92);
+  if(r<1&&P.length>1){const p=P.at(-1);kropka(p[0],p[1],9,[255,240,214],a)}
+  if(S.bus>0&&r>=1){const ile=Math.min(5,2+(l.dep.length>>2));for(let b=0;b<ile;b++){
+    let f=((t*.055/Math.max(.5,l.L)*2.4+b/ile+l.i*.137)%1)*2;if(f>1)f=2-f;const e=f*n,k=Math.min(n-1,e|0),u=e-k,q=rzut(lerp(l.q[k][0],l.q[k+1][0],u),lerp(l.q[k][1],l.q[k+1][1],u),h);
+    if(wid(q))kropka(q[0],q[1],6.5*Math.min(1.5,q[2]),[255,246,224],a*S.bus);
+  }}
+}
+function kropka(x,y,r,c,a){const gr=g.createRadialGradient(x,y,0,x,y,r*4);gr.addColorStop(0,rgb(c,.55*a));gr.addColorStop(1,rgb(c,0));g.fillStyle=gr;g.fillRect(x-r*4,y-r*4,r*8,r*8);g.fillStyle=rgb(c,a);g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function pinezka(l,f,tx,k){ // podpis wyniku stojący na linii
+  const n=l.q.length-1,q=l.q[Math.round(n*f)],h=l.h,p=rzut(q[0],q[1],h),a=gl(k);if(a<=0)return;
+  g.globalAlpha=a*S.alfa;const y=p[1]-lerp(60,120,a);g.strokeStyle=rgb(barwa(l.zl),1);g.lineWidth=4;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0],y);g.stroke();
+  g.font='800 58px Onest';const w=g.measureText(tx).width+60;g.fillStyle=rgb(barwa(l.zl),1);g.beginPath();g.roundRect(p[0]-w/2,y-88,w,92,22);g.fill();
+  g.fillStyle='#14211e';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,p[0],y-40);g.globalAlpha=1;
+}
+// Wykres: pasażerowie, kwiecień = 100. Punkty trasy 104 przechodzą na punkty wykresu.
+const MIES=['kwi','maj','cze','lip','sie','wrz','paź'],X0=180,X1=1660,Y=v=>lerp(900,400,(v-40)/80);
+const s104=c104.pax.map(v=>v/c104.pax[0]*100),sSiec=SIEC.tot.map(v=>v/SIEC.tot[0]*100);
+const pkt=(s,u)=>{const e=u*6,k=Math.min(5,e|0);return [lerp(X0,X1,u),Y(lerp(s[k],s[k+1],e-k))]};
+function wykres(){
+  if(S.os>0){g.globalAlpha=S.os*S.alfa;g.font='500 46px Onest';g.textAlign='center';g.textBaseline='alphabetic';
+    MIES.forEach((m,k)=>{const x=lerp(X0,X1,k/6);g.strokeStyle='rgba(143,161,154,.20)';g.lineWidth=2;g.beginPath();g.moveTo(x,390);g.lineTo(x,lerp(390,925,gl(S.os*1.4-k*.06)));g.stroke();g.fillStyle=k===6&&S.spadek>.5?'#ff6350':'#a9b8b0';g.fillText(m,x,975)});g.globalAlpha=1}
+  if(S.siec>0){g.beginPath();const N=180*S.siec;for(let k=0;k<=N;k++){const p=pkt(sSiec,k/180);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.lineWidth=6;g.setLineDash([4,16]);g.lineCap='round';g.strokeStyle=rgb([169,184,176],.95*S.alfa);g.stroke();g.setLineDash([]);
+    if(S.siec>.97){g.globalAlpha=gl((S.siec-.97)/.03)*S.alfa;const p=pkt(sSiec,1);g.font='700 46px Onest';g.textAlign='left';g.fillStyle='#c9d2c8';g.textBaseline='middle';g.fillText('sieć',p[0]+28,p[1]);g.globalAlpha=1}}
+  if(S.most>0){const N=240,n=c104.q.length-1,P=[];
+    for(let k=0;k<=N;k++){const u=k/N,e=u*n,j=Math.min(n-1,e|0),q=rzut(lerp(c104.q[j][0],c104.q[j+1][0],e-j),lerp(c104.q[j][1],c104.q[j+1][1],e-j),0),m=pkt(s104,u);
+      let t=cl(S.most*1.5-u*.5);t=t*t*t*(t*(6*t-15)+10);P.push([lerp(q[0],m[0],t),lerp(q[1],m[1],t)-Math.sin(t*Math.PI)*70])}
+    const c0=barwa(c104.zl),kr=(a,b,c,w,al)=>{g.beginPath();for(let k=a;k<=b;k++)k===a?g.moveTo(...P[k]):g.lineTo(...P[k]);g.lineWidth=w;g.lineJoin=g.lineCap='round';g.strokeStyle=rgb(c,al*S.alfa);g.stroke()};
+    kr(0,N,c0,30,.10);kr(0,N,c0,11,1);
+    if(S.spadek>0){const e=Math.round(lerp(200,240,S.spadek)),cz=[255,99,80];
+      if(e>200){g.beginPath();const od=200;for(let k=od;k<=e;k++){const s=pkt(sSiec,k/N);k===od?g.moveTo(...s):g.lineTo(...s)}for(let k=e;k>=od;k--)g.lineTo(...P[k]);g.closePath();g.fillStyle=rgb(cz,.20*S.alfa);g.fill();kr(od,e,cz,40,.14);kr(od,e,cz,14,1);kropka(P[e][0],P[e][1],15,cz,S.alfa)}
+      const a=gl((S.spadek-.55)/.45);if(a>0){g.globalAlpha=a*S.alfa;g.font='800 118px Onest';g.textAlign='right';g.textBaseline='middle';g.fillStyle='#ff6350';g.fillText('−'+Math.round(33*a)+'%',P[N][0]+90,P[N][1]+128);g.globalAlpha=1}}
+  }
+}
+function rysuj(t){
+  g.globalAlpha=1;const bg=g.createRadialGradient(W*.55,H*.6,100,W*.55,H*.6,1250);bg.addColorStop(0,'#1a2f2a');bg.addColorStop(1,'#0b1513');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.lineJoin='round';g.lineCap='round';
+  if(S.alfa>0){if(S.most<1)siatka();
+    const mapa=1-gl(S.most*6);
+    [...linie].sort((a,b)=>b.zl===a.zl?0:a.h-b.h).forEach(l=>{if(l===c104&&S.most>0)return;linia(l,t)});
+    if(S.pin>0){pinezka(linie.find(l=>l.id==='120'),1,'8,06 zł',S.pin*1.6);pinezka(linie.find(l=>l.id==='122'),.12,'3,35 zł',S.pin*1.6-.6)}
+    wykres();}
+  
+  const z=g.createLinearGradient(0,0,0,430);z.addColorStop(0,'rgba(11,21,19,.94)');z.addColorStop(.62,'rgba(11,21,19,.72)');z.addColorStop(1,'rgba(11,21,19,0)');g.fillStyle=z;g.fillRect(0,0,W,430);
+}
+const tl=gsap.timeline({paused:true,onUpdate:()=>rysuj(tl.time())});
+const slowa=(id,od,do_)=>{const el=document.getElementById(id);
+  const owin=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(?<= )/).forEach(w=>{const s=document.createElement('span');s.textContent=w;f.append(s)});c.replaceWith(f)}else owin(c)});owin(el);
+  tl.fromTo(el.querySelectorAll('span'),{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)',duration:.32,stagger:.075,ease:'power3.out'},od);
+  tl.fromTo(el.querySelectorAll('span'),{y:0},{y:-26,opacity:0,filter:'blur(10px)',duration:.24,ease:'power2.in',immediateRender:false},do_-.28)};
+slowa('t1',.5,5);slowa('s1',1.4,5);slowa('t2',5.05,10.7);slowa('s2',5.9,10.7);slowa('t3',11.05,14.3);slowa('s3',11.7,14.3);slowa('t4',16.05,20.4);slowa('s4',16.8,20.4);
+// 1. Sieć rysuje się z dworców i rusza ruch
+tl.fromTo(S,{rys:0},{rys:1,duration:3.6,ease:'power1.inOut'},0);
+tl.fromTo(S,{yaw:-.62,zoom:1350,pitch:.35},{yaw:-.28,zoom:1120,pitch:.72,duration:5.2,ease:'sine.inOut'},0);
+tl.fromTo(S,{bus:0},{bus:1,duration:.8},2.9);
+// 2. Wynik dostaje wysokość i kolor
+tl.fromTo(S,{wys:0},{wys:1,duration:2.2,ease:'power3.inOut'},5.1);
+tl.fromTo(S,{kol:0},{kol:1,duration:1.5,ease:'power2.inOut'},5.3);
+tl.to(S,{pitch:1.06,zoom:1500,cy:850,duration:2.6,ease:'power2.inOut'},5.1);
+tl.to(S,{yaw:.34,duration:5.7,ease:'sine.inOut'},5.2);
+tl.fromTo(S,{pin:0},{pin:1,duration:1.1,ease:'none'},7.4);tl.to(S,{pin:0,duration:.35},10.4);
+// 3. Zostaje jedna linia
+const sr=c104.q.reduce((a,p)=>[a[0]+p[0]/c104.q.length,a[1]+p[1]/c104.q.length],[0,0]);
+tl.to(S,{inne:.10,bus:.5,duration:.9,ease:'power2.inOut'},10.8);
+tl.fromTo(S,{cel:0},{cel:1,duration:1.3,ease:'power2.inOut'},10.8);
+tl.to(S,{fx:sr[0],fy:sr[1],zoom:3300,pitch:.12,yaw:.5,cy:650,duration:1.9,ease:'power3.inOut'},10.7);
+// 4. Trasa rozwija się w wykres
+tl.to(S,{inne:0,bus:0,duration:.6},13.9);
+tl.fromTo(S,{most:0},{most:1,duration:1.5,ease:'none'},14.1);
+tl.fromTo(S,{os:0},{os:1,duration:.9,ease:'power2.out'},14.8);
+tl.fromTo(S,{siec:0},{siec:1,duration:1,ease:'power2.inOut'},15.5);
+tl.fromTo(S,{spadek:0},{spadek:1,duration:.9,ease:'power3.inOut'},16.6);
+// 5. Karta końcowa
+tl.to(S,{alfa:0,duration:.5,ease:'power2.in'},20.2);
+tl.fromTo('#kon b',{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0px)',duration:.4,ease:'power3.out'},20.7);
+tl.fromTo('#kon i',{opacity:0},{opacity:1,duration:.4},21.1);
+tl.fromTo('#kon u',{opacity:0,scale:.82},{opacity:1,scale:1,duration:.55,ease:'back.out(1.5)'},21.5);
+tl.to({}, {duration:.01},23.98);
+rysuj(0);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script>
+</body>
+</html>

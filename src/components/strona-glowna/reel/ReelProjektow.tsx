@@ -51,22 +51,10 @@ export default function ReelProjektow() {
               <div className="video-caption"><span>AgriClaw / film produktu</span><strong>Cyfrowy agronom w telefonie.</strong></div>
             </div>
           </div>
-          <div className="scene transport" data-scene="jasiel" hidden>
-            <div className="scene-content">
-              <div className="scene-heading"><span>Demo dla przewoźników / transport</span><strong>Tankowanie poza normą.</strong></div>
-              <div className="transport-layout">
-                <div className="fuel">
-                  <header>Kontrola tankowania</header>
-                  <div className="fuel-measure"><span>Pojemność baku</span><b>300 l</b><i /></div>
-                  <div className="fuel-measure recorded" data-step="1"><span>Zapis tankowania</span><b>382 l</b><i /></div>
-                  <p data-step="2"><strong>+82 l</strong> do sprawdzenia</p>
-                  <img loading="lazy" className="fuel-evidence" data-step="3" src={`${assets}/jasiel-fuel-screen.webp`} alt="" />
-                </div>
-                <div className="fleet">
-                  <header><strong>Mapa floty GPS</strong><time id="fleet-time">07:50</time></header>
-                  <canvas id="fleet-map" /><p>Trasy przykładowe z osobnego dema</p>
-                </div>
-              </div>
+          <div className="scene recorded-app transport-video" data-scene="jasiel" hidden>
+            <div className="video-layout">
+              <video muted playsInline preload="none" src={`${assets}/transport-film.mp4`} poster={`${assets}/transport-film-poster.webp`} />
+              <div className="video-caption"><span>Program dla przewoźników / dane przykładowe</span><strong>Która linia zarabia?</strong></div>
             </div>
           </div>
           <div className="scene calls" data-scene="wave" hidden>

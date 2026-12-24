@@ -19,6 +19,7 @@ Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie
 
 - [Voicebot dla przychodni](https://www.infinityteam.io/branze/voicebot-dla-przychodni): rejestracja telefoniczna, przypomnienia o wizytach
 - [AI w rekrutacji](https://www.infinityteam.io/branze/ai-w-rekrutacji): selekcja CV i wstępny screening kandydatów
+- [Program dla PKS i przewoźników autobusowych](https://www.infinityteam.io/branze/program-dla-przewoznikow-autobusowych): przychód, pasażerowie i kilometry każdej linii i kursu na podstawie raportu z systemu biletowego, używany w PGZK-Jasiel
 - [Voicebot dla firm transportowych](https://www.infinityteam.io/branze/voicebot-dla-transportu): rozkłady jazdy przez telefon, statusy kursów
 - [Voicebot dla salonów i warsztatów](https://www.infinityteam.io/branze/voicebot-dla-salonow): rezerwacja terminów, przypomnienia
 - [AI w administracji publicznej](https://www.infinityteam.io/branze/ai-dla-administracji): statusy spraw, wymagane dokumenty, dostępność cyfrowa

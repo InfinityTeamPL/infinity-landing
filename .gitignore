@@ -48,3 +48,7 @@ next-env.d.ts
 
 # Local parking for unused assets (kept out of the repo)
 _unused-assets/
+
+# Robocze pliki HyperFrames
+filmy/**/.hyperframes/
+filmy/**/renders/
