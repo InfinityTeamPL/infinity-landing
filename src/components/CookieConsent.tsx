@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import s from './wspolne/wspolne.module.css';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
+  const baner = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const consent = localStorage.getItem('cookie-consent');
@@ -13,6 +14,16 @@ export default function CookieConsent() {
       setVisible(true);
     }
   }, []);
+
+  // Wysokość banera dla elementów przypiętych do dołu ekranu (postać Ady).
+  useEffect(() => {
+    const el = baner.current;
+    if (!visible || !el) return;
+    const html = document.documentElement;
+    const o = new ResizeObserver(() => html.style.setProperty('--baner-cookies', `${el.offsetHeight}px`));
+    o.observe(el);
+    return () => { o.disconnect(); html.style.removeProperty('--baner-cookies'); };
+  }, [visible]);
 
   const accept = () => {
     localStorage.setItem('cookie-consent', 'accepted');
@@ -22,7 +33,7 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className={s.cookies}>
+    <div ref={baner} className={s.cookies}>
       <div className={s.cookiesKarta}>
         <p>
           Google Maps może zapisywać pliki cookies. Nie używamy własnych cookies ani
