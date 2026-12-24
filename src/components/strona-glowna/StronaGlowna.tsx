@@ -9,7 +9,7 @@ import Footer from '@/components/Footer';
 import Asystent from '@/components/asystent/Asystent';
 import {
   FAQ, HERO, KANALY, KIEDY_NIE, KROKI, MENU,
-  REALIZACJA_JASIEL, REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
+  REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
   TERMINAL_START, USLUGI, WYROZNIKI, ZASTOSOWANIA,
 } from './tresc';
 import s from './strona-glowna.module.css';
@@ -82,12 +82,6 @@ function Hero({ ograniczony }: { ograniczony: boolean }) {
                 {HERO.ctaDrugie}
               </a>
             </div>
-          </div>
-
-          <div className={s.heroRealizacja}>
-            <p className={s.heroRealizacjaKlient}>{REALIZACJA_JASIEL.klient} · {REALIZACJA_JASIEL.proces}</p>
-            <p className={s.heroRealizacjaWynik}>{REALIZACJA_JASIEL.wynik}</p>
-            <a href={"#" + REALIZACJA_JASIEL.id} className={s.linkCiemny}>Zobacz realizację</a>
           </div>
         </div>
 
@@ -213,6 +207,11 @@ function Realizacje() {
           <article key={r.tytul} id={r.id} className={s.modul}>
             <p className={s.mono}>{r.sektor}</p>
             <h3 className={s.h3}>{r.tytul}</h3>
+            {r.wynik ? (
+              <p className={s.modulWynik}>
+                {r.wynik} <span>{r.wynikOpis}</span>
+              </p>
+            ) : null}
             <p className={s.modulOpis}>{r.opis}</p>
             <ul className={s.tagi}>
               {r.tagi.map((t) => (
@@ -220,7 +219,7 @@ function Realizacje() {
               ))}
             </ul>
             {r.link ? (
-              <a href={r.link} target="_blank" rel="noopener noreferrer" className={s.linkAkcent}>
+              <a href={r.link} {...(r.link.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className={s.linkAkcent}>
                 {r.linkEtykieta}
               </a>
             ) : null}

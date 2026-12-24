@@ -109,20 +109,17 @@ export const ZASTOSOWANIA = [
   { tytul: 'AI u Was, nie w chmurze', tresc: 'Dla danych, które nie mogą wyjść z firmy: lokalny model (Bielik, Llama) na Waszym serwerze albo komputerze, z tymi samymi agentami na wierzchu.' },
 ];
 
-export const REALIZACJA_JASIEL = {
-  id: 'realizacja-pgzk-jasiel',
-  klient: 'PGZK-Jasiel',
-  proces: 'Przypisywanie kursów do linii',
-  wynik: 'Z dnia do kilku minut',
-};
-
 export const REALIZACJE = [
   {
-    id: REALIZACJA_JASIEL.id,
-    sektor: `Transport · ${REALIZACJA_JASIEL.klient}`,
+    id: 'realizacja-pgzk-jasiel',
+    sektor: 'Transport · PGZK-Jasiel',
+    wynik: 'Z dnia do kilku minut',
+    wynikOpis: 'przypisywanie kursów do linii',
     tytul: 'Analiza przychodów z kursów dla przewoźnika',
-    opis: 'Prezes sam wgrywa miesięczne raporty XLS z systemu biletowego i widzi sieć, linię i kurs: pasażerów, kilometry, liczbę kursów, przychód na kilometr. Do tego bilety imienne policzone według gmin i lista kursów, które odstają od własnej normy. Parser znosi przesunięte kolumny, kilka wersji rozkładu w jednym pliku i pomieszane kwoty netto i brutto. Przypisanie kursów do linii, które zajmowało dzień, trwa kilka minut. Działa na produkcji od listopada 2026.',
+    opis: 'Prezes sam wgrywa miesięczne raporty XLS z systemu biletowego i widzi sieć, linię i kurs: pasażerów, kilometry, liczbę kursów, przychód na kilometr. Do tego bilety imienne policzone według gmin i lista kursów, które odstają od własnej normy. Parser znosi przesunięte kolumny, kilka wersji rozkładu w jednym pliku i pomieszane kwoty netto i brutto. Działa na produkcji od listopada 2026.',
     tagi: ['Produkcja', 'Raporty XLS', 'Bez AI, i dobrze'],
+    link: '/branze/program-dla-przewoznikow-autobusowych',
+    linkEtykieta: 'Zobacz program dla przewoźników',
   },
   {
     sektor: 'Transport · dema dla przewoźników',
@@ -178,7 +175,7 @@ export const REALIZACJE = [
     link: 'https://www.asystenciglosowi.xyz',
     linkEtykieta: 'Porozmawiaj z asystentem',
   },
-] as { id?: string; sektor: string; tytul: string; opis: string; tagi: string[]; link?: string; linkEtykieta?: string }[];
+] as { id?: string; wynik?: string; wynikOpis?: string; sektor: string; tytul: string; opis: string; tagi: string[]; link?: string; linkEtykieta?: string }[];
 
 export const WYROZNIKI = [
   { tytul: 'Sami z tego korzystamy', tresc: 'Nie odsprzedajemy cudzego oprogramowania. ClawLabs, Superkadrowa, AgriClaw i Zleć Mi To to nasze produkty i na nich sprawdzamy rzeczy, zanim zaproponujemy je klientom.' },

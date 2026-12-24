@@ -403,23 +403,18 @@
   margin-top: 1.5rem;
 }
 
-.heroRealizacja {
-  max-width: 32rem;
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid currentColor;
-}
-
-.heroRealizacjaKlient {
-  margin: 0;
-  font-family: var(--font-sg-mono), ui-monospace, monospace;
-  font-size: 0.78rem;
-}
-
-.heroRealizacjaWynik {
-  margin: 0.25rem 0;
+.modulWynik {
+  margin: 0 0 0.75rem;
+  color: var(--pomarancz);
   font-size: 1.15rem;
   font-weight: 700;
+}
+
+.modulWynik span {
+  display: block;
+  color: var(--szary);
+  font-size: 0.9rem;
+  font-weight: 400;
 }
 
 .modul[id] {
@@ -458,6 +453,13 @@
   align-self: end;
   padding-top: 1.25rem;
   border-top: 2px solid rgba(20, 5, 0, 0.25);
+}
+
+/* Miejsce na postać Ady w prawym dolnym rogu. */
+@media (min-width: 900px) {
+  .heroStopka {
+    padding-right: 5rem;
+  }
 }
 
 .spolecznosci {
@@ -529,7 +531,6 @@
   color: var(--pomarancz);
 }
 
-.heroRealizacja a,
 .statOpis a {
   text-decoration: underline;
   text-underline-offset: 3px;
