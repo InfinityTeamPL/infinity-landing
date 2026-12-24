@@ -10,7 +10,7 @@ Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie
 ## Usługi
 
 - [Agent głosowy AI](https://www.infinityteam.io/uslugi/agent-glosowy-ai): voicebot odbierający telefony całą dobę, naturalna polszczyzna, umawianie terminów i obsługa zgłoszeń
-- [Chatbot AI dla firm](https://www.infinityteam.io/uslugi/chatbot-ai): jeden agent w 23 kanałach, w tym WhatsApp, Slack, Teams i Telegram
+- [Chatbot AI dla firm](https://www.infinityteam.io/uslugi/chatbot-ai): jeden agent w 13 kanałach, w tym WhatsApp, Slack, Teams i Telegram
 - [Automatyzacja procesów AI](https://www.infinityteam.io/uslugi/automatyzacja-procesow-ai): agenci przetwarzający dokumenty, uzupełniający systemy i pilnujący terminów
 - [Automatyzacja HR i kadr](https://www.infinityteam.io/uslugi/automatyzacja-hr): selekcja CV, onboarding, dokumenty kadrowe, terminy ZUS i PIT
 - [Wszystkie usługi](https://www.infinityteam.io/uslugi): porównanie z informacją, kiedy dana usługa się nie opłaca

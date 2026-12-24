@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   Faq, Kroki, ListaCech, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Wiersz, ZobaczTakze, style,
 } from '@/components/wspolne';
+import { AUTOR } from '@/lib/autor';
 
 /* =========================================================
    BlogArticle — szablon artykułu na /blog/*. Server component,
@@ -26,6 +27,7 @@ export interface BlogArticleContent {
   howTo?: { title: string; steps: { name: string; text: string }[] };
   faq?: { question: string; answer: string }[];
   related?: { label: string; href: string }[];
+  sources?: { label: string; href: string }[]; // strony, na których sprawdziliśmy podane fakty
   ctaHeading: string;
   ctaSub: string;
 }
@@ -41,9 +43,15 @@ function buildJsonLd(c: BlogArticleContent) {
       datePublished: c.datePublished,
       dateModified: c.dateModified ?? c.datePublished,
       inLanguage: 'pl-PL',
-      author: { '@type': 'Organization', name: 'Infinity Tech', url: BASE },
+      author: {
+        '@type': 'Person',
+        name: AUTOR.imie,
+        url: AUTOR.profil,
+        worksFor: { '@type': 'Organization', name: AUTOR.firma, url: BASE },
+      },
       publisher: { '@type': 'Organization', name: 'Infinity Tech', url: BASE },
       mainEntityOfPage: `${BASE}${c.path}`,
+      ...(c.sources && { citation: c.sources.map((z) => z.href) }),
     },
     {
       '@type': 'BreadcrumbList',
@@ -88,7 +96,7 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
       <article>
         <NaglowekStrony
           dlugi
-          nad={<>{c.dateModified ? 'Aktualizacja ' : 'Opublikowano '}<time dateTime={displayDate}>{dateLabel}</time></>}
+          nad={<>{c.dateModified ? 'Aktualizacja ' : 'Opublikowano '}<time dateTime={displayDate}>{dateLabel}</time>{' · '}<a className={style.odnosnik} href={AUTOR.profil} target="_blank" rel="noopener noreferrer author">{AUTOR.imie}</a>, {AUTOR.firma}</>}
           tytul={c.title}
           lead={c.description}
         />
@@ -105,6 +113,18 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
           <Sekcja tytul={c.howTo.title}>
             <Kroki kroki={c.howTo.steps} />
           </Sekcja>
+        )}
+
+        {c.sources && c.sources.length > 0 && (
+          <Wiersz tytul="Źródła" artykul>
+            <ul className={style.zrodla}>
+              {c.sources.map((z) => (
+                <li key={z.href}>
+                  <a href={z.href} target="_blank" rel="noopener noreferrer" className={style.odnosnik}>{z.label}</a>
+                </li>
+              ))}
+            </ul>
+          </Wiersz>
         )}
 
         {c.faq && <Faq pytania={c.faq} />}

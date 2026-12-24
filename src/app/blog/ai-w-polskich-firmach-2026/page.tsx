@@ -22,6 +22,7 @@ const content: BlogArticleContent = {
   description:
     'GUS podaje 17,8% firm z AI, PARP 23%, a EY bada tylko średnie i duże firmy. Skąd te różnice, co hamuje wdrożenia i co z tych danych wynika dla małej firmy.',
   datePublished: '2026-12-09',
+  dateModified: '2026-12-24',
   sections: [
     {
       paragraphs: [
@@ -34,7 +35,7 @@ const content: BlogArticleContent = {
       heading: 'Ile polskich firm naprawdę korzysta z AI?',
       paragraphs: [
         'Najdłuższy szereg danych ma GUS. Według danych GUS za 2024 rok, które przywołuje PIE, z AI korzystało 5,9% polskich firm. Rok później 8,7%. W publikacji „Społeczeństwo informacyjne w Polsce w 2026 r.” GUS podaje już 17,8%, czyli odsetek wzrósł ponad dwukrotnie w ciągu roku.',
-        'Badanie Bilansu Kapitału Ludzkiego, które PARP i Uniwersytet Jagielloński opublikowały w 2026, pokazuje wyższy wynik: 23% firm aktywnie korzysta z AI. Kolejne 11% planuje wdrożenie, 3% widzi w tej technologii szansę, a 64% jest niezdecydowanych albo nie ma warunków, żeby cokolwiek uruchomić.',
+        'Badanie Bilansu Kapitału Ludzkiego, które PARP i Uniwersytet Jagielloński opublikowały w 2026, pokazuje wyższy wynik: 23% firm aktywnie korzysta z AI. Kolejne 11% planuje wdrożenie, 3% widzi w tej technologii szansę, 27% nie ma jeszcze zdania, a 37% nie widzi u siebie miejsca na AI.',
         'PIE w raporcie „AI w polskich przedsiębiorstwach” (wrzesień 2025) dorzuca jeszcze jedną informację, mniej optymistyczną. Aż 77% firm, które z AI nie korzystają, nie planuje tego robić, dopóki nie będzie to konieczne.',
         'Raport EY „Jak polskie firmy wdrażają AI?” (3. edycja, kwiecień 2026) nie podaje odsetka firm korzystających z AI w całej gospodarce. Pyta o coś innego: co się dzieje w średnich i dużych firmach, które już zaczęły. Do niego wrócimy niżej.',
       ],
@@ -163,6 +164,13 @@ const content: BlogArticleContent = {
     { label: 'Nasze usługi', href: '/uslugi' },
     { label: 'AI Act a chatboty: co obowiązuje od 2 sierpnia 2026', href: '/blog/ai-act-chatboty-obowiazki' },
     { label: 'RODO a chatbot i voicebot', href: '/blog/rodo-a-chatbot-i-voicebot' },
+  ],
+  sources: [
+    { label: 'GUS, Społeczeństwo informacyjne w Polsce w 2026 r.', href: 'https://stat.gov.pl/obszary-tematyczne/nauka-i-technika-spoleczenstwo-informacyjne/spoleczenstwo-informacyjne/spoleczenstwo-informacyjne-w-polsce-w-2026-r-,1,20.html' },
+    { label: 'CRN, porównanie danych GUS za 2025 i 2026 rok', href: 'https://crn.pl/aktualnosci/dwukrotnie-wiecej-polskich-firm-korzysta-z-ai-niz-w-2025-r/' },
+    { label: 'PARP i Uniwersytet Jagielloński, Sztuczna inteligencja w firmach, raport BKL 2026', href: 'https://www.parp.gov.pl/component/publications/publication/sztuczna-inteligencja-w-firmach-gotowosc-do-adopcji-kompetencje-i-potrzeby-raport-z-badan-bkl' },
+    { label: 'PIE, AI w polskich przedsiębiorstwach, wrzesień 2025 (PDF)', href: 'https://pie.net.pl/wp-content/uploads/2025/09/PointP-5-2025_AI-w-Firmach.pdf' },
+    { label: 'EY, Jak polskie firmy wdrażają AI?, 3. edycja, kwiecień 2026', href: 'https://www.ey.com/pl_pl/insights/ai/raport-ey-jak-polskie-firmy-wdrazaja-ai-gc-fy26' },
   ],
   ctaHeading: 'Od którego procesu zacząć u Was?',
   ctaSub:

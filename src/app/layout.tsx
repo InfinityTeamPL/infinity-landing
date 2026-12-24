@@ -82,7 +82,7 @@ const organizationJsonLd = {
   email: 'contact@infinityteam.io',
   telephone: '+48 735 170 951',
   description:
-    'Budujemy agentów AI, głosowych (voice AI) i tekstowych, oraz automatyzacje procesów dla firm. Obsługa klienta 24/7, kadry, sprzedaż, integracja z 23+ kanałami, hosting w Polsce.',
+    'Budujemy agentów AI, głosowych (voice AI) i tekstowych, oraz automatyzacje procesów dla firm. Obsługa klienta 24/7, kadry, sprzedaż, integracja z 13 kanałami, hosting w Polsce.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'ul. Rynek Solny 1 lok. 6',

@@ -29,7 +29,7 @@ const SERVICES = [
     href: '/uslugi/chatbot-ai',
     title: 'Chatbot AI dla firm',
     lead: 'Jeden agent wpięty w kanały, których już używacie: WhatsApp, Slack, Teams, Telegram i ponad 20 innych. Zna Waszą wiedzę firmową, a trudniejsze sprawy przekazuje człowiekowi.',
-    bullets: ['23+ kanałów komunikacji', 'Wiedza z Waszych dokumentów', 'Obsługa klienta 24/7'],
+    bullets: ['13 kanałów komunikacji', 'Wiedza z Waszych dokumentów', 'Obsługa klienta 24/7'],
   },
   {
     href: '/uslugi/automatyzacja-procesow-ai',

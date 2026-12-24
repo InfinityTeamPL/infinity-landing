@@ -4,13 +4,13 @@ import BlogArticle, { BlogArticleContent } from '@/components/BlogArticle';
 export const metadata: Metadata = {
   title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
   description:
-    'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
+    'Mały chatbot na jeden kanał kosztuje u nas od 5 000 zł netto, a utrzymanie od 249 zł miesięcznie. Zobacz rachunek dla 50 i 200 spraw.',
   alternates: { canonical: '/blog/ile-kosztuje-chatbot-ai' },
   openGraph: {
     url: '/blog/ile-kosztuje-chatbot-ai',
     title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
     description:
-      'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
+      'Mały chatbot na jeden kanał kosztuje u nas od 5 000 zł netto, a utrzymanie od 249 zł miesięcznie. Zobacz rachunek dla 50 i 200 spraw.',
     type: 'article',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -20,7 +20,7 @@ const content: BlogArticleContent = {
   path: '/blog/ile-kosztuje-chatbot-ai',
   title: 'Ile kosztuje chatbot AI dla firmy? Realne widełki cen 2026',
   description:
-    'W Infinity Tech mały chatbot na jeden kanał kosztuje od 5 000 zł netto, a utrzymanie od 249 zł netto miesięcznie. Sprawdź rachunek dla 50 i 200 spraw miesięcznie oraz koszty integracji.',
+    'Mały chatbot na jeden kanał kosztuje u nas od 5 000 zł netto, a utrzymanie od 249 zł miesięcznie. Zobacz rachunek dla 50 i 200 spraw.',
   datePublished: '2026-07-25',
   dateModified: '2026-12-11',
   sections: [
@@ -58,7 +58,7 @@ const content: BlogArticleContent = {
         'Dwa wdrożenia nazwane tak samo potrafią różnić się ceną kilkukrotnie i oba bywają uczciwie wycenione. Różnica siedzi w zakresie.',
       ],
       bullets: [
-        'Liczba kanałów waży najwięcej. Bot na stronie WWW to co innego niż agent obecny jednocześnie na WhatsAppie, Telegramie, w Teams, Slacku i na Discordzie. Obsługujemy ponad 23 kanały, tylko każdy dodatkowy to osobna konfiguracja i osobna runda testów.',
+        'Liczba kanałów waży najwięcej. Bot na stronie WWW to co innego niż agent obecny jednocześnie na WhatsAppie, Telegramie, w Teams, Slacku i na Discordzie. Obsługujemy 13 kanałów, tylko każdy dodatkowy to osobna konfiguracja i osobna runda testów.',
         'Integracje z CRM i ERP wymagają pracy po obu stronach: w systemie sprzedażowym, magazynowym albo kadrowym oraz w samym agencie. To zwykle największa pojedyncza pozycja. Im starszy system i im gorsze ma API, tym drożej. Przy systemach bez sensownego API zdarza nam się odradzić integrację zamiast ją wyceniać.',
         'Baza wiedzy przy setkach produktów albo przy procedurach i przepisach musi zostać zebrana i mieć sposób aktualizacji. Zebranie materiałów po stronie klienta potrafi zająć więcej czasu niż budowa samego agenta. To najczęstszy powód, dla którego harmonogram się rozjeżdża.',
         'Głos to wyższa półka. Voicebot rozmawia przez telefon, więc dochodzi synteza i rozpoznawanie polskiej mowy (u nas ElevenLabs), obsługa telefonii oraz strojenie naturalności rozmowy. Dochodzi też rachunek od operatora za minuty, którego przy bocie tekstowym nie ma w ogóle.',

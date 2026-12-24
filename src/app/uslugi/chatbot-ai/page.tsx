@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import SeoLanding, { SeoLandingContent } from '@/components/SeoLanding';
 
 export const metadata: Metadata = {
-  title: 'Chatbot AI dla firm. Wdrożenie i 23+ kanałów komunikacji',
+  title: 'Chatbot AI dla firm. Wdrożenie i 13 kanałów komunikacji',
   description:
-    'Chatbot AI dla firm: jeden agent na stronie www i w 23+ kanałach, WhatsApp, Teams, Slack. Wdrożenie od 5 000 zł netto. Umów bezpłatną konsultację.',
+    'Chatbot AI dla firm: jeden agent na stronie www i w 13 kanałach, WhatsApp, Teams, Slack. Wdrożenie od 5 000 zł netto. Umów bezpłatną konsultację.',
   alternates: { canonical: '/uslugi/chatbot-ai' },
   openGraph: {
     url: '/uslugi/chatbot-ai',
-    title: 'Chatbot AI dla firm, jeden agent w 23+ kanałach',
+    title: 'Chatbot AI dla firm, jeden agent w 13 kanałach',
     description:
       'Wielokanałowy chatbot AI z wiedzą firmową: strona www, WhatsApp, Slack, Teams, Telegram, Discord. Wdrożenie od 5 000 zł netto, pierwsza konsultacja bezpłatna.',
     type: 'website',
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 const content: SeoLandingContent = {
   path: '/uslugi/chatbot-ai',
   breadcrumbLabel: 'Chatbot AI dla firm',
-  h1: 'Chatbot AI dla firm, jeden agent w 23+ kanałach',
+  h1: 'Chatbot AI dla firm, jeden agent w 13 kanałach',
   lead:
-    'Chatbot AI dla firm to agent tekstowy oparty na dużych modelach językowych, który rozumie pytania klientów, odpowiada na podstawie wiedzy firmowej i działa jednocześnie na stronie www oraz w ponad 23 kanałach, od WhatsAppa po Teams. W Infinity Tech wdrażamy takie agenty od 5 000 zł netto, z bezpłatną pierwszą konsultacją.',
+    'Chatbot AI dla firm to agent tekstowy oparty na dużych modelach językowych, który rozumie pytania klientów, odpowiada na podstawie wiedzy firmowej i działa jednocześnie na stronie www oraz w 13 kanałach, od WhatsAppa po Teams. W Infinity Tech wdrażamy takie agenty od 5 000 zł netto, z bezpłatną pierwszą konsultacją.',
   sections: [
     {
       heading: 'Czym agent AI różni się od chatbota regułowego',
@@ -39,7 +39,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Chatbot wielokanałowy, czyli jedna wiedza we wszystkich kanałach',
       paragraphs: [
-        'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni na WhatsAppie, a zespół wewnętrzny siedzi na Slacku albo w Teams. Utrzymywanie osobnego bota w każdym kanale to podwójna praca i, prędzej czy później, dwie różne odpowiedzi na to samo pytanie. Dlatego budujemy jednego agenta i podpinamy go do ponad 23 kanałów komunikacji (m.in. WhatsApp, Slack, Microsoft Teams, Telegram, Discord) oraz na stronę www jako klasyczny chatbot.',
+        'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni na WhatsAppie, a zespół wewnętrzny siedzi na Slacku albo w Teams. Utrzymywanie osobnego bota w każdym kanale to podwójna praca i, prędzej czy później, dwie różne odpowiedzi na to samo pytanie. Dlatego budujemy jednego agenta i podpinamy go do 13 kanałów komunikacji (m.in. WhatsApp, Slack, Microsoft Teams, Telegram, Discord) oraz na stronę www jako klasyczny chatbot.',
         'Jeden agent obsługuje wszystkie kanały, więc masz jedną bazę wiedzy i jeden zestaw reguł dla wszystkich kanałów: klient dostaje tę samą odpowiedź niezależnie od tego, gdzie napisze. Nowy kanał dokładasz bez budowania bota od zera.',
         'Wielokanałowość ma jeden mniej oczywisty skutek uboczny. Każdy kanał ma własne ograniczenia, na przykład WhatsApp trzyma reguły dotyczące tego, kiedy firma może odezwać się pierwsza, a formatowanie odpowiedzi wygląda inaczej w Teams niż na czacie na stronie. To nie blokuje wdrożenia, ale wymaga decyzji na starcie, które kanały naprawdę są potrzebne. Zwykle wychodzi, że dwa lub trzy, a nie dwadzieścia.',
       ],
@@ -191,7 +191,7 @@ const content: SeoLandingContent = {
     {
       question: 'Z jakimi systemami można zintegrować chatbota AI?',
       answer:
-        'Standardowo podpinamy kanały komunikacji: stronę www, WhatsApp, Slack, Teams, Telegram czy Discord, łącznie ponad 23 kanały. Po stronie systemów firmowych integrujemy agenta m.in. z CRM, helpdeskiem, sklepem internetowym czy kalendarzem, dzięki czemu sprawdza statusy zamówień, zakłada zgłoszenia i umawia terminy. Jeśli system nie udostępnia API, pracujemy na eksportach danych, tylko wtedy agent widzi stan sprzed ostatniej synchronizacji, a nie stan bieżący. Zakres integracji ustalamy podczas bezpłatnej konsultacji.',
+        'Standardowo podpinamy kanały komunikacji: stronę www, WhatsApp, Slack, Teams, Telegram czy Discord, łącznie 13 kanałów. Po stronie systemów firmowych integrujemy agenta m.in. z CRM, helpdeskiem, sklepem internetowym czy kalendarzem, dzięki czemu sprawdza statusy zamówień, zakłada zgłoszenia i umawia terminy. Jeśli system nie udostępnia API, pracujemy na eksportach danych, tylko wtedy agent widzi stan sprzed ostatniej synchronizacji, a nie stan bieżący. Zakres integracji ustalamy podczas bezpłatnej konsultacji.',
     },
     {
       question: 'Czy klienci nie wolą rozmawiać z człowiekiem?',
@@ -210,7 +210,7 @@ const content: SeoLandingContent = {
   },
   serviceName: 'Chatbot AI dla firm',
   serviceDescription:
-    'Wdrożenia wielokanałowych chatbotów AI dla firm: agent tekstowy na stronie www i w ponad 23 kanałach komunikacji, z wiedzą firmową i przekazywaniem rozmów do człowieka.',
+    'Wdrożenia wielokanałowych chatbotów AI dla firm: agent tekstowy na stronie www i w 13 kanałach komunikacji, z wiedzą firmową i przekazywaniem rozmów do człowieka.',
   related: [
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Voicebot czy chatbot: co wybrać', href: '/blog/voicebot-czy-chatbot' },
