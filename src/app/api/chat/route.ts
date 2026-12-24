@@ -2,11 +2,10 @@ import Anthropic from '@anthropic-ai/sdk';
 import { NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/api-utils';
 import {
-  MAX_TUR, MAX_ZNAKOW, POWITANIE, PUSTE_ZLECENIE, sprawdzOdpowiedz, tekstZFragmentu,
+  MAX_TUR, MAX_ZNAKOW, PUSTE_ZLECENIE, sprawdzOdpowiedz, tekstZFragmentu,
   type Odpowiedz, type Wiadomosc, type Zdarzenie,
 } from '@/lib/asystent';
 import { INSTRUKCJA, SCHEMAT } from '@/lib/asystent-wiedza';
-import { guidedReply } from '@/lib/consultation';
 
 export const maxDuration = 60;
 
@@ -20,19 +19,39 @@ function poprawnaHistoria(x: unknown): x is Wiadomosc[] {
       m.content.length <= (i % 2 ? 4000 : MAX_ZNAKOW));
 }
 
+/** Pytania trybu podstawowego, po kolei. Odpowiedź rozmówcy trafia do pola, o które pytaliśmy. */
+const KROKI = [
+  { pole: 'proces', pytanie: 'Jaką pracę miałby przejąć agent?', chips: ['Odbieranie telefonów', 'Odpisywanie na zapytania', 'Faktury i dokumenty'] },
+  { pole: 'branza', pytanie: 'Czym zajmuje się firma i ile osób przy tym pracuje?', chips: ['Usługi, do 10 osób', 'Handel, do 50 osób', 'Większa firma'] },
+  { pole: 'skala', pytanie: 'Ile takich spraw macie w typowym tygodniu?', chips: ['Do 50 tygodniowo', 'Około 150 tygodniowo', 'Jeszcze nie wiem'] },
+  { pole: 'systemy', pytanie: 'Z jakich programów i kanałów korzystacie przy tej pracy?', chips: ['Telefon i kalendarz', 'Poczta i Excel', 'Jeszcze nie wiem'] },
+] as const;
+
 /** Prosta rozmowa według scenariusza, gdy nie ma klucza albo model nie odpowiada. */
 function odpowiedzPodstawowa(historia: Wiadomosc[]): Odpowiedz {
-  const r = guidedReply('pricing', [{ role: 'assistant', content: POWITANIE }, ...historia]);
-  const pole = (nazwa: string) => {
-    const v = r.brief.match(new RegExp(`^${nazwa}: (.+)$`, 'm'))?.[1] ?? '';
-    return v === 'Do ustalenia' ? '' : v;
-  };
-  const zlecenie = { ...PUSTE_ZLECENIE, proces: pole('Proces'), skala: pole('Skala'), systemy: pole('System') };
+  const zlecenie = { ...PUSTE_ZLECENIE };
+  const wypowiedzi = historia.filter((m) => m.role === 'user').map((m) => m.content.trim());
+  let krok = 0;
+  for (const w of wypowiedzi) {
+    // Pytanie rozmówcy nie jest odpowiedzią na nasze, więc nie wypełnia pola.
+    if (krok >= KROKI.length || w.endsWith('?')) continue;
+    if (/^(jeszcze )?nie wiem/i.test(w)) {
+      if (krok > 0) krok += 1;
+      continue;
+    }
+    zlecenie[KROKI[krok].pole] = w.slice(0, 300);
+    krok += 1;
+  }
+  const ostatnia = wypowiedzi[wypowiedzi.length - 1];
+  const wstep = /koszt|cen[aęyn]|ile (to )?(zapłac|kosztuj)/i.test(ostatnia)
+    ? 'Małe wdrożenie zaczyna się od 5 000 zł netto, a utrzymanie kosztuje 249, 499 albo 799 zł netto miesięcznie. '
+    : ostatnia.endsWith('?') ? 'Na to najlepiej odpowie zespół, dopisz to pytanie do zamówienia. ' : '';
+  const nastepny = KROKI[krok];
   return {
-    text: r.text,
-    chips: r.chips.filter((c) => c !== 'Pokaż podsumowanie'),
+    text: wstep + (nastepny?.pytanie ?? 'Mam już najważniejsze rzeczy. Sprawdź zamówienie pod rozmową i wyślij je, a zespół wróci z odpowiedzią.'),
+    chips: nastepny ? [...nastepny.chips] : [],
     zlecenie,
-    gotowe: !!zlecenie.proces && !!(zlecenie.skala || zlecenie.systemy),
+    gotowe: !!zlecenie.proces && krok >= 3,
     strona: '',
   };
 }
