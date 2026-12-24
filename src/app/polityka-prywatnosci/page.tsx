@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
     <>
       <Okruszki nazwa="Polityka prywatności" sciezka="/polityka-prywatnosci" />
       <Podstrona tutaj="Polityka Prywatności">
-        <NaglowekStrony tytul="Polityka Prywatności" nad="Ostatnia aktualizacja: 11 grudnia 2026 r." />
+        <NaglowekStrony tytul="Polityka Prywatności" nad="Ostatnia aktualizacja: 24 grudnia 2026 r." />
         <div className={style.kolumnaProzy}>
           <article className={style.proza}>
 
@@ -76,9 +76,10 @@ export default function PrivacyPolicyPage() {
               <h3>2.3. Chat AI (Asystent)</h3>
               <p>
                 Nasz Serwis udostępnia chatbota opartego na sztucznej inteligencji. Treści, które wpisujesz
-                w oknie czatu, wraz z historią rozmowy mogą być przesyłane do modelu OpenAI bezpośrednio lub przez Vercel AI Gateway w celu wygenerowania
-                odpowiedzi. Strona utrzymuje historię rozmowy
-                w pamięci Twojej przeglądarki na czas trwania sesji. Jeśli wybierzesz wysyłkę do zespołu, edytowany przez Ciebie opis i adres e-mail przekazujemy przez Resend do firmowej skrzynki i stosujemy okres przechowywania jak dla formularza kontaktowego.
+                w oknie czatu, wraz z historią rozmowy są przesyłane do modelu językowego w celu wygenerowania
+                odpowiedzi. Czat Ady na stronie głównej korzysta z modelu Claude firmy Anthropic, a rozmowy na stronach
+                cennika i voicebota z modelu OpenAI, bezpośrednio lub przez Vercel AI Gateway. Strona utrzymuje historię rozmowy
+                w pamięci Twojej przeglądarki na czas trwania sesji. Jeśli wybierzesz wysyłkę do zespołu, edytowany przez Ciebie opis, adres e-mail i opcjonalnie numer telefonu przekazujemy przez Resend do firmowej skrzynki i stosujemy okres przechowywania jak dla formularza kontaktowego.
               </p>
               <p>
                 Korzystanie z chatbota jest całkowicie dobrowolne. Zalecamy, aby nie podawać w czacie
@@ -166,9 +167,18 @@ export default function PrivacyPolicyPage() {
                 <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Polityka prywatności Resend</a>.
               </p>
 
+              <h3>Anthropic, PBC (sztuczna inteligencja)</h3>
+              <p>
+                Wiadomości z czatu Ady na stronie głównej są przesyłane do API Anthropic (model Claude) w celu
+                wygenerowania odpowiedzi. Anthropic nie używa danych przesyłanych przez komercyjne API do trenowania modeli,
+                a ze względów bezpieczeństwa przechowuje je przez ograniczony czas, co do zasady do 30 dni.
+                Siedziba: Stany Zjednoczone.{' '}
+                <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Polityka prywatności Anthropic</a>.
+              </p>
+
               <h3>OpenAI, LLC (sztuczna inteligencja)</h3>
               <p>
-                Treść wiadomości z chatbota jest przesyłana do API OpenAI w celu wygenerowania odpowiedzi.
+                Treść rozmów z Adą na stronach cennika i voicebota jest przesyłana do API OpenAI w celu wygenerowania odpowiedzi.
                 Dane przesyłane przez API nie są wykorzystywane przez OpenAI do trenowania modeli
                 sztucznej inteligencji. Siedziba: Stany Zjednoczone.{' '}
                 <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">Polityka prywatności OpenAI</a>.
@@ -198,7 +208,7 @@ export default function PrivacyPolicyPage() {
               <h2>5. Transfer danych poza Europejski Obszar Gospodarczy</h2>
               <p>
                 W związku z korzystaniem z usług podmiotów mających siedzibę w Stanach Zjednoczonych
-                (Resend, OpenAI, Google, Vercel), Twoje dane mogą być przekazywane poza Europejski Obszar
+                (Resend, Anthropic, OpenAI, Google, Vercel), Twoje dane mogą być przekazywane poza Europejski Obszar
                 Gospodarczy. Każdy transfer odbywa się na podstawie odpowiednich zabezpieczeń prawnych:
                 standardowych klauzul umownych (SCC) zatwierdzonych przez Komisję Europejską zgodnie
                 z art. 46 ust. 2 RODO lub decyzji Komisji Europejskiej stwierdzającej odpowiedni
@@ -234,7 +244,7 @@ export default function PrivacyPolicyPage() {
                     </tr>
                     <tr>
                       <td>Chat AI</td>
-                      <td>Historia w interfejsie do końca sesji. Wysłane zgłoszenie jak w formularzu kontaktowym.</td>
+                      <td>Historia w przeglądarce do końca sesji, u dostawcy modelu co do zasady do 30 dni. Wysłane zgłoszenie jak w formularzu kontaktowym.</td>
                     </tr>
                     <tr>
                       <td>Logi serwera</td>
@@ -248,7 +258,7 @@ export default function PrivacyPolicyPage() {
                 {[
                   { rodzaj: 'Formularz kontaktowy', okres: 'Do 2 lat od ostatniego kontaktu, chyba że dalsze przechowywanie jest wymagane prawem' },
                   { rodzaj: 'Newsletter / lista oczekujących', okres: 'Do momentu cofnięcia zgody (wypisania się)' },
-                  { rodzaj: 'Chat AI', okres: 'Historia w interfejsie do końca sesji. Wysłane zgłoszenie jak w formularzu kontaktowym.' },
+                  { rodzaj: 'Chat AI', okres: 'Historia w przeglądarce do końca sesji, u dostawcy modelu co do zasady do 30 dni. Wysłane zgłoszenie jak w formularzu kontaktowym.' },
                   { rodzaj: 'Logi serwera', okres: 'Do 30 dni' },
                 ].map((row, i) => (
                   <div key={i} className={style.dokRamka}>
@@ -284,10 +294,10 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 <strong>Chat AI w Serwisie</strong> jest narzędziem generującym
-                odpowiedzi na podstawie modelu językowego dostarczanego przez OpenAI.
-                Wiadomości wpisywane w oknie czatu są przetwarzane przez model, również za pośrednictwem Vercel AI Gateway, w celu
-                wygenerowania odpowiedzi. Zgodnie z warunkami korzystania z API OpenAI, dane przesyłane
-                przez interfejs API nie są wykorzystywane do trenowania ani ulepszania modeli OpenAI.
+                odpowiedzi na podstawie modeli językowych Anthropic (Claude) i OpenAI.
+                Wiadomości wpisywane w oknie czatu są przetwarzane przez model wyłącznie w celu
+                wygenerowania odpowiedzi. Zgodnie z warunkami obu dostawców dane przesyłane przez interfejs API
+                nie są domyślnie wykorzystywane do trenowania ich modeli.
               </p>
               <p>
                 <strong>Infinity Tech nie wykorzystuje Twoich danych osobowych
