@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
     const payload = await request.json();
     const { name, email, phone, message, zgoda } = payload;
-    const channel = payload.source === 'ada-voicebot' ? 'Ada · Voicebot' : payload.source === 'ada-pricing' ? 'Ada · Cennik' : '';
+    const channel = payload.source === 'ada-voicebot' ? 'Ada · Voicebot' : payload.source === 'ada-pricing' ? 'Ada · Cennik' : payload.source === 'ada-czat' ? 'Ada · Zamówienie z czatu' : '';
     const key = request.headers.get('Idempotency-Key');
     const submission = channel && key && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(key) ? key : undefined;
 

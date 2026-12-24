@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import { Linkedin, Mail } from 'lucide-react';
 import { handleMailto } from '@/lib/mailto';
 import Footer from '@/components/Footer';
-import ChatWidget from '@/components/ChatWidget';
+import Asystent from '@/components/asystent/Asystent';
 import {
   FAQ, HERO, KANALY, KIEDY_NIE, KROKI, MENU,
   REALIZACJA_JASIEL, REALIZACJE, SILNIK_CECHY, SKROTY, SOCIAL, STATYSTYKI, STOS, TERMINAL_ROZMOWA,
@@ -669,7 +669,7 @@ export default function StronaGlowna({ fontClass }: { fontClass: string }) {
         <Footer />
       </main>
 
-      <ChatWidget />
+      <Asystent />
     </div>
   );
 }

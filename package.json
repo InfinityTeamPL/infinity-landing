@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "clsx": "^2.1.1",
     "geist": "^1.7.0",
     "gsap": "^3.12.5",
