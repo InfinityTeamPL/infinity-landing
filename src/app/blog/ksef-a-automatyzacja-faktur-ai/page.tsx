@@ -22,25 +22,26 @@ const content: BlogArticleContent = {
   description:
     'KSeF uporządkował format faktur, ale nie cały obieg kosztów. Gdzie agent AI pomaga przy dekretacji i płatnościach, a gdzie XML wystarcza bez żadnej AI.',
   datePublished: '2026-12-09',
+  dateModified: '2026-12-24',
   sections: [
     {
       paragraphs: [
         'Od kwietnia 2026 prawie każda faktura między polskimi firmami powstaje w Krajowym Systemie e-Faktur. Od stycznia 2027 dołączają ostatni, czyli najmniejsi sprzedawcy, którzy do tej pory mogli wystawiać faktury po staremu. Księgowość dostaje więc dokumenty w jednym formacie, z jednego miejsca, z numerem nadanym przez system.',
         'Brzmi jak koniec ręcznego przepisywania faktur. I w dużej części tak jest. Tylko że przepisywanie było najprostszą częścią obiegu kosztów. Zostaje pytanie, na jakie konto i do jakiego projektu zaksięgować wydatek, czy faktura zgadza się z zamówieniem, czy przelew poszedł na właściwy rachunek. KSeF tego za nikogo nie rozstrzyga.',
-        'Ten tekst jest o tym, gdzie w obiegu faktur po KSeF ma sens agent AI, a gdzie wystarczy zwykły program, bo dane są już poukładane. Najpierw jednak zastrzeżenie. Jesteśmy firmą technologiczną, nie biurem rachunkowym ani doradcą podatkowym. Terminy poniżej sprawdziliśmy na stronach Ministerstwa Finansów i w aktualnych źródłach branżowych, stan na 9 grudnia 2026. Jak rozliczyć konkretną fakturę, ustalcie z księgową albo doradcą.',
+        'Ten tekst jest o tym, gdzie w obiegu faktur po KSeF ma sens agent AI, a gdzie wystarczy zwykły program, bo dane są już poukładane. Najpierw jednak zastrzeżenie. Jesteśmy firmą technologiczną, nie biurem rachunkowym ani doradcą podatkowym. Terminy poniżej sprawdziliśmy na stronach Ministerstwa Finansów i w aktualnych źródłach branżowych, stan na 24 grudnia 2026. Jak rozliczyć konkretną fakturę, ustalcie z księgową albo doradcą.',
       ],
     },
     {
       heading: 'Jakie terminy KSeF obowiązują, a jakie dopiero przed nami?',
       paragraphs: [
-        'Harmonogram był kilka razy przesuwany, więc w internecie krąży sporo wersji. Daty poniżej pochodzą z serwisu Ministerstwa Finansów ksef.podatki.gov.pl. Wyjątek to kary: ustawa o ich przesunięciu nie jest jeszcze opublikowana, więc jej stan opisujemy za źródłami branżowymi.',
+        'Harmonogram był kilka razy przesuwany, więc w internecie krąży sporo wersji. Daty poniżej pochodzą z serwisu Ministerstwa Finansów ksef.podatki.gov.pl. Wyjątek to kary: tu opieramy się na informacji Kancelarii Prezydenta o podpisanej ustawie.',
       ],
       bullets: [
         '1 lutego 2026: obowiązek wystawiania faktur w KSeF objął firmy, których sprzedaż z VAT przekroczyła 200 mln zł w 2024 roku. Od tego samego dnia wszyscy podatnicy odbierają faktury przez KSeF.',
         '1 kwietnia 2026: obowiązek wystawiania objął pozostałe firmy.',
         'Do 31 grudnia 2026: można jeszcze wystawiać faktury poza KSeF, papierowe albo elektroniczne, jeśli miesięczna sprzedaż z VAT udokumentowana takimi fakturami nie przekracza 10 000 zł. Do końca roku można też wystawiać faktury z kasy rejestrującej.',
         '1 stycznia 2027: oba wyjątki wygasają. Paragon z NIP-em do 450 zł przestaje być fakturą uproszczoną. Przy przelewach między czynnymi podatnikami VAT trzeba podawać numer KSeF faktury albo identyfikator płatności zbiorczej, także w podzielonej płatności. Ministerstwo w swoich odpowiedziach na pytania pisze, że odroczenia tego obowiązku nie planuje.',
-        'Kary z art. 106ni ustawy o VAT według obowiązujących przepisów mają działać od 1 stycznia 2027. Sejm uchwalił 6 listopada 2026 ustawę, która przesuwa je na 1 stycznia 2028, a Senat przyjął ją pod koniec listopada bez poprawek. Gdy to piszemy, ustawa czeka na podpis prezydenta i musi zostać opublikowana przed końcem roku.',
+        'Kary z art. 106ni ustawy o VAT miały działać od 1 stycznia 2027. Ustawa z 6 listopada 2026 przesuwa je na 1 stycznia 2028, prezydent podpisał ją 16 grudnia 2026. Ma wejść w życie 31 grudnia. Publikacji w Dzienniku Ustaw nie udało nam się jeszcze potwierdzić, więc sprawdźcie ją przed końcem roku.',
       ],
     },
     {
@@ -120,7 +121,7 @@ const content: BlogArticleContent = {
       heading: 'Czego ten tekst nie rozstrzyga?',
       paragraphs: [
         'Nie mówi, jak zaksięgować konkretny wydatek, jak rozliczyć fakturę wystawioną w trybie awaryjnym ani co zrobić z fakturą, która trafiła do Was przez KSeF, choć niczego nie zamawialiście. To pytania do księgowej albo doradcy podatkowego. Agent może taką sprawę wychwycić i opisać, ale decyzja podatkowa nie należy ani do niego, ani do nas.',
-        'Nie wiemy też, jak urzędy skarbowe będą w praktyce podchodzić do błędów w pierwszym roku pełnego KSeF, i nie będziemy udawać, że wiemy. Jeśli ustawa przesuwająca kary zostanie podpisana, 2027 będzie rokiem, w którym da się spokojnie poukładać obieg. Lepiej wykorzystać go na to niż czekać na 2028.',
+        'Nie wiemy też, jak urzędy skarbowe będą w praktyce podchodzić do błędów w pierwszym roku pełnego KSeF, i nie będziemy udawać, że wiemy. Skoro kary przesunięto, 2027 będzie rokiem, w którym da się spokojnie poukładać obieg. Lepiej wykorzystać go na to niż czekać na 2028.',
       ],
     },
   ],
@@ -158,7 +159,7 @@ const content: BlogArticleContent = {
     {
       question: 'Czy kary za KSeF zostały przesunięte na 2028 rok?',
       answer:
-        'Na dzień 9 grudnia 2026 jeszcze nie ostatecznie. Ustawa przesuwająca kary z art. 106ni ustawy o VAT na 1 stycznia 2028 przeszła przez Sejm i Senat i czeka na podpis prezydenta. Bez jej publikacji przed końcem roku kary obowiązywałyby od 1 stycznia 2027. Przesunięcie nie dotyczy obowiązku korzystania z KSeF ani odpowiedzialności karnej skarbowej.',
+        'Tak, ustawa przesuwająca kary z art. 106ni ustawy o VAT na 1 stycznia 2028 została podpisana 16 grudnia 2026 i ma wejść w życie 31 grudnia. Na dzień 24 grudnia nie potwierdziliśmy jeszcze jej publikacji w Dzienniku Ustaw. Przesunięcie nie dotyczy obowiązku korzystania z KSeF ani odpowiedzialności karnej skarbowej.',
     },
     {
       question: 'Czy do faktur z KSeF potrzebne jest AI?',
@@ -187,6 +188,12 @@ const content: BlogArticleContent = {
     { label: 'Jak wdrożyć AI w firmie krok po kroku', href: '/blog/jak-wdrozyc-ai-w-firmie' },
     { label: 'RODO a chatbot i voicebot: gdzie trafiają dane', href: '/blog/rodo-a-chatbot-i-voicebot' },
     { label: 'Ile kosztuje wdrożenie AI', href: '/cennik' },
+  ],
+  sources: [
+    { label: 'Ministerstwo Finansów, Od kiedy trzeba wystawiać faktury w KSeF', href: 'https://ksef.podatki.gov.pl/od-kiedy-trzeba-wystawiac-faktury-w-ksef/' },
+    { label: 'Ministerstwo Finansów, Sprzedaż poniżej 10 000 zł', href: 'https://ksef.podatki.gov.pl/ponizej-10-000-zl/' },
+    { label: 'Ministerstwo Finansów, Pytania i odpowiedzi KSeF 2.0', href: 'https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20/' },
+    { label: 'Prezydent RP, ustawy podpisane w grudniu 2026 r. (druk 3245)', href: 'https://www.prezydent.pl/prawo/ustawy-podpisane/ustawy-podpisane-w-grudniu-2026-r,132344' },
   ],
   ctaHeading: 'Sprawdźmy, co w Waszym obiegu faktur warto oddać agentowi',
   ctaSub:

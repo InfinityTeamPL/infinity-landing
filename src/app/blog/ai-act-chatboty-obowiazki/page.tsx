@@ -22,7 +22,7 @@ const content: BlogArticleContent = {
   description:
     'Kiedy poinformować rozmówcę, że rozmawia z AI? Sprawdź przykładowe powitanie na czacie i infolinii oraz wyjątek z art. 50 AI Act.',
   datePublished: '2026-07-26',
-  dateModified: '2026-12-12',
+  dateModified: '2026-12-24',
   sections: [
     {
       paragraphs: [
@@ -163,6 +163,11 @@ const content: BlogArticleContent = {
     { label: 'AI w rekrutacji', href: '/branze/ai-w-rekrutacji' },
     { label: 'AI dla kancelarii prawnej', href: '/branze/ai-dla-kancelarii' },
     { label: 'Ile kosztuje wdrożenie AI', href: '/cennik' },
+  ],
+  sources: [
+    { label: 'AI Act, rozporządzenie (UE) 2024/1689', href: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj/pol' },
+    { label: 'Komisja Europejska, pytania i odpowiedzi o art. 50 AI Act', href: 'https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act' },
+    { label: 'Komisja Europejska, harmonogram stosowania AI Act', href: 'https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act' },
   ],
   ctaHeading: 'Sprawdzimy powitanie Waszego agenta',
   ctaSub:

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     url: '/branze/chatbot-dla-sklepu-internetowego',
     title: 'Chatbot dla sklepu internetowego — obsługa klienta AI w e-commerce',
     description:
-      'Agent AI dla e-commerce: status zamówienia i przesyłki, zwroty, pytania przedzakupowe, szczyty sprzedażowe. Ponad 23 kanały, dane na serwerach w Polsce.',
+      'Agent AI dla e-commerce: status zamówienia i przesyłki, zwroty, pytania przedzakupowe, szczyty sprzedażowe. 13 kanałów, dane na serwerach w Polsce.',
     type: 'website',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -23,7 +23,7 @@ const content: SeoLandingContent = {
   lead: 'Chatbot dla sklepu internetowego to agent AI, który odpowiada klientom na czacie na stronie, w Messengerze, na WhatsAppie i w mailu. Sprawdza status paczki, tłumaczy zasady zwrotu, mówi czy dany rozmiar jest na stanie, a trudniejsze sprawy przekazuje obsłudze razem z całą historią rozmowy. Działa też w nocy i w Black Friday.',
   serviceName: 'Chatbot AI dla sklepu internetowego',
   serviceDescription:
-    'Wdrożenie chatbota AI w sklepie internetowym: obsługa pytań o status zamówienia i przesyłki, zwroty i reklamacje, dostępność wariantów oraz pytania przedzakupowe. Czat na stronie i ponad 23 kanały komunikacji, dane na serwerach w Polsce, zgodnie z RODO.',
+    'Wdrożenie chatbota AI w sklepie internetowym: obsługa pytań o status zamówienia i przesyłki, zwroty i reklamacje, dostępność wariantów oraz pytania przedzakupowe. Czat na stronie i 13 kanałów komunikacji, dane na serwerach w Polsce, zgodnie z RODO.',
   sections: [
     {
       heading: 'Gdzie jest moja paczka, czyli największy wolumen w każdym sklepie',
@@ -59,7 +59,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Jeden agent, wiele kanałów i tydzień Black Friday',
       paragraphs: [
-        'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni w Messengerze pod postem, część na WhatsAppie, reszta mailem, który ląduje w skrzynce sklep@. Utrzymywanie osobnego bota w każdym miejscu to podwójna robota i cztery różne odpowiedzi na to samo pytanie. Budujemy więc jednego agenta z jedną bazą wiedzy i podpinamy go do wybranych kanałów, a obsługujemy ich ponad 23. Może działać w jednym albo w kilku naraz.',
+        'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni w Messengerze pod postem, część na WhatsAppie, reszta mailem, który ląduje w skrzynce sklep@. Utrzymywanie osobnego bota w każdym miejscu to podwójna robota i cztery różne odpowiedzi na to samo pytanie. Budujemy więc jednego agenta z jedną bazą wiedzy i podpinamy go do wybranych kanałów, a obsługujemy ich 13. Może działać w jednym albo w kilku naraz.',
         'Szczyty to drugi powód, dla którego sklepy w ogóle o tym myślą. W tygodniu Black Friday i w grudniu ruch na czacie potrafi się zwielokrotnić z dnia na dzień, a zespół obsługi zostaje ten sam, bo nikt nie zatrudni czterech osób na dziesięć dni. Agent obsługuje wiele rozmów jednocześnie, więc kolejka nie rośnie razem z ruchem. Warto to uruchomić z zapasem, najlepiej miesiąc przed sezonem, żeby zdążyć poprawić odpowiedzi na spokojnie.',
         'Dane klientów, transkrypcje rozmów i numery zamówień trzymamy na serwerach w Polsce, zgodnie z RODO. Ze sklepem podpisujemy umowę powierzenia przetwarzania danych, w której ustalamy okres przechowywania rozmów i dostęp do nich.',
         'Publicznego wdrożenia w e-commerce, którym moglibyśmy się tu pochwalić, nie mamy i nie zamierzamy takiego wymyślać. Kliknąć da się nasze dema głosowe: pod asystenci-glosowi.vercel.app stoi pięciu asystentów branżowych, a pod pks-gryfice-demo.vercel.app agent odpowiadający na pytania o rozkłady jazdy na publicznych danych przewoźnika, który naszym klientem nie jest. Oba zbudowaliśmy sami, do pokazywania. Poza tym prowadzimy własne produkty, platformę ClawLabs i Superkadrową, więc układ „agent, baza wiedzy, integracje" znamy również od strony kogoś, komu ten system musi działać każdego dnia.',
@@ -191,7 +191,7 @@ const content: SeoLandingContent = {
     {
       question: 'W jakich kanałach może działać agent?',
       answer:
-        'Obsługujemy ponad 23 kanały komunikacji. W e-commerce najczęściej używane to czat na stronie sklepu, Messenger, WhatsApp i skrzynka mailowa obsługi. Agent może pracować w jednym kanale albo w kilku naraz, korzystając z tej samej bazy wiedzy, więc odpowiedź na to samo pytanie nie różni się w zależności od miejsca. Jeśli sklep odbiera też telefony, ten sam agent może dostać głos oparty na ElevenLabs, ale to już osobny temat i osobna wycena.',
+        'Obsługujemy 13 kanałów komunikacji. W e-commerce najczęściej używane to czat na stronie sklepu, Messenger, WhatsApp i skrzynka mailowa obsługi. Agent może pracować w jednym kanale albo w kilku naraz, korzystając z tej samej bazy wiedzy, więc odpowiedź na to samo pytanie nie różni się w zależności od miejsca. Jeśli sklep odbiera też telefony, ten sam agent może dostać głos oparty na ElevenLabs, ale to już osobny temat i osobna wycena.',
     },
     {
       question: 'Czy chatbot zastąpi nasze biuro obsługi klienta?',

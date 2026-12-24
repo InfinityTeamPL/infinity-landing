@@ -45,7 +45,7 @@ const content: SeoLandingContent = {
       bullets: [
         'Najwięcej waży zakres. Jeden dobrze zdefiniowany proces, na przykład odpowiadanie na powtarzalne pytania klientów, to mały zakres. Kilka procesów naraz albo agent podejmujący decyzje w wielu krokach to już zupełnie inna wycena.',
         'Agent, który tylko rozmawia, jest tańszy od takiego, który sprawdza status zamówienia w Waszym systemie, zakłada zgłoszenie w CRM albo wypełnia dokumenty kadrowe. Każda integracja to osobna robota.',
-        'Chatbot na stronie WWW to jedno. Ten sam agent dostępny w WhatsAppie, na Teams, Slacku i Telegramie (obsługujemy ponad 23 kanały) wymaga osobnej konfiguracji i osobnych testów w każdym z nich.',
+        'Chatbot na stronie WWW to jedno. Ten sam agent dostępny w WhatsAppie, na Teams, Slacku i Telegramie (obsługujemy 13 kanałów) wymaga osobnej konfiguracji i osobnych testów w każdym z nich.',
         'Zostaje jeszcze Wasza baza wiedzy. Uporządkowane FAQ i spisane procedury skracają wdrożenie. Gorzej, gdy wiedza siedzi w mailach i w głowach pracowników. Najpierw trzeba ją stamtąd wyciągnąć, a to zwykle trwa dłużej, niż wszystkim się na starcie wydaje. To zresztą najczęstszy powód, dla którego termin się przesuwa, i prawie nigdy nie leży po stronie technologii.',
       ],
     },

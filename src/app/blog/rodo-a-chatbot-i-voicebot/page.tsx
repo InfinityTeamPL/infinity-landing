@@ -22,6 +22,7 @@ const content: BlogArticleContent = {
   description:
     'Kto odpowiada za dane z rozmowy z agentem AI, gdzie fizycznie leżą nagrania, co musi znaleźć się w umowie powierzenia i kiedy potrzebna jest ocena skutków.',
   datePublished: '2026-07-26',
+  dateModified: '2026-12-24',
   sections: [
     {
       paragraphs: [
@@ -142,6 +143,10 @@ const content: BlogArticleContent = {
     { label: 'Voicebot dla przychodni', href: '/branze/voicebot-dla-przychodni' },
     { label: 'AI dla kancelarii prawnej', href: '/branze/ai-dla-kancelarii' },
     { label: 'Ile kosztuje wdrożenie AI', href: '/cennik' },
+  ],
+  sources: [
+    { label: 'RODO, rozporządzenie (UE) 2016/679: art. 6, 13, 28 i 35', href: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/pol' },
+    { label: 'AI Act, rozporządzenie (UE) 2024/1689', href: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj/pol' },
   ],
   ctaHeading: 'Przejdziemy przez te pytania na Waszym przypadku',
   ctaSub:

@@ -22,6 +22,7 @@ const content: BlogArticleContent = {
   description:
     'Czym są Bielik i PLLuM, które ich wersje wolno używać komercyjnie i kiedy polski model na własnym serwerze ma sens, a kiedy lepszy jest duży model z API.',
   datePublished: '2026-12-09',
+  dateModified: '2026-12-24',
   sections: [
     {
       paragraphs: [
@@ -179,6 +180,16 @@ const content: BlogArticleContent = {
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },
     { label: 'Agent AI a chatbot', href: '/blog/agent-ai-a-chatbot' },
     { label: 'Ile kosztuje wdrożenie AI', href: '/cennik' },
+  ],
+  sources: [
+    { label: 'Karta modelu Bielik-11B-v3.2-Instruct, Hugging Face', href: 'https://huggingface.co/speakleash/Bielik-11B-v3.2-Instruct' },
+    { label: 'Strona projektu Bielik', href: 'https://bielik.ai/' },
+    { label: 'Modele PLLuM Ministerstwa Cyfryzacji, Hugging Face', href: 'https://huggingface.co/CYFRAGOVPL' },
+    { label: 'Karta modelu PLLuM-12B-nc-instruct-2412, Hugging Face', href: 'https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-instruct-2412' },
+    { label: 'Ministerstwo Cyfryzacji, premiera PLLuM, 24 lutego 2025', href: 'https://www.gov.pl/web/cyfryzacja/polska-buduje-wlasna-sztuczna-inteligencje--pllum-gotowy-do-dzialania' },
+    { label: 'Ministerstwo Cyfryzacji, 11 nowych modeli PLLuM, maj 2026', href: 'https://www.gov.pl/web/cyfryzacja/wiecej-szybciej-po-polsku-rodzina-modeli-pllum-sie-powieksza' },
+    { label: 'PLLuM: A Family of Polish Large Language Models, arXiv 2511.03823', href: 'https://arxiv.org/abs/2511.03823' },
+    { label: 'Licencja Llama 3.1', href: 'https://www.llama.com/llama3_1/license/' },
   ],
   ctaHeading: 'Pomożemy dobrać model do Waszych danych',
   ctaSub:
