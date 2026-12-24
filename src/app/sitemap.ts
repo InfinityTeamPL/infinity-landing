@@ -29,10 +29,11 @@ const ENTRIES: Entry[] = [
   { path: '/uslugi/automatyzacja-obslugi-klienta', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
 
   // Branże
-  { path: '/branze', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/branze', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/branze/voicebot-dla-przychodni', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/ai-w-rekrutacji', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/branze/voicebot-dla-transportu', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/branze/voicebot-dla-transportu', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/branze/program-dla-przewoznikow-autobusowych', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/voicebot-dla-salonow', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/ai-dla-administracji', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/chatbot-dla-sklepu-internetowego', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },

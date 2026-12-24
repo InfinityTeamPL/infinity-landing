@@ -215,6 +215,7 @@ const content: SeoLandingContent = {
     sub: 'Otwórz nasze demo pod pks-gryfice-demo.vercel.app, a potem umów bezpłatną konsultację. Policzymy razem, czy przy Waszym ruchu telefonicznym wdrożenie ma sens.',
   },
   related: [
+    { label: 'Program dla PKS i przewoźników autobusowych', href: '/branze/program-dla-przewoznikow-autobusowych' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
     { label: 'Bezpłatny kurs o voicebotach', href: '/akademia#podstawy' },

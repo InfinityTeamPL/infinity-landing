@@ -30,6 +30,11 @@ const WITH_PAGE = [
     lead: 'Selekcja CV według Waszych kryteriów, wstępny screening i umawianie rozmów. Decyzje zostają po stronie rekrutera. AI zdejmuje z niego przeklikiwanie i telefony.',
   },
   {
+    href: '/branze/program-dla-przewoznikow-autobusowych',
+    title: 'PKS i przewoźnicy autobusowi',
+    lead: 'Przychód z każdej linii i każdego kursu, policzony z raportu systemu biletowego. Program działa w PGZK-Jasiel, a na rozmowie pokazujemy go na danych przykładowych.',
+  },
+  {
     href: '/branze/voicebot-dla-transportu',
     title: 'Transport i przewozy',
     lead: 'Infolinia z rozkładami jazdy, statusami kursów i reklamacjami. Nasze demo na publicznych danych rozkładowych regionalnego przewoźnika pokazuje, jak to brzmi.',
