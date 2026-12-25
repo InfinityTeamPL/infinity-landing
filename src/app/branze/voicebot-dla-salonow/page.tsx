@@ -191,7 +191,7 @@ const content: SeoLandingContent = {
     {
       question: 'Jak długo trwa wdrożenie i czy da się posłuchać, jak to brzmi?',
       answer:
-        'Pojedynczy salon to zwykle 2–4 tygodnie: ustalenia, scenariusze, integracja, testy i start. Przy sieci lokalizacji realny horyzont to 1–3 miesiące. Nasze publiczne dema można sprawdzić bez umawiania się: asystenci-glosowi.vercel.app to pięciu asystentów branżowych, a pks-gryfice-demo.vercel.app to agent odpowiadający na pytania o rozkłady jazdy.',
+        'Pojedynczy salon to zwykle 2–4 tygodnie: ustalenia, scenariusze, integracja, testy i start. Przy sieci lokalizacji realny horyzont to 1–3 miesiące. Nasze publiczne dema można sprawdzić bez umawiania się: asystenciglosowi.xyz to pięciu asystentów branżowych, a pks-gryfice-demo.vercel.app to agent odpowiadający na pytania o rozkłady jazdy.',
     },
   ],
   cta: {

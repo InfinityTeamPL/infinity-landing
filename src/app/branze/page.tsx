@@ -269,13 +269,13 @@ export default function BranzeHub() {
           Drugie demo to pięcioro asystentów z różnych branż: Tomek obsługuje transport, Ewa medycynę, Zofia
           nieruchomości, Ola usługi, a Kuba administrację. Każde ma inny scenariusz rozmowy i inny zakres wiedzy.
           Dobrze słychać, jak ten sam silnik zmienia charakter w zależności od tego, czym się go nakarmi. Adres:
-          asystenci-glosowi.vercel.app.
+          asystenciglosowi.xyz.
         </p>
         <div className={style.akcje}>
           <Przycisk href="https://pks-gryfice-demo.vercel.app" zewnetrzny>
             Demo głosowe na rozkładach jazdy
           </Przycisk>
-          <Przycisk href="https://asystenci-glosowi.vercel.app" zewnetrzny wariant="obrys">
+          <Przycisk href="https://www.asystenciglosowi.xyz" zewnetrzny wariant="obrys">
             Pięcioro asystentów branżowych
           </Przycisk>
         </div>
