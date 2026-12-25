@@ -49,8 +49,8 @@ export type Zdarzenie =
   | { typ: 'tekst'; tekst: string }
   | { typ: 'koniec'; odpowiedz: Odpowiedz; tryb: 'ai' | 'podstawowy' };
 
-export const MAX_ZNAKOW = 1500;
-export const MAX_TUR = 30;
+export const MAX_ZNAKOW = 1000;
+export const MAX_TUR = 20;
 
 export const POWITANIE =
   'Cześć, tu Ada. Powiedz, jaką pracę chcesz zdjąć z zespołu, a dobiorę agenta i spiszę zamówienie. Możesz też po prostu o coś zapytać.';

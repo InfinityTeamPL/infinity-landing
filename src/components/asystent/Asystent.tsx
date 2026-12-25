@@ -7,6 +7,7 @@ import {
   ilePol, MAX_TUR, MAX_ZNAKOW, opisZlecenia, POLA_ZLECENIA, POWITANIE, PUSTE_ZLECENIE, STARTERY, STRONY,
   type Odpowiedz, type Wiadomosc, type Zdarzenie,
 } from '@/lib/asystent';
+import { zapytajAde } from '@/lib/zapytaj-ade';
 import Postac, { type Nastroj } from './Postac';
 import s from './asystent.module.css';
 
@@ -161,10 +162,7 @@ export default function Asystent() {
     ]);
     historia.push({ role: 'user', content: pytanie });
     try {
-      const res = await fetch('/api/chat', {
-        method: 'POST', signal: kontroler.signal,
-        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ historia }),
-      });
+      const res = await zapytajAde('/api/chat', { historia }, kontroler.signal);
       if (!res.ok || !res.body) {
         const b = await res.json().catch(() => null);
         throw new Error(b?.error || 'Ada nie odpowiada. Wyślij wiadomość jeszcze raz.');
