@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>Zleć Mi To: od jednego zdania do zlecenia</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+.t span{display:inline-block;white-space:pre}
+@font-face{font-family:Jakarta;font-weight:200 800;src:url(assets/fonts/plus-jakarta-sans-latin.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+2019-201E,U+2212}
+@font-face{font-family:Jakarta;font-weight:200 800;src:url(assets/fonts/plus-jakarta-sans-latin-ext.woff2);unicode-range:U+0100-02BA}
+
+#root{word-spacing:.12em;background:#f5f4f0;color:#1d2733;font-family:Jakarta,sans-serif}
+.t{position:absolute;left:0;right:0;top:88px;text-align:center;font-weight:800;font-size:128px;line-height:1.05;letter-spacing:-.045em}
+#kropla{position:absolute;left:930px;top:-90px;width:60px;height:84px}
+#mik{position:absolute;left:850px;top:330px;width:220px;height:220px;border-radius:50%;background:#fc6d01;display:grid;place-items:center}
+#mik svg{width:104px;height:104px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.kolo{position:absolute;left:850px;top:330px;width:220px;height:220px;border-radius:50%;border:8px solid #fc6d01}
+#mowa{position:absolute;left:310px;top:650px;width:1300px;text-align:center;background:#1d2733;color:#fff;border-radius:80px;padding:52px 40px 62px;font-weight:700;font-size:92px;letter-spacing:-.04em}
+#ada{position:absolute;left:120px;top:330px;width:560px;height:620px;border-radius:64px;overflow:hidden;box-shadow:0 30px 70px rgba(90,50,20,.2)}
+#ada img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+#ada b{position:absolute;left:30px;bottom:30px;background:#fff;border-radius:999px;padding:14px 34px 18px;font-size:52px;letter-spacing:-.04em}
+.d{position:absolute;border-radius:52px;padding:30px 48px 38px;font-size:68px;font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.a{left:750px;background:#fff;border-bottom-left-radius:12px;transform-origin:0 100%;box-shadow:0 14px 34px rgba(90,50,20,.12)}
+.k{right:120px;background:#fc6d01;color:#241002;border-bottom-right-radius:12px;transform-origin:100% 100%}
+#karta{position:absolute;left:460px;top:320px;width:1000px;height:640px;border-radius:64px;background:#fff;padding:46px 64px;box-shadow:0 36px 90px rgba(90,50,20,.2)}
+.w{display:flex;align-items:center;gap:40px;height:183px;border-bottom:3px solid #eee9e1}
+.w:last-child{border:0}
+.w i{flex:none;width:92px;height:92px;border-radius:50%;background:#1f7a4d;display:grid;place-items:center}
+.w svg{width:54px;height:54px;fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.w small{display:block;font-size:40px;font-weight:500;color:#6a7280;letter-spacing:-.02em}
+.w strong{display:block;font-size:76px;line-height:1.1;letter-spacing:-.05em;font-weight:800;white-space:nowrap}
+#mapa{position:absolute;inset:0}
+#mapa .dr{fill:none;stroke:#e2dccf;stroke-width:26;stroke-linecap:round}
+#mapa .fala{fill:none;stroke:#fc6d01;stroke-width:8}
+.f{position:absolute;width:150px;height:150px;border-radius:50%;background:#1d2733;display:grid;place-items:center;box-shadow:0 0 0 12px #f5f4f0,0 20px 40px rgba(30,30,40,.25)}
+.f svg{width:78px;height:78px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#dom{position:absolute;left:860px;top:560px;width:200px;height:200px;border-radius:50%;background:#fc6d01;display:grid;place-items:center;box-shadow:0 0 0 14px #f5f4f0}
+#dom svg{width:110px;height:110px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#kon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:56px;color:#241002}
+#kon h2{font-weight:800;font-size:188px;line-height:1;letter-spacing:-.045em}
+#kon u{text-decoration:none;font-weight:800;font-size:66px;letter-spacing:-.04em;background:#1d2733;color:#fff;border-radius:999px;padding:24px 60px 32px}
+#nota{position:absolute;right:52px;bottom:26px;font-size:30px;font-weight:500;color:#6a7280}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+<h1 class="t clip" id="t1" data-start="0.9" data-duration="3.6" data-track-index="2">Mówisz, co się stało.</h1>
+<h1 class="t clip" id="t2" data-start="4.5" data-duration="4.9" data-track-index="2">Ada dopytuje o resztę.</h1>
+<h1 class="t clip" id="t3" data-start="9.4" data-duration="3" data-track-index="2">Zlecenie gotowe.</h1>
+<h1 class="t clip" id="t4" data-start="12.4" data-duration="3.7" data-track-index="2">Dostają je firmy z okolicy.</h1>
+<div class="clip" id="glos" data-start="0" data-duration="4.6" data-track-index="1">
+  <div class="kolo"></div><div class="kolo"></div><div class="kolo"></div>
+  <div id="mik"><svg viewBox="0 0 48 48"><rect x="17" y="5" width="14" height="24" rx="7"/><path d="M9 23a15 15 0 0 0 30 0M24 38v6"/></svg></div>
+  <svg id="kropla" viewBox="0 0 60 84"><path d="M30 0C44 26 58 40 58 56a28 28 0 0 1-56 0C2 40 16 26 30 0z" fill="#3a8fd6"/></svg>
+  <div id="mowa">„Cieknie mi kran w kuchni”</div>
+</div>
+<div class="clip" id="rozmowa" data-start="4.4" data-duration="5.2" data-track-index="1">
+  <div id="ada"><img src="assets/ada.webp" alt=""><b>Ada</b></div>
+  <div class="d a" id="p1" style="top:330px">W jakim mieście?</div><div class="d k" id="o1" style="top:490px">W Zamościu</div>
+  <div class="d a" id="p2" style="top:650px">Na kiedy?</div><div class="d k" id="o2" style="top:810px">Najlepiej jutro</div>
+</div>
+<div class="clip" id="plan" data-start="12.2" data-duration="4.6" data-track-index="1">
+  <svg id="mapa" viewBox="0 0 1920 1080"><path class="dr" d="M-20 760C400 700 700 700 960 660S1500 520 1940 560"/><path class="dr" d="M620 1100C700 900 860 760 960 660S1180 420 1200 300"/><path class="dr" d="M-20 420C300 470 420 640 520 760S640 960 620 1100"/><path class="dr" d="M1300 1100C1330 900 1420 700 1500 545"/>
+  <circle class="fala" cx="960" cy="660" r="100"/><circle class="fala" cx="960" cy="660" r="100"/></svg>
+  <div class="f" style="left:330px;top:560px"><svg viewBox="0 0 48 48"><path d="M30 8a10 10 0 0 0-11 14L7 34a5 5 0 0 0 7 7l12-12a10 10 0 0 0 14-11l-6 6-7-2-2-7z"/></svg></div>
+  <div class="f" style="left:1420px;top:440px"><svg viewBox="0 0 48 48"><path d="M30 8a10 10 0 0 0-11 14L7 34a5 5 0 0 0 7 7l12-12a10 10 0 0 0 14-11l-6 6-7-2-2-7z"/></svg></div>
+  <div class="f" style="left:570px;top:850px"><svg viewBox="0 0 48 48"><path d="M30 8a10 10 0 0 0-11 14L7 34a5 5 0 0 0 7 7l12-12a10 10 0 0 0 14-11l-6 6-7-2-2-7z"/></svg></div>
+  <div class="f" style="left:1270px;top:840px"><svg viewBox="0 0 48 48"><path d="M30 8a10 10 0 0 0-11 14L7 34a5 5 0 0 0 7 7l12-12a10 10 0 0 0 14-11l-6 6-7-2-2-7z"/></svg></div>
+  <div id="dom"><svg viewBox="0 0 48 48"><path d="M6 23L24 8l18 15M11 20v20h26V20M20 40V28h8v12"/></svg></div>
+</div>
+<div class="clip" id="kartka" data-start="9.2" data-duration="3.7" data-track-index="3"><div id="karta">
+  <div class="w"><i><svg viewBox="0 0 64 64"><path d="M14 34l13 13 24-28"/></svg></i><span><small>Hydraulik</small><strong>Cieknący kran</strong></span></div>
+  <div class="w"><i><svg viewBox="0 0 64 64"><path d="M14 34l13 13 24-28"/></svg></i><span><small>Miejsce</small><strong>Zamość</strong></span></div>
+  <div class="w"><i><svg viewBox="0 0 64 64"><path d="M14 34l13 13 24-28"/></svg></i><span><small>Termin</small><strong>Jutro</strong></span></div>
+</div></div>
+<p class="clip" id="nota" data-start="1.4" data-duration="14.6" data-track-index="4">Przykładowa rozmowa</p>
+<div class="clip" id="tlo" data-start="16" data-duration="4" data-track-index="5"><div id="zalew" style="position:absolute;left:860px;top:560px;width:200px;height:200px;border-radius:50%;background:#fc6d01"></div></div>
+<div class="clip" id="kon" data-start="16.6" data-duration="3.4" data-track-index="6"><h2>Opisz. Zleć.<br>Zrobione.</h2><u>zlecmi.to</u></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// Napis wchodzi słowo po słowie i znika przed następnym.
+function slowa(id,od,do_){const el=document.querySelector(id);el.innerHTML=el.innerHTML.split(/(<br>)|(?<= )/).filter(Boolean).map(w=>w==='<br>'?w:`<span>${w}</span>`).join('');
+  const s=el.querySelectorAll('span');gsap.set(s,{opacity:0,y:34,filter:'blur(12px)'});
+  tl.to(s,{opacity:1,y:0,filter:'blur(0px)',duration:.38,stagger:.07,ease:'power3.out'},od);
+  if(do_)tl.to(s,{opacity:0,y:-28,filter:'blur(10px)',duration:.24,ease:'power2.in'},do_-.26)}
+const wejdz=(c,t,o={})=>tl.fromTo(c,{opacity:0,y:50,...o},{opacity:1,y:0,x:0,scale:1,duration:.5,ease:'power3.out'},t);
+slowa('#t1',1.0,4.5);slowa('#t2',4.6,9.4);slowa('#t3',9.55,12.4);slowa('#t4',12.5,16.1);
+// 1. Kropla spada i zamienia się w mikrofon
+gsap.set('#mik',{scale:0});gsap.set('.kolo',{opacity:0});gsap.set('#mowa',{opacity:0,scale:.8,y:40});
+tl.to('#kropla',{y:500,duration:.55,ease:'power2.in'},.15);tl.to('#kropla',{opacity:0,scale:1.6,duration:.12},.68);
+tl.to('#mik',{scale:1,duration:.6,ease:'back.out(1.8)'},.68);
+gsap.utils.toArray('.kolo').forEach((k,i)=>[.8,2.3].forEach(t=>tl.fromTo(k,{scale:1,opacity:.7},{scale:2.7,opacity:0,duration:1.5,ease:'power2.out',immediateRender:false},t+i*.42)));
+tl.to('#mowa',{opacity:1,scale:1,y:0,duration:.5,ease:'back.out(1.5)'},1.75);
+tl.to('#mik',{keyframes:{scale:[1,1.1,1,1.13,1,1.07,1]},duration:1.5},1.9);
+tl.to(['#mik','#mowa'],{opacity:0,y:-60,duration:.3,stagger:.05,ease:'power2.in'},4.15);
+// 2. Dwa pytania, dwie odpowiedzi
+tl.fromTo('#ada',{x:-760,rotation:-5},{x:0,rotation:0,duration:.75,ease:'power3.out'},4.45);
+gsap.set('.d',{scale:0,opacity:0});
+['#p1','#o1','#p2','#o2'].forEach((d,i)=>tl.to(d,{scale:1,opacity:1,duration:.42,ease:'back.out(1.5)'},5.1+i*.85));
+tl.to('#ada',{x:-760,duration:.5,ease:'power3.in'},9.0);tl.to('.a',{opacity:0,duration:.25},8.95);
+tl.to('#o1',{x:-420,y:70,scale:.5,opacity:0,duration:.5,ease:'power3.in'},9.05);tl.to('#o2',{x:-420,y:-40,scale:.5,opacity:0,duration:.5,ease:'power3.in'},9.1);
+// 3. Odpowiedzi składają się w zlecenie
+tl.fromTo('#karta',{opacity:0,scale:.7,y:90},{opacity:1,scale:1,y:0,duration:.55,ease:'back.out(1.4)'},9.45);
+gsap.set('.w i',{scale:0});gsap.set('.w span',{opacity:0,x:60});
+[0,1,2].forEach(i=>{const w=document.querySelectorAll('.w')[i];tl.to(w.querySelector('span'),{opacity:1,x:0,duration:.4,ease:'power3.out'},9.9+i*.35);tl.to(w.querySelector('i'),{scale:1,duration:.4,ease:'back.out(2)'},10.1+i*.35)});
+// 4. Karta staje się domem na mapie, fala budzi firmy
+gsap.set('#mapa .dr',{opacity:0});gsap.set('#mapa .fala',{opacity:0});gsap.set('.f',{scale:0});gsap.set('#dom',{scale:0});
+tl.to('#karta',{scale:.15,y:20,opacity:0,duration:.5,ease:'power3.in'},12.3);
+tl.to('#mapa .dr',{opacity:1,duration:.6},12.5);tl.to('#dom',{scale:1,duration:.5,ease:'back.out(1.8)'},12.75);
+document.querySelectorAll('.fala').forEach((f,i)=>tl.fromTo(f,{attr:{r:100},opacity:.9},{attr:{r:800},opacity:0,duration:1.7,ease:'power1.out',immediateRender:false},13.05+i*.75));
+document.querySelectorAll('.f').forEach((f,i)=>tl.to(f,{scale:1,duration:.45,ease:'back.out(2)'},13.5+i*.2));
+tl.to('.f',{keyframes:{backgroundColor:['#1d2733','#1f7a4d','#1f7a4d']},duration:.6,stagger:.18},14.6);
+// 5. Pomarańcz zalewa ekran
+gsap.set('#zalew',{scale:0});tl.to('#zalew',{scale:14,duration:.75,ease:'power3.in'},16.05);
+wejdz('#kon h2',16.85);wejdz('#kon u',17.4,{scale:.8,y:0});
+tl.to({},{duration:.01},20-.02);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script>
+</body>
+</html>

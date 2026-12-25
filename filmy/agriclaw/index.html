@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>AgriClaw: rada przed wyjazdem w pole</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+.t span{display:inline-block;white-space:pre}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(assets/fonts/manrope-latin.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+2019-201E,U+2212}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(assets/fonts/manrope-latin-ext.woff2);unicode-range:U+0100-02BA}
+
+#root{word-spacing:.12em;background:#0d1c13;color:#fff;font-family:Manrope,sans-serif}
+.t{position:absolute;left:0;right:0;top:80px;text-align:center;font-weight:800;font-size:134px;line-height:1.05;letter-spacing:-.055em;text-shadow:0 4px 40px rgba(6,20,12,.75)}
+#pole{position:absolute;inset:0;transform-origin:960px 640px}
+#pole img{position:absolute;left:0;top:0;width:1920px;height:1081px}
+#szare{filter:grayscale(.85) brightness(.62) contrast(1.05)}
+#skan{position:absolute;top:0;bottom:0;left:0;width:14px;background:#d9f99d;box-shadow:0 0 60px 18px rgba(190,242,100,.75)}
+#cien{position:absolute;inset:0;background:linear-gradient(#07160de0,#07160d66 30%,#07160d00 52%)}
+#sat{position:absolute;left:0;top:250px;width:250px;height:150px}
+#znacznik{position:absolute;left:930px;top:405px;width:300px;height:300px;border:10px solid #fff;border-radius:50%}
+#wilg{position:absolute;left:150px;top:440px;background:#fff;color:#12251a;border-radius:48px;padding:38px 56px 44px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#wilg small{display:block;font-size:50px;font-weight:600;color:#4c6354;letter-spacing:-.03em}
+#wilg b{display:block;font-size:210px;line-height:1;letter-spacing:-.07em;color:#c2410c;font-variant-numeric:tabular-nums}
+#rano{position:absolute;inset:0;transform-origin:85% 60%}
+#rano img{width:1920px;height:1081px;display:block}
+#rada{position:absolute;left:110px;top:350px;width:1100px;background:#fff;color:#12251a;border-radius:60px;border-bottom-right-radius:14px;padding:44px 60px 54px;box-shadow:0 34px 80px rgba(0,0,0,.45);transform-origin:100% 100%}
+#rada div{display:flex;align-items:center;gap:24px;font-size:46px;font-weight:700;letter-spacing:-.03em;color:#4c6354}
+#rada svg{width:76px;height:76px}
+#rada b{display:block;margin-top:22px;font-size:112px;line-height:1.04;letter-spacing:-.06em;font-weight:800}
+#rada p{margin-top:20px;font-size:60px;line-height:1.2;font-weight:600;letter-spacing:-.04em;color:#345040}
+#okno{position:absolute;inset:0;background:#f4f7ee;color:#12251a}
+#os{position:absolute;left:130px;right:130px;bottom:76px;height:640px;display:flex;align-items:flex-end;gap:34px}
+.s{flex:1;text-align:center}
+.s b{display:block;line-height:1.15;font-size:72px;letter-spacing:-.05em;font-weight:800}
+.s i{display:block;border-radius:26px;background:#d97757;transform-origin:50% 100%}
+.s.ok i{background:#22c55e}
+.s small{display:block;margin-top:18px;font-size:42px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;height:56px}
+#prog{position:absolute;left:110px;right:110px;bottom:366px;height:0;border-top:8px dashed #12251a}
+#prog span{position:absolute;right:0;top:-84px;font-size:46px;font-weight:800;letter-spacing:-.03em;background:#f4f7ee;padding:0 14px}
+#okno .t2{color:#12251a;text-shadow:none}
+#kon{position:absolute;inset:0;background:#14532d;display:grid;place-content:center;justify-items:center;text-align:center;gap:46px}
+#marka{display:flex;align-items:center;gap:30px;font-weight:800;font-size:92px;letter-spacing:-.05em}
+#marka svg{width:128px;height:128px;border-radius:28px;box-shadow:0 0 0 4px #ffffff30}
+#kon h2{font-weight:800;font-size:150px;line-height:1.03;letter-spacing:-.06em}
+#kon u{text-decoration:none;font-weight:800;font-size:62px;letter-spacing:-.04em;color:#14532d;background:#d9f99d;border-radius:999px;padding:24px 58px 30px}
+.nota{position:absolute;right:52px;bottom:24px;font-size:30px;font-weight:600;color:#fff}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21" data-width="1920" data-height="1080">
+<div class="clip" id="lot" data-start="0" data-duration="8.4" data-track-index="0">
+  <div id="pole"><img id="szare" src="assets/agriclaw-field-analysis.webp" alt=""><img id="kolor" src="assets/agriclaw-field-analysis.webp" alt=""></div>
+  <div id="skan"></div><div id="cien"></div>
+  <svg id="sat" viewBox="0 0 250 150"><g fill="#dbe7f5"><rect x="4" y="44" width="82" height="52" rx="6" fill="#5d8fd1"/><rect x="164" y="44" width="82" height="52" rx="6" fill="#5d8fd1"/><rect x="86" y="64" width="78" height="12"/><rect x="98" y="34" width="54" height="72" rx="10" fill="#f6f8fb"/><path d="M112 106h26l10 26h-46z"/></g><path d="M31 44v52M59 44v52M191 44v52M219 44v52" stroke="#fff" stroke-width="4"/></svg>
+  <div id="znacznik"></div><div id="wilg"><small>Wilgoć gleby</small><b id="proc">41%</b></div>
+</div>
+<h1 class="t clip" id="t1" data-start="0.4" data-duration="4.1" data-track-index="2">Satelita ogląda pole.</h1>
+<h1 class="t clip" id="t2" data-start="4.5" data-duration="3.7" data-track-index="2">Tu jest za sucho.</h1>
+<div class="clip" id="ranek" data-start="8.1" data-duration="5.8" data-track-index="1"><div id="rano"><img src="assets/agriclaw-hero.webp" alt=""></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(#07160dd0,#07160d30 40%,#07160d50)"></div>
+  <div id="rada"><div><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14532d"/><g transform="translate(-.8 1.3)"><clipPath id="zc"><path d="M7.5 25L12.5 11.5H26L21 25Z"/></clipPath><g clip-path="url(#zc)"><rect y="11" width="32" height="5" fill="#facc15"/><rect y="16" width="32" height="4.5" fill="#84cc16"/><rect y="20.5" width="32" height="5" fill="#22c55e"/></g><path d="M6 12.5Q15 2.5 26 7" fill="none" stroke="#bef264" stroke-width="1.5" stroke-linecap="round"/><circle cx="26" cy="7" r="2" fill="#f8fafc"/></g></svg><span>AgriClaw, 5:00</span></div><b>Dziś nie pryskaj.</b><p>Wieje 7 m/s, limit to 4.<br>Jutro o 5:30 będzie spokojnie.</p></div></div>
+<h1 class="t clip" id="t3" data-start="8.4" data-duration="4.9" data-track-index="2">Rano dostajesz radę.</h1>
+<div class="clip" id="wykres" data-start="13.2" data-duration="4.5" data-track-index="3"><div id="okno">
+  <h1 class="t t2" id="t4">I widzisz, dlaczego.</h1><div id="os"><div class="s"><b>7</b><i style="height:378px"></i><small>dziś 6:00</small></div><div class="s"><b>8</b><i style="height:432px"></i><small>9:00</small></div><div class="s"><b>9</b><i style="height:486px"></i><small>12:00</small></div><div class="s"><b>8</b><i style="height:432px"></i><small>15:00</small></div><div class="s"><b>6</b><i style="height:324px"></i><small>18:00</small></div><div class="s"><b>5</b><i style="height:270px"></i><small>21:00</small></div><div class="s ok"><b>2</b><i style="height:108px"></i><small>jutro 5:30</small></div></div><div id="prog"><span>limit 4 m/s</span></div><p class="nota" style="color:#4c6354">Dane przykładowe, wiatr w m/s</p></div></div>
+<p class="clip nota" id="n1" data-start="0" data-duration="13.2" data-track-index="4">Dane przykładowe, zdjęcia ilustracyjne</p>
+<div class="clip" id="koniec" data-start="16.8" data-duration="4.2" data-track-index="5"><div id="kon"><div id="marka"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14532d"/><g transform="translate(-.8 1.3)"><clipPath id="zd"><path d="M7.5 25L12.5 11.5H26L21 25Z"/></clipPath><g clip-path="url(#zd)"><rect y="11" width="32" height="5" fill="#facc15"/><rect y="16" width="32" height="4.5" fill="#84cc16"/><rect y="20.5" width="32" height="5" fill="#22c55e"/></g><path d="M6 12.5Q15 2.5 26 7" fill="none" stroke="#bef264" stroke-width="1.5" stroke-linecap="round"/><circle cx="26" cy="7" r="2" fill="#f8fafc"/></g></svg>AgriClaw</div><h2>Konkretna rada,<br>zanim ruszysz w pole.</h2><u>agripol.xyz</u></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// Napis wchodzi słowo po słowie i znika przed następnym.
+function slowa(id,od,do_){const el=document.querySelector(id);el.innerHTML=el.innerHTML.split(/(<br>)|(?<= )/).filter(Boolean).map(w=>w==='<br>'?w:`<span>${w}</span>`).join('');
+  const s=el.querySelectorAll('span');gsap.set(s,{opacity:0,y:34,filter:'blur(12px)'});
+  tl.to(s,{opacity:1,y:0,filter:'blur(0px)',duration:.38,stagger:.07,ease:'power3.out'},od);
+  if(do_)tl.to(s,{opacity:0,y:-28,filter:'blur(10px)',duration:.24,ease:'power2.in'},do_-.26)}
+const wejdz=(c,t,o={})=>tl.fromTo(c,{opacity:0,y:50,...o},{opacity:1,y:0,x:0,scale:1,duration:.5,ease:'power3.out'},t);
+slowa('#t1',.45,4.5);slowa('#t2',4.6,8.2);slowa('#t3',8.6,13.3);slowa('#t4',13.6);
+// 1. Satelita leci, a pasek skanu odsłania mapę zdrowia pola
+gsap.set('#pole',{scale:1.04});gsap.set('#sat',{x:-300,rotation:-8});gsap.set('#kolor',{clipPath:'inset(0% 100% 0% 0%)'});gsap.set('#skan',{x:-40});
+gsap.set('#znacznik',{scale:0});gsap.set('#wilg',{opacity:0,x:-90});
+tl.to('#sat',{x:2000,y:-30,rotation:6,duration:4.1,ease:'none'},.2);
+tl.to('#kolor',{clipPath:'inset(0% 0% 0% 0%)',duration:3.05,ease:'none'},.95);tl.to('#skan',{x:1960,duration:3.1,ease:'none'},.95);
+// 2. Zbliżenie na suche miejsce
+tl.to('#pole',{scale:2.1,x:120,y:-60,duration:1.4,ease:'power3.inOut'},4.2);
+tl.to('#znacznik',{scale:1,duration:.55,ease:'back.out(1.7)'},5.35);tl.to('#znacznik',{keyframes:{scale:[1,1.12,1,1.12,1]},duration:1.6},6);
+tl.to('#wilg',{opacity:1,x:0,duration:.5,ease:'power3.out'},5.4);
+const w={v:41},pr=document.getElementById('proc');tl.to(w,{v:18,duration:1.1,ease:'power2.out',onUpdate:()=>pr.textContent=Math.round(w.v)+'%'},5.6);
+// 3. Poranek, wiadomość wychodzi z telefonu
+tl.fromTo('#ranek',{opacity:0},{opacity:1,duration:.3},8.1);tl.fromTo('#rano',{scale:1.18},{scale:1,duration:5.2,ease:'power1.out'},8.1);
+gsap.set('#rada',{scale:0,x:260,y:-60});tl.to('#rada',{scale:1,x:0,y:0,duration:.65,ease:'back.out(1.3)'},9.2);
+tl.fromTo('#rada b',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},9.6);tl.fromTo('#rada p',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'power3.out'},10.3);
+// 4. Uzasadnienie: wiatr godzina po godzinie
+tl.fromTo('#okno',{yPercent:100},{yPercent:0,duration:.6,ease:'power3.inOut'},13.2);
+gsap.set('.s i',{scaleY:0});gsap.set('.s b',{opacity:0});
+tl.to('.s i',{scaleY:1,duration:.5,stagger:.11,ease:'power3.out'},13.9);tl.to('.s b',{opacity:1,duration:.25,stagger:.11},14.2);
+tl.fromTo('#prog',{clipPath:'inset(-100px 100% -20px 0%)'},{clipPath:'inset(-100px 0% -20px 0%)',duration:.6,ease:'power2.inOut'},14.5);
+tl.to('.s.ok',{keyframes:{scale:[1,1.12,1,1.08,1]},duration:1.1,transformOrigin:'50% 100%'},15.4);
+// 5. Karta końcowa
+tl.fromTo('#kon',{clipPath:'circle(0% at 90% 85%)'},{clipPath:'circle(130% at 90% 85%)',duration:.7,ease:'power3.in'},16.85);
+wejdz('#marka',17.5);wejdz('#kon h2',17.7);wejdz('#kon u',18.2,{scale:.8,y:0});
+tl.to({},{duration:.01},21-.02);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script>
+</body>
+</html>

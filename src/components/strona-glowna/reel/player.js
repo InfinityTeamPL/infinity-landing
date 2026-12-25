@@ -1,11 +1,11 @@
 const reelProjects = {
-  agri: {duration:30000, beats:[], href:'https://agripol.xyz', copy:'Film produktu AgriClaw: zaznaczasz pole, agent co kilka dni ogląda je z satelity, a rano rolnik dostaje w telefonie konkretną radę z uzasadnieniem.'},
-  invopay: {duration:21000, beats:[], href:'https://invopay.pl', copy:'Film na danych przykładowych: faktury przychodzą z KSeF, a ta z nowym kontem dostawcy czeka, aż ją sprawdzisz. Reszta trafia do jednej paczki przelewów.'},
-  requests: {duration:7600, beats:[0,.16,.42,.61,.87], href:'https://zlecmi.to', copy:'W przykładowej rozmowie Ada dopytuje o miejsce i termin naprawy, a potem przechodzi do ustalenia budżetu.'},
-  jasiel: {duration:24000, beats:[], href:'/branze/program-dla-przewoznikow-autobusowych', copy:'Film na danych przykładowych: mapa pokazuje przychód na kilometr każdej linii, a wykres wyłapuje kurs, który traci pasażerów. U PGZK-Jasiel analiza przychodów z kursów działa na co dzień. Drogi: © OpenStreetMap.'},
-  wave: {duration:6400, beats:[.1,.42], href:'https://www.asystenciglosowi.xyz', copy:'Tomek obsługuje pytania o połączenia, bilety i zgłoszenia. Obok oryginalnego ekranu pokazujemy przykładową rozmowę.'},
-  cloud: {duration:22000, beats:[], href:'https://clawlabs.pro', copy:'Film na danych przykładowych: jeden agent odpowiada na trzynastu kanałach, model AI wybierasz sam, a agent pracuje na osobnej maszynie w UE.'},
-  hr: {duration:35000, beats:[], href:'https://superkadrowa.pl', copy:'Film produktu Superkadrowa.pl: Janina przygotowuje dokumenty kadrowe, sprawdza faktury i odpowiada z odwołaniem do konkretnego przepisu.'}
+  invopay: {duration:21000, href:'https://invopay.pl', copy:'Film na danych przykładowych: faktury przychodzą z KSeF, a ta z nowym kontem dostawcy czeka, aż ją sprawdzisz. Reszta trafia do jednej paczki przelewów.'},
+  requests: {duration:20000, href:'https://zlecmi.to', copy:'Film z przykładową rozmową: klient mówi, że cieknie mu kran, Ada dopytuje o miasto i termin, a gotowe zlecenie dostają firmy z okolicy.'},
+  cloud: {duration:22000, href:'https://clawlabs.pro', copy:'Film na danych przykładowych: jeden agent odpowiada na trzynastu kanałach, model AI wybierasz sam, a agent pracuje na osobnej maszynie w UE.'},
+  agri: {duration:21000, href:'https://agripol.xyz', copy:'Film na danych przykładowych: satelita ogląda pole, agent znajduje suche miejsce, a rano rolnik dostaje radę, żeby dziś nie pryskać, razem z powodem.'},
+  jasiel: {duration:24000, href:'/branze/program-dla-przewoznikow-autobusowych', copy:'Film na danych przykładowych: mapa pokazuje przychód na kilometr każdej linii, a wykres wyłapuje kurs, który traci pasażerów. U PGZK-Jasiel analiza przychodów z kursów działa na co dzień. Drogi: © OpenStreetMap.'},
+  wave: {duration:20000, href:'https://www.asystenciglosowi.xyz', copy:'Film z przykładową rozmową: pasażer pyta o ostatni autobus, asystent głosowy sprawdza rozkład i podaje godzinę.'},
+  hr: {duration:20000, href:'https://superkadrowa.pl', copy:'Film z przykładową rozmową: pracownik pyta o urlop, Janina znajduje artykuł Kodeksu pracy i odpowiada z jego numerem.'}
 };
 
 export function mountProjectShowcase(reel) {
@@ -20,15 +20,6 @@ export function mountProjectShowcase(reel) {
   const caption = reel.querySelector('#project-copy');
   const projectLink = reel.querySelector('#project-link');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const fieldAnalysis = reel.querySelector('.agri-analysis');
-  const fieldScanner = reel.querySelector('.agri-scan');
-  const wave = reel.querySelector('.waveform');
-  const callState = reel.querySelector('#call-state');
-  const adaViewport = reel.querySelector('.ada-viewport');
-  const adaThread = reel.querySelector('.ada-thread');
-  const adaTyping = reel.querySelector('.ada-typing');
-  const adaIdle = reel.querySelector('.ada-idle');
-  const adaSteps = [...reel.querySelectorAll('.ada-steps li')];
   const easing = 'cubic-bezier(.23,1,.32,1)';
   const bounds = (value) => Math.min(1, Math.max(0, value));
   let active = 0;
@@ -39,7 +30,6 @@ export function mountProjectShowcase(reel) {
   let queuedIndex;
   let startAfterCut = false;
   let playSession = 0;
-  let lastAdaMessage = -1;
   // Infinity: reel w hero kręci się sam, scena po scenie. Pauza użytkownika
   // (przycisk albo suwak) wyłącza autoodtwarzanie, „Odtwórz” je przywraca.
   let auto = true;
@@ -51,54 +41,14 @@ export function mountProjectShowcase(reel) {
     if (!auto || !inView || reducedMotion.matches || document.hidden) return;
     advance = setTimeout(() => select((active + 1) % scenes.length), HOLD);
   }
-  const sceneSteps = scenes.map(scene => [...scene.querySelectorAll('[data-step]')]);
-  wave.replaceChildren();
-  const waveBars = Array.from({length:34}, () => wave.appendChild(document.createElement('i')));
   const current = () => reelProjects[scenes[active].dataset.scene];
   const currentVideo = () => scenes[active].querySelector('video');
   function render(value, seekVideo = false) {
     progress = bounds(value);
     scrubber.value = Math.round(progress * 1000);
     scrubber.style.setProperty('--reel-progress', `${progress * 100}%`);
-    const project = scenes[active].dataset.scene;
-    const {beats, duration} = current();
+    const {duration} = current();
     scrubber.setAttribute('aria-valuetext', `${(progress * duration / 1000).toFixed(1).replace('.', ',')} s`);
-    sceneSteps[active].forEach(element => {
-      const ready = String(progress >= beats[Number(element.dataset.step)]);
-      if (element.dataset.ready !== ready) element.dataset.ready = ready;
-    });
-    if (project === 'agri' && fieldAnalysis && fieldScanner) {
-      const reveal = bounds((progress - .07) / .56);
-      const clip = 100 * (1 - reveal);
-      fieldAnalysis.style.clipPath = `inset(0 ${clip}% 0 0)`;
-      fieldScanner.style.left = `${100 - clip}%`;
-      fieldScanner.style.opacity = reveal === 0 || reveal === 1 ? '0' : '1';
-    }
-    if (project === 'requests') {
-      const visible = beats.filter(beat => progress >= beat).length;
-      const typing = (progress >= .25 && progress < beats[2]) || (progress >= .71 && progress < beats[4]);
-      adaTyping.hidden = !typing;
-      adaIdle.hidden = typing;
-      const currentStep = visible < 3 ? 0 : visible < 4 ? 1 : visible < 5 ? 2 : 3;
-      adaSteps.forEach((step, index) => {
-        if ((index === currentStep) !== step.hasAttribute('data-current')) step.toggleAttribute('data-current', index === currentStep);
-      });
-      if (visible !== lastAdaMessage || seekVideo) {
-        const last = adaThread.children[visible - 1];
-        adaViewport.scrollTo({top:last ? last.offsetTop + last.offsetHeight - adaViewport.clientHeight + 8 : 0, behavior:playing ? 'smooth' : 'instant'});
-        lastAdaMessage = visible;
-      }
-    }
-    if (project === 'wave') {
-      const phase = progress < .1 ? 'Przychodzące połączenie' : progress < .42 ? 'Mówi klient' : progress < .76 ? 'Mówi Tomek' : 'Sprawdzenie połączenia';
-      if (callState.textContent !== phase) callState.textContent = phase;
-      const speaking = progress >= .1 && progress < .76;
-      waveBars.forEach((bar, i) => {
-        const envelope = Math.sin(i / (waveBars.length - 1) * Math.PI);
-        const sample = Math.abs(Math.sin(i * 1.7 + progress * 37) * Math.sin(i * .49 - progress * 62));
-        bar.style.transform = `scaleY(${speaking ? .12 + .87 * envelope * sample : .12})`;
-      });
-    }
     const video = currentVideo();
     if (video && seekVideo && video.readyState >= 1) {
       video.currentTime = Math.min(progress * video.duration, Math.max(0, video.duration - .08));
@@ -122,18 +72,15 @@ export function mountProjectShowcase(reel) {
     playhead();
     const session = ++playSession;
     const video = currentVideo();
-    if (video) video.play().catch(() => {
+    video.play().catch(() => {
       if (session === playSession) {
         pause();
         render(1, true);
         playhead();
       }
     });
-    const {duration} = current();
-    const start = performance.now() - progress * duration;
-    function tick(now) {
-      if (!video) render((now - start) / duration);
-      else if (video.readyState >= 2) render(video.currentTime / video.duration);
+    function tick() {
+      if (video.readyState >= 2) render(video.currentTime / video.duration);
       if (progress < 1) frame = requestAnimationFrame(tick);
       else {
         pause();
