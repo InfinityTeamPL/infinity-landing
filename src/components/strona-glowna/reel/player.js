@@ -1,10 +1,10 @@
 const reelProjects = {
   agri: {duration:30000, beats:[], href:'https://agripol.xyz', copy:'Film produktu AgriClaw: zaznaczasz pole, agent co kilka dni ogląda je z satelity, a rano rolnik dostaje w telefonie konkretną radę z uzasadnieniem.'},
-  invopay: {duration:6500, beats:[.10,.21,.33,.45,.56,.67,.79], href:'https://invopay.pl', copy:'Dokumenty trafiają kolejno do paczek faktur, wypłat i podatków. Faktura z nowym rachunkiem dostawcy czeka osobno na sprawdzenie.'},
+  invopay: {duration:21000, beats:[], href:'https://invopay.pl', copy:'Film na danych przykładowych: faktury przychodzą z KSeF, a ta z nowym kontem dostawcy czeka, aż ją sprawdzisz. Reszta trafia do jednej paczki przelewów.'},
   requests: {duration:7600, beats:[0,.16,.42,.61,.87], href:'https://zlecmi.to', copy:'W przykładowej rozmowie Ada dopytuje o miejsce i termin naprawy, a potem przechodzi do ustalenia budżetu.'},
   jasiel: {duration:24000, beats:[], href:'/branze/program-dla-przewoznikow-autobusowych', copy:'Film na danych przykładowych: mapa pokazuje przychód na kilometr każdej linii, a wykres wyłapuje kurs, który traci pasażerów. U PGZK-Jasiel analiza przychodów z kursów działa na co dzień. Drogi: © OpenStreetMap.'},
   wave: {duration:6400, beats:[.1,.42], href:'https://www.asystenciglosowi.xyz', copy:'Tomek obsługuje pytania o połączenia, bilety i zgłoszenia. Obok oryginalnego ekranu pokazujemy przykładową rozmowę.'},
-  cloud: {duration:60000, beats:[], href:'https://clawlabs.pro', copy:'Film produktu ClawLabs: opisujesz agenta, platforma stawia mu serwer w chmurze UE i od razu można z nim pracować.'},
+  cloud: {duration:22000, beats:[], href:'https://clawlabs.pro', copy:'Film na danych przykładowych: jeden agent odpowiada na trzynastu kanałach, model AI wybierasz sam, a agent pracuje na osobnej maszynie w UE.'},
   hr: {duration:35000, beats:[], href:'https://superkadrowa.pl', copy:'Film produktu Superkadrowa.pl: Janina przygotowuje dokumenty kadrowe, sprawdza faktury i odpowiada z odwołaniem do konkretnego przepisu.'}
 };
 
@@ -24,10 +24,6 @@ export function mountProjectShowcase(reel) {
   const fieldScanner = reel.querySelector('.agri-scan');
   const wave = reel.querySelector('.waveform');
   const callState = reel.querySelector('#call-state');
-  const invoiceFormat = new Intl.NumberFormat('pl-PL', {style:'currency',currency:'PLN'});
-  const packs = [...reel.querySelectorAll('[data-package]')].map(pack => ({
-    rows:[...pack.querySelectorAll('[data-cents]')], total:pack.querySelector('[data-pack-total]')
-  }));
   const adaViewport = reel.querySelector('.ada-viewport');
   const adaThread = reel.querySelector('.ada-thread');
   const adaTyping = reel.querySelector('.ada-typing');
@@ -77,18 +73,6 @@ export function mountProjectShowcase(reel) {
       fieldAnalysis.style.clipPath = `inset(0 ${clip}% 0 0)`;
       fieldScanner.style.left = `${100 - clip}%`;
       fieldScanner.style.opacity = reveal === 0 || reveal === 1 ? '0' : '1';
-    }
-    if (project === 'invopay') {
-      packs.forEach(({ rows, total }) => {
-        const cents = rows.reduce((sum, row) => sum + (row.dataset.ready === 'true' ? Number(row.dataset.cents) : 0), 0);
-        const formatted = invoiceFormat.format(cents / 100);
-        if (total.textContent !== formatted) total.textContent = formatted;
-        rows.forEach(row => {
-          const age = (progress - beats[Number(row.dataset.step)]) * duration;
-          const arriving = age >= 0 && age < 480;
-          if (arriving !== row.hasAttribute('data-arriving')) row.toggleAttribute('data-arriving', arriving);
-        });
-      });
     }
     if (project === 'requests') {
       const visible = beats.filter(beat => progress >= beat).length;

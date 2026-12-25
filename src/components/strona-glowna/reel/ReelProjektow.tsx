@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { mountProjectShowcase } from "./player";
-import { AdaDemo, InvoiceDemo } from "./ProductDemos";
+import { AdaDemo } from "./ProductDemos";
 import "./reel.css";
 
 const assets = "/projekty-reel";
@@ -23,12 +23,10 @@ export default function ReelProjektow() {
     <section ref={root} className="project-showcase reel-kontener" aria-label="Nasze projekty w ruchu">
       <div className="reel-frame">
         <div className="reel-stage" id="reel-stage" aria-hidden="true">
-          <div className="scene invoices" data-scene="invopay">
-            <div className="product-feature">
-              <div className="scene-heading"><span>InvoPay / KSeF 2.0</span><strong>Od faktury<br /> do paczki.</strong>
-                <p>Dokumenty trafiają do trzech paczek. Nowy rachunek dostawcy wymaga sprawdzenia.</p>
-              </div>
-              <InvoiceDemo />
+          <div className="scene recorded-app invo-video" data-scene="invopay">
+            <div className="video-layout">
+              <video muted playsInline preload="none" src={`${assets}/invopay-film.mp4`} poster={`${assets}/invopay-film-poster.webp`} />
+              <div className="video-caption"><span>InvoPay / dane przykładowe</span><strong>Od faktury do paczki przelewów.</strong></div>
             </div>
           </div>
           <div className="scene requests" data-scene="requests" hidden>
@@ -42,7 +40,7 @@ export default function ReelProjektow() {
           <div className="scene recorded-app claw-video" data-scene="cloud" hidden>
             <div className="video-layout">
               <video muted playsInline preload="none" src={`${assets}/clawlabs-film.mp4`} poster={`${assets}/clawlabs-film-poster.webp`} />
-              <div className="video-caption"><span>ClawLabs / film produktu</span><strong>Własny agent AI w chmurze UE.</strong></div>
+              <div className="video-caption"><span>ClawLabs / dane przykładowe</span><strong>Własny agent AI w chmurze UE.</strong></div>
             </div>
           </div>
           <div className="scene recorded-app agri-video" data-scene="agri" hidden>
@@ -92,7 +90,7 @@ export default function ReelProjektow() {
       </div>
       <div className="project-caption">
         <p id="reel-position">01 / 07</p>
-        <p id="project-copy" hidden>Dokumenty trafiają kolejno do paczek faktur, wypłat i podatków. Faktura z nowym rachunkiem dostawcy czeka osobno na sprawdzenie.</p>
+        <p id="project-copy" hidden>Film na danych przykładowych: faktury przychodzą z KSeF, a ta z nowym kontem dostawcy czeka, aż ją sprawdzisz. Reszta trafia do jednej paczki przelewów.</p>
         <a id="project-link" href="https://invopay.pl" target="_blank" rel="noopener noreferrer">InvoPay.pl →</a>
       </div>
     </section>

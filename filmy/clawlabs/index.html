@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>ClawLabs: jeden agent, trzynaście kanałów</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Onest;font-weight:500;src:url(assets/fonts/onest-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+201D-201E,U+2212}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/fonts/onest-latin-ext-500-normal.woff2);unicode-range:U+0100-02BA}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/fonts/onest-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2013-2014,U+201D-201E,U+2212}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/fonts/onest-latin-ext-800-normal.woff2);unicode-range:U+0100-02BA}
+*{box-sizing:border-box;margin:0}
+body{background:#f5efe2}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#f5efe2;color:#1a1612;font-family:Onest,sans-serif}
+.tlo{position:absolute;border-radius:50%}
+#a1{left:-420px;top:-520px;width:1050px;height:1050px;background:#efe6cd}
+#a2{right:-380px;bottom:-560px;width:1150px;height:1150px;background:#ecdfd2}
+.t{position:absolute;left:0;right:0;top:84px;text-align:center;font-weight:800;font-size:132px;line-height:1.04;letter-spacing:-.05em}
+.t span,.s span{display:inline-block;white-space:pre}
+.s{position:absolute;left:0;right:0;top:238px;text-align:center;font-weight:500;font-size:62px;letter-spacing:-.025em;color:#8a5a34}
+.lewy{left:120px;right:auto;text-align:left}
+.i{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:40px;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px rgba(70,45,20,.16)}
+.i img{width:92px;height:92px;object-fit:contain}
+.i svg{position:absolute;width:150px;height:150px;fill:#c9a53c;opacity:0}
+#agent{position:absolute;left:0;top:0;width:260px;height:260px;border-radius:64px;overflow:hidden;background:#14120f;box-shadow:0 34px 80px rgba(40,25,8,.38)}
+#agent img{width:100%;height:100%;display:block}
+.d{position:absolute;border-radius:46px;padding:20px 42px 24px;font-size:54px;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+.py{left:270px;background:#fff;border-bottom-left-radius:10px;transform-origin:0 100%;box-shadow:0 14px 34px rgba(70,45,20,.12)}
+.od{right:350px;background:#1a1612;color:#f3e3ae;border-bottom-right-radius:10px;transform-origin:100% 100%}
+#okno{position:absolute;left:770px;top:510px;width:960px;height:340px;border-radius:64px;background:#fff;overflow:hidden;box-shadow:0 30px 70px rgba(70,45,20,.16)}
+.m{position:absolute;left:56px;top:0;height:340px;display:flex;align-items:center;gap:52px;font-weight:800;font-size:150px;letter-spacing:-.055em}
+.m img{width:190px;height:190px;object-fit:contain}
+#drut{position:absolute;left:600px;top:668px;width:180px;height:24px;border-radius:12px;background:#c9a53c;transform-origin:0 50%}
+#nota{position:absolute;left:52px;bottom:26px;font-size:30px;font-weight:500;color:#7d6a55}
+#kon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:44px;color:#f7f0df}
+#marka{display:flex;align-items:center;gap:30px;font-weight:800;font-size:92px;letter-spacing:-.045em}
+#marka img{width:120px;height:120px}
+#kon h2{font-weight:800;font-size:158px;line-height:1.02;letter-spacing:-.055em}
+#kon h2 em{font-style:normal;color:#e2c66f}
+#kon u{text-decoration:none;font-weight:800;font-size:58px;letter-spacing:-.03em;color:#14120f;background:#e2c66f;border-radius:999px;padding:22px 56px 28px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1920" data-height="1080">
+  <div class="tlo" id="a1"></div><div class="tlo" id="a2"></div>
+  <h1 class="t clip" id="t1" data-start="0.4" data-duration="3.8" data-track-index="2">Jeden agent.</h1>
+  <p class="s clip" id="s1" data-start="1.5" data-duration="2.7" data-track-index="3">Trzynaście kanałów</p>
+  <h1 class="t clip" id="t2" data-start="4.2" data-duration="5.6" data-track-index="2">Piszą wszyscy naraz.</h1>
+  <h1 class="t clip" id="t3" data-start="9.8" data-duration="4.6" data-track-index="2">Model wybierasz Ty.</h1>
+  <p class="s clip" id="s3" data-start="10.5" data-duration="3.9" data-track-index="3">Ponad 35 do wyboru</p>
+  <h1 class="t lewy clip" id="t4" data-start="14.6" data-duration="3.4" data-track-index="2" style="top:330px;font-size:150px">Osobna<br>maszyna<br>w UE.</h1>
+  <div class="clip" id="krag" data-start="0" data-duration="18" data-track-index="4"></div>
+  <div class="clip" id="rozm" data-start="4.6" data-duration="5.2" data-track-index="5">
+    <p id="nota">Dane przykładowe</p><div class="d py" id="q0" style="top:330px">Macie wolny termin w piątek?</div><div class="d od" id="o0" style="top:446px">Tak, o 10:30. Zapisać?</div>
+    <div class="d py" id="q1" style="top:566px">Wyślij raport za listopad</div><div class="d od" id="o1" style="top:682px">Gotowe, PDF jest na kanale</div>
+    <div class="d py" id="q2" style="top:802px">Kto ma jutro dyżur?</div><div class="d od" id="o2" style="top:918px;">Anna, od 8 do 16</div>
+  </div>
+  <div class="clip" id="modele" data-start="10" data-duration="4.6" data-track-index="5">
+    <div id="drut"></div>
+    <div id="okno">
+      <div class="m"><img src="assets/ikony/claude.svg" alt="">Claude</div>
+      <div class="m"><img src="assets/ikony/openai.svg" alt="">GPT</div>
+      <div class="m"><img src="assets/ikony/googlegemini.svg" alt="">Gemini</div>
+      <div class="m"><img src="assets/ikony/minimax.svg" alt="">MiniMax</div>
+    </div>
+  </div>
+  <div class="clip" id="srodek" data-start="0" data-duration="22" data-track-index="6"><div id="agent"><img src="assets/logo.png" alt=""></div></div>
+  <div class="clip" id="kon" data-start="18.2" data-duration="3.8" data-track-index="7">
+    <div id="marka"><img src="assets/logo.png" alt="">ClawLabs</div>
+    <h2>Własny agent AI<br><em>w chmurze UE.</em></h2><u>clawlabs.pro</u>
+  </div>
+</div>
+<script>
+const KAN=['whatsapp.svg','telegram.svg','signal.svg','discord.svg','slack.svg','googlechat.png','matrix.svg','line.svg','msteams.svg','mattermost.png','imessage.svg','twitch.svg','irc.png'];
+const krag=document.getElementById('krag'),agent=document.getElementById('agent');
+KAN.forEach(n=>{const d=document.createElement('div');d.className='i';d.innerHTML=`<img src="assets/ikony/${n}" alt=""><svg viewBox="0 0 100 100"><path d="M50 14l9.4 25.6 27.2 1-21.4 16.9 7.5 26.2L50 68.6 27.3 83.7l7.5-26.2L13.4 40.6l27.2-1z"/></svg>`;krag.append(d)});
+const kafle=[...krag.children],img=kafle.map(k=>k.querySelector('img')),gw=kafle.map(k=>k.querySelector('svg'));
+const lerp=(a,b,t)=>a+(b-a)*t,cl=t=>t<0?0:t>1?1:t,gl=t=>{t=cl(t);return t*t*(3-2*t)};
+// Stan sceny: pierścień kanałów, trzy kafle w rozmowie, pierścień zamieniony w gwiazdy.
+const S={wej:0,obr:0,rx:740,ry:215,cx:960,cy:700,wid:1,roz:0,ue:0,ax:960,ay:690,as:0,ao:-24};
+const W=[[0,150,386],[4,150,622],[8,150,858]];
+function rysuj(){
+  kafle.forEach((k,i)=>{
+    const n=lerp(13,12,S.ue),a=i/n*Math.PI*2+S.obr-Math.PI/2*S.ue,w=gl(S.wej*2.2-i*.09),gle=Math.sin(a);
+    let x=S.cx+Math.cos(a)*S.rx*lerp(.15,1,w),y=S.cy+gle*S.ry*lerp(.15,1,w),s=lerp(.74+.34*(gle+1)/2,.72,S.ue)*w,o=S.wid;
+    const r=W.find(v=>v[0]===i);
+    if(r){const t=gl(S.roz);x=lerp(x,r[1],t);y=lerp(y,r[2],t);s=lerp(s,.98,t);o=Math.max(o,t)}
+    if(i===12)o*=1-gl(S.ue*2);
+    k.style.transform=`translate(${x-75}px,${y-75}px) scale(${s})`;k.style.opacity=o;
+    k.style.zIndex=S.ue>.3?1:Math.round(100+gle*50);
+    const g=gl(S.ue*2-.9);k.style.background=`rgba(255,255,255,${1-g})`;k.style.boxShadow=g>.5?'none':'';img[i].style.opacity=1-g;gw[i].style.opacity=g;
+  });
+  agent.style.transform=`translate(${S.ax-130}px,${S.ay-130}px) scale(${S.as}) rotate(${S.ao}deg)`;
+}
+const tl=gsap.timeline({paused:true,onUpdate:rysuj});
+function slowa(id,od,do_){const el=document.querySelector(id);el.innerHTML=el.innerHTML.split(/(<br>)|(?<= )/).filter(Boolean).map(w=>w==='<br>'?w:`<span>${w}</span>`).join('');
+  const s=el.querySelectorAll('span');gsap.set(s,{opacity:0,y:34,filter:'blur(12px)'});
+  tl.to(s,{opacity:1,y:0,filter:'blur(0px)',duration:.38,stagger:.08,ease:'power3.out'},od);
+  tl.to(s,{opacity:0,y:-28,filter:'blur(10px)',duration:.24,ease:'power2.in'},do_-.26)}
+slowa('#t1',.5,4.2);slowa('#s1',1.55,4.2);slowa('#t2',4.25,9.8);slowa('#t3',9.85,14.4);slowa('#s3',10.5,14.4);slowa('#t4',14.75,18);
+gsap.set('.d',{scale:0,opacity:0});gsap.set('#okno',{opacity:0,x:120});gsap.set('#drut',{scaleX:0});
+const m=gsap.utils.toArray('.m');m.forEach((e,i)=>gsap.set(e,{y:i?340:0}));
+gsap.set(['#marka','#kon h2'],{opacity:0,y:50});gsap.set('#kon u',{opacity:0,scale:.8});
+// 1. Agent i pierścień trzynastu kanałów
+tl.to(S,{as:1,ao:0,duration:.8,ease:'back.out(1.6)'},.15);
+tl.to(S,{wej:1,duration:1.7,ease:'none'},1.0);
+tl.to(S,{obr:1.15,duration:4.4,ease:'sine.inOut'},.2);
+// 2. Trzy osoby piszą naraz, każda dostaje odpowiedź
+tl.to(S,{roz:1,duration:.8,ease:'none'},4.2);
+tl.to(S,{wid:0,duration:.5},4.2);
+tl.to(S,{ax:1740,ay:700,as:.82,duration:.85,ease:'power3.inOut'},4.25);
+[[5.0,6.7],[5.35,7.25],[5.7,7.8]].forEach(([p,o],i)=>{
+  tl.to(`#q${i}`,{scale:1,opacity:1,duration:.42,ease:'back.out(1.5)'},p);
+  tl.to(S,{as:.9,duration:.12,ease:'power2.out'},o-.1);tl.to(S,{as:.82,duration:.2,ease:'power2.inOut'},o+.04);
+  tl.to(`#o${i}`,{scale:1,opacity:1,duration:.42,ease:'back.out(1.5)'},o)});
+tl.to('.d',{opacity:0,scale:.92,duration:.3,stagger:.03,ease:'power2.in'},9.3);
+// 3. Zmiana modelu
+tl.to(S,{roz:0,duration:.6,ease:'none'},9.5);
+tl.to(S,{ax:470,ay:680,as:1.18,duration:.85,ease:'power3.inOut'},9.5);
+tl.to('#drut',{scaleX:1,duration:.35,ease:'power2.out'},10.3);
+tl.to('#okno',{opacity:1,x:0,duration:.5,ease:'power3.out'},10.2);
+[11.2,12.1,13].forEach((t,i)=>{tl.to(m[i],{y:-340,duration:.5,ease:'power3.inOut'},t);tl.to(m[i+1],{y:0,duration:.5,ease:'power3.inOut'},t);
+  tl.to('#drut',{keyframes:{scaleY:[1,2,1]},duration:.4},t+.15)});
+tl.to(['#okno','#drut'],{opacity:0,x:160,duration:.4,ease:'power2.in'},14.1);
+// 4. Kanały wracają i układają się w dwanaście gwiazd
+tl.set(S,{rx:380,ry:380,cx:1400,cy:560},14.0);
+tl.to(S,{wid:1,duration:.5},14.45);
+tl.to(S,{ax:1400,ay:560,as:1.25,duration:.9,ease:'power3.inOut'},14.3);
+tl.to(S,{ue:1,duration:1.6,ease:'power1.inOut'},14.8);
+tl.to(S,{obr:2.2,duration:3.6,ease:'sine.inOut'},14.4);
+// 5. Kafel agenta staje się tłem karty końcowej
+tl.to(S,{wid:0,duration:.3},17.75);
+tl.to('#agent img',{opacity:0,duration:.3},17.6);
+tl.to(S,{as:17,ax:960,ay:540,duration:.8,ease:'power3.in'},17.65);
+tl.to('#marka',{opacity:1,y:0,duration:.5,ease:'power3.out'},18.55);
+tl.to('#kon h2',{opacity:1,y:0,duration:.55,ease:'power3.out'},18.75);
+tl.to('#kon u',{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'},19.2);
+tl.to({}, {duration:.01},21.98);
+rysuj();
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script>
+</body>
+</html>
