@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<title>Asystenci Głosowi: godzina z rozkładu</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+.t span{display:inline-block;white-space:pre}
+@font-face{font-family:Iwona;font-weight:800;src:url(assets/fonts/iwona-cond-heavy.woff2)}
+@font-face{font-family:Kurier;font-weight:500;src:url(assets/fonts/kurier-medium.woff2)}
+@font-face{font-family:Kurier;font-weight:800;src:url(assets/fonts/kurier-heavy.woff2)}
+#root{background:#2f4a68;color:#15191c;font-family:Kurier,sans-serif}
+#plan{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:72% 38%}
+#plan img.b{position:absolute;inset:0;width:1920px;height:1080px}
+#usta{position:absolute;left:66.797%;top:32.986%;width:7.617%}
+.t{position:absolute;left:96px;top:86px;width:1160px;font-family:Iwona;font-weight:800;font-size:140px;line-height:1.02;letter-spacing:-.01em}
+.luk{position:absolute;left:1050px;top:240px;width:300px;height:300px;border-radius:50%;border:12px solid #f3cfa4}
+#fala{position:absolute;left:96px;top:690px;width:1000px;height:190px;display:flex;align-items:center;gap:12px}
+#fala i{flex:1;height:100%;border-radius:8px;background:#f3cfa4;transform:scaleY(.06)}
+.c{position:absolute;left:96px;top:642px;width:1100px;color:#f3cfa4;font-weight:800;font-size:78px;line-height:1.14;letter-spacing:-.01em}
+#tab{position:absolute;left:90px;top:300px;width:1040px;background:#f4f6f6;border-radius:26px;padding:18px 26px 26px;box-shadow:0 30px 60px rgba(10,20,40,.45)}
+.r{position:relative;display:flex;align-items:center;gap:60px;height:122px;padding:0 34px;border-bottom:3px solid #d5dce0;font-size:74px}
+.r:last-child{border:0}
+.r b{font-family:Iwona;font-weight:800;font-size:104px;width:250px;font-variant-numeric:tabular-nums}
+.r span{font-weight:500}
+#wsk{position:absolute;left:26px;right:26px;top:18px;height:122px;border-radius:16px;background:#f3cfa4}
+#kon{position:absolute;inset:0;background:#2f4a68;color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;gap:50px}
+#marka{display:flex;align-items:center;gap:30px;font-family:Iwona;font-weight:800;font-size:96px}
+#marka img{width:128px;height:128px;border-radius:28px;box-shadow:0 0 0 4px #ffffff40}
+#kon h2{font-family:Iwona;font-weight:800;font-size:186px;line-height:.98}
+#kon u{text-decoration:none;font-weight:800;font-size:58px;background:#f3cfa4;color:#15191c;border-radius:18px;padding:26px 54px 30px}
+#nota{position:absolute;left:96px;bottom:26px;font-size:30px;font-weight:500;color:#2b1a0c}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+<div class="clip" id="scena" data-start="0" data-duration="16.8" data-track-index="0"><div id="plan"><img class="b" src="assets/transport-2048.webp" alt=""><img id="usta" src="assets/transport-usta.webp" alt=""></div></div>
+<div class="clip" id="dzwonek" data-start="0" data-duration="2.6" data-track-index="1"><div class="luk"></div><div class="luk"></div><div class="luk"></div></div>
+<h1 class="t clip" id="t1" data-start="0.3" data-duration="2.7" data-track-index="2">Dzwoni pasażer.</h1>
+<h1 class="t clip" id="t2" data-start="3" data-duration="3.4" data-track-index="2">Tomek słucha.</h1>
+<h1 class="t clip" id="t3" data-start="6.4" data-duration="4.4" data-track-index="2">Sprawdza rozkład.</h1>
+<h1 class="t clip" id="t4" data-start="10.8" data-duration="5.7" data-track-index="2">Mówi godzinę<br>z rozkładu.</h1>
+<div class="clip" id="glos" data-start="3" data-duration="13.6" data-track-index="3"><div id="fala"></div></div>
+<p class="c clip" id="c1" data-start="3.4" data-duration="3" data-track-index="4">„O której ostatni<br>autobus do Lublina?”</p>
+<p class="c clip" id="c2" data-start="11.2" data-duration="5.3" data-track-index="4" style="color:#fff">„Dwudziesta pierwsza<br>piętnaście. Wysłać SMS?”</p>
+<div class="clip" id="tablica" data-start="6.4" data-duration="4.7" data-track-index="5"><div id="tab"><div id="wsk"></div><div class="r" id="r0"><b>17:40</b><span>Lublin</span></div><div class="r" id="r1"><b>18:20</b><span>Chełm</span></div><div class="r" id="r2"><b>19:05</b><span>Lublin</span></div><div class="r" id="r3"><b>20:10</b><span>Zamość</span></div><div class="r" id="r4"><b>21:15</b><span>Lublin</span></div></div></div>
+<p class="clip" id="nota" data-start="0" data-duration="16.5" data-track-index="6">Przykładowa rozmowa i rozkład</p>
+<div class="clip" id="koniec" data-start="16.2" data-duration="3.8" data-track-index="7"><div id="kon"><div id="marka"><img src="assets/znak.svg" alt="">Asystenci Głosowi</div><h2>Telefon odebrany<br>o każdej porze.</h2><u>asystenciglosowi.xyz</u></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+// Napis wchodzi słowo po słowie i znika przed następnym.
+function slowa(id,od,do_){const el=document.querySelector(id);el.innerHTML=el.innerHTML.split(/(<br>)|(?<= )/).filter(Boolean).map(w=>w==='<br>'?w:`<span>${w}</span>`).join('');
+  const s=el.querySelectorAll('span');gsap.set(s,{opacity:0,y:34,filter:'blur(12px)'});
+  tl.to(s,{opacity:1,y:0,filter:'blur(0px)',duration:.38,stagger:.07,ease:'power3.out'},od);
+  if(do_)tl.to(s,{opacity:0,y:-28,filter:'blur(10px)',duration:.24,ease:'power2.in'},do_-.26)}
+const wejdz=(c,t,o={})=>tl.fromTo(c,{opacity:0,y:50,...o},{opacity:1,y:0,x:0,scale:1,duration:.5,ease:'power3.out'},t);
+slowa('#t1',.4,3);slowa('#t2',3.05,6.4);slowa('#t3',6.5,10.8);slowa('#t4',10.85,16.5);
+gsap.set('#usta',{opacity:0});
+tl.fromTo('#plan',{scale:1.05},{scale:1,duration:3,ease:'power2.out'},0);
+// 1. Dzwonek: łuki od słuchawki i drżenie kadru
+gsap.utils.toArray('.luk').forEach((l,i)=>{gsap.set(l,{opacity:0});[.2,1.3].forEach(t=>tl.fromTo(l,{scale:.35,opacity:.9},{scale:1.5,opacity:0,duration:.95,ease:'power2.out',immediateRender:false},t+i*.16))});
+[.2,1.3].forEach(t=>tl.to('#plan',{keyframes:{x:[0,-5,5,-4,4,-2,0]},duration:.5},t));
+// 2. Fala głosu, najpierw pasażera, potem Tomka
+const fala=document.getElementById('fala');for(let i=0;i<44;i++)fala.append(document.createElement('i'));
+const slupki=[...fala.children],G={a:0,t:0};
+const rysuj=()=>slupki.forEach((b,i)=>{const o=Math.sin((i+.5)/44*Math.PI),s=Math.abs(Math.sin(i*1.7+G.t*9)*Math.sin(i*.49-G.t*13));b.style.transform=`scaleY(${.05+G.a*(.12+.83*o*s)})`});
+tl.to(G,{t:13.4,duration:13.4,ease:'none',onUpdate:rysuj},3);rysuj();
+gsap.set('#fala',{y:118,scaleY:.5,opacity:0});tl.to('#fala',{opacity:1,duration:.2},3.05);
+tl.to(G,{a:1,duration:.25},3.4);tl.to(G,{a:0,duration:.25},5.7);
+gsap.set('.c',{opacity:0,y:40});tl.to('#c1',{opacity:1,y:0,duration:.4,ease:'power3.out'},3.5);tl.to('#c1',{opacity:0,y:-30,duration:.25},6.1);
+tl.to('#fala',{opacity:0,duration:.2},6.1);
+// 3. Rozkład: wskaźnik zatrzymuje się na kolejnych kursach do Lublina
+tl.fromTo('#tab',{x:-1300,rotation:-4},{x:0,rotation:0,duration:.7,ease:'power3.out'},6.55);
+[[7.5,2],[8.15,4]].forEach(([t,i])=>tl.to('#wsk',{y:i*122,duration:.4,ease:'power3.inOut'},t));
+tl.to(['#r1','#r3'],{opacity:.28,duration:.3},7.3);tl.to(['#r0','#r2'],{opacity:.28,duration:.3},8.5);
+tl.to('#r4',{keyframes:{scale:[1,1.05,1]},duration:.5},8.7);
+tl.to('#tab',{x:-1300,duration:.5,ease:'power3.in'},10.45);
+// 4. Tomek odpowiada, usta otwierają się na sylabach
+tl.to('#plan',{scale:1.07,duration:5,ease:'sine.out'},10.9);
+tl.set('#fala i',{backgroundColor:'#fff'},10.9);tl.to('#fala',{opacity:1,duration:.2},11.1);tl.to(G,{a:1,duration:.2},11.3);tl.to(G,{a:0,duration:.25},15.2);
+tl.to('#c2',{opacity:1,y:0,duration:.4,ease:'power3.out'},11.3);
+let u=11.35;[.16,.12,.18,.14,.12,.2,.15,.13,.17,.12,.19,.14,.5,.15,.13,.18,.14,.16].forEach((d,i)=>{if(i===12){u+=.5;return}tl.set('#usta',{opacity:1},u);tl.set('#usta',{opacity:0},u+d*.62);u+=d+.05});
+// 5. Karta końcowa
+tl.fromTo('#kon',{yPercent:100},{yPercent:0,duration:.6,ease:'power3.inOut'},16.2);
+wejdz('#marka',16.8);wejdz('#kon h2',17);wejdz('#kon u',17.5,{scale:.8,y:0});
+tl.to({},{duration:.01},20-.02);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script>
+</body>
+</html>

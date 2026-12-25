@@ -32,7 +32,7 @@ const content: SeoLandingContent = {
         'Organizacja pracy ma z tym mniej wspólnego, niż się wydaje. Ruch telefoniczny w gastronomii pokrywa się co do minuty z ruchem na sali. Im lepiej idzie wieczór, tym mniejsza szansa, że ktoś podniesie słuchawkę. A jeśli aparat stoi przy barze, odbierze go barman, między nalewaniem a wydawaniem, więc rozmowa potrwa dwa razy dłużej i jeszcze drink będzie czekał.',
         'Nieodebrany telefon ma tu konkretną cenę. Albo przepada rezerwacja, albo zamówienie na wynos, które za moment pójdzie do lokalu obok. Człowiek głodny o dziewiętnastej nie dzwoni trzy razy. Wybiera następny numer z listy w mapach. Tych pieniędzy nie widać w żadnym raporcie sprzedaży, bo one nigdy do niego nie trafiły.',
         'Voicebot odbiera od pierwszego sygnału i rozmawia z kilkoma osobami jednocześnie. Kelner zostaje na sali.',
-        'Zanim pójdziemy dalej, jedna rzecz na czysto. Nie mamy jeszcze publicznego wdrożenia w gastronomii i nie będziemy udawać, że mamy. To, co możemy pokazać, to nasze własne dema. Pod adresem asystenci-glosowi.vercel.app działa pięciu asystentów branżowych, których da się posłuchać bez umawiania rozmowy. Dema, nie referencje klientów.',
+        'Zanim pójdziemy dalej, jedna rzecz na czysto. Nie mamy jeszcze publicznego wdrożenia w gastronomii i nie będziemy udawać, że mamy. To, co możemy pokazać, to nasze własne dema. Pod adresem asystenciglosowi.xyz działa pięciu asystentów branżowych, których da się posłuchać bez umawiania rozmowy. Dema, nie referencje klientów.',
       ],
     },
     {
@@ -192,7 +192,7 @@ const content: SeoLandingContent = {
     {
       question: 'Ile trwa wdrożenie i czy da się posłuchać, jak to brzmi?',
       answer:
-        'Pojedynczy lokal to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie karty, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać można od ręki, bez umawiania się: pod asystenci-glosowi.vercel.app udostępniamy pięciu asystentów branżowych. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych regionalnego przewoźnika (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
+        'Pojedynczy lokal to zwykle od 2 do 4 tygodni: przegląd telefonów, spisanie karty, scenariusze, testy i start. Przy sieci albo szerszej integracji realny horyzont to od 1 do 3 miesięcy. Posłuchać można od ręki, bez umawiania się: pod asystenciglosowi.xyz udostępniamy pięciu asystentów branżowych. Osobno mamy demo agenta odpowiadającego na pytania o rozkłady jazdy, zbudowane przez nas na publicznych danych regionalnego przewoźnika (6 przystanków, 276 odjazdów). Przewoźnik nie jest naszym klientem, to nasza własna prezentacja techniczna.',
     },
     {
       question: 'Co dzieje się z danymi gości i nagraniami rozmów?',

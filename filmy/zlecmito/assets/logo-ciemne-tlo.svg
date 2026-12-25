@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 64" width="292" height="64" role="img" aria-label="Zleć Mi To">
+  <!-- Na ciemne tło: kafelek zostaje pomarańczowy (ma dość kontrastu
+       na granacie), logotyp bieleje. -->
+  <rect width="64" height="64" rx="15" fill="#fc6d01"/>
+  <path d="M19.5 17.5H45L19.5 46H45" fill="none" stroke="#ffffff" stroke-width="8.7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="45.5"
+        font-family="'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+        font-size="40" font-weight="700" letter-spacing="-1.4" fill="#ffffff">zlecmi<tspan fill="#fc9a4d">.</tspan>to</text>
+</svg>

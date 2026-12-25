@@ -459,7 +459,7 @@ Tekst do profilu: ten sam co dla AIPORT, w wersji angielskiej z sekcji 5 poniże
 >
 > Dzień dobry,
 >
-> prowadzę Infinity Tech, robimy agentów głosowych i chatboty dla firm. Zbudowaliśmy publiczne demo, w którym można porozmawiać z pięcioma asystentami z różnych branż: https://asystenci-glosowi.vercel.app
+> prowadzę Infinity Tech, robimy agentów głosowych i chatboty dla firm. Zbudowaliśmy publiczne demo, w którym można porozmawiać z pięcioma asystentami z różnych branż: https://www.asystenciglosowi.xyz
 >
 > Wszystko po polsku, głos na silniku ElevenLabs, żadnej rejestracji, wchodzi się i mówi. Mamy też Janinę, kadrową AI, która odpowiada na pytania z Kodeksu pracy i cytuje podstawę prawną, baza to ponad 40 aktów prawnych i ponad 900 dokumentów: https://superkadrowa.vercel.app
 >
@@ -655,7 +655,7 @@ hosting mamy własny.
 - Strona: https://www.infinityteam.io
 - ClawLabs, hosting agentów AI: https://clawlabs.pro
 - Superkadrowa, kadrowa AI cytująca Kodeks pracy: https://superkadrowa.vercel.app
-- Demo asystentów głosowych, pięć branż: https://asystenci-glosowi.vercel.app
+- Demo asystentów głosowych, pięć branż: https://www.asystenciglosowi.xyz
 
 Serwery w Polsce i UE, zgodność z RODO. Zamość, Polska.
 contact@infinityteam.io
@@ -833,7 +833,7 @@ Dzień dobry,
 jeśli będziecie robić temat o agentach AI w MŚP, mogę dorzucić komentarz. Budujemy takie rzeczy w Zamościu i mamy dema, które da się kliknąć bez rozmowy z handlowcem:
 
 - superkadrowa.vercel.app: asystentka kadrowa odpowiada na pytania o prawo pracy i podaje podstawę prawną
-- asystenci-glosowi.vercel.app: pięciu asystentów głosowych dla różnych branż
+- asystenciglosowi.xyz: pięciu asystentów głosowych dla różnych branż
 - pks-gryfice-demo.vercel.app: agent na publicznych danych rozkładowych. To nasze demo, przewoźnik nie jest klientem
 
 Konkretnie wypowiem się o tym, ile to kosztuje małą firmę, dlaczego polszczyzna jest dla modeli głosowych trudniejsza niż angielski i kiedy takiego agenta nie warto stawiać.
@@ -857,7 +857,7 @@ Infinity Tech Group z Zamościa buduje agentów AI, którzy rozmawiają po polsk
 
 Najprościej sprawdzić demo transportowe: pks-gryfice-demo.vercel.app. Agent odpowiada na pytania o odjazdy na podstawie publicznych danych rozkładowych PKS Gryfice, 6 przystanków i 276 odjazdów. To projekt pokazowy na otwartych danych, przewoźnik nie jest klientem Infinity Tech.
 
-Pozostałe dema: asystenci-glosowi.vercel.app z pięcioma asystentami branżowymi oraz superkadrowa.vercel.app, gdzie asystentka kadrowa odpowiada na pytania o prawo pracy i podaje podstawę prawną. Baza to ponad 40 aktów prawnych i ponad 900 dokumentów.
+Pozostałe dema: asystenciglosowi.xyz z pięcioma asystentami branżowymi oraz superkadrowa.vercel.app, gdzie asystentka kadrowa odpowiada na pytania o prawo pracy i podaje podstawę prawną. Baza to ponad 40 aktów prawnych i ponad 900 dokumentów.
 
 Głos stoi na silniku ElevenLabs, logika agentów na otwartym frameworku OpenClaw, hosting na własnej platformie firmy ClawLabs. Dane zostają na serwerach w Polsce i UE.
 
@@ -967,7 +967,7 @@ How we work. We build on OpenClaw, an open framework for AI agents, and host on 
 
 Timeline and cost. Small deployments run two to four weeks, larger ones one to three months. Implementation starts at PLN 5,000 net. Upkeep runs PLN 249 to 799 net per month. The first consultation is free and ends with a straight answer on what an agent can take over in your case and what it cannot.
 
-Things you can try before you talk to us: ClawLabs (clawlabs.pro), our agent hosting platform. Superkadrowa (superkadrowa.vercel.app), an HR agent that quotes the Polish Labour Code from a base of 40+ legal acts and 900+ documents. A demo set of five industry voice assistants (asystenci-glosowi.vercel.app). A transport demo built on public PKS Gryfice timetable data, 6 stops and 276 departures (pks-gryfice-demo.vercel.app).
+Things you can try before you talk to us: ClawLabs (clawlabs.pro), our agent hosting platform. Superkadrowa (superkadrowa.vercel.app), an HR agent that quotes the Polish Labour Code from a base of 40+ legal acts and 900+ documents. A demo set of five industry voice assistants (asystenciglosowi.xyz). A transport demo built on public PKS Gryfice timetable data, 6 stops and 276 departures (pks-gryfice-demo.vercel.app).
 ```
 
 ### Podział usług z procentami (jeden zestaw, mapowany dalej na nazwy w każdym katalogu)

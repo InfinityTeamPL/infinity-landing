@@ -183,7 +183,7 @@ export default function CaseStudiesPage() {
           asystentów głosowych (transport, medycyna, nieruchomości, usługi i rezerwacje,
           administracja):{' '}
           <a
-            href="https://asystenci-glosowi.vercel.app"
+            href="https://www.asystenciglosowi.xyz"
             target="_blank"
             rel="noopener noreferrer"
             className={style.odnosnik}

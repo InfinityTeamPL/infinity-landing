@@ -52,7 +52,7 @@ const content: SeoLandingContent = {
       paragraphs: [
         'To jest branża, w której mamy najwięcej do pokazania, więc powiemy wprost, co to jest, a czym nie jest. Pod adresem pks-gryfice-demo.vercel.app działa nasza publiczna prezentacja agenta głosowego zbudowana na publicznie dostępnych danych rozkładowych regionalnego przewoźnika. To nie jest wdrożenie u tego przewoźnika i nie jest on naszym klientem. Zbudowaliśmy je sami, żeby pokazać działający system, bo slajdów z obietnicami każdy widział już wystarczająco dużo.',
         'Demo obsługuje 6 przystanków i 276 odjazdów. Można je otworzyć w przeglądarce, zapytać o najbliższy kurs z wybranego przystanku i usłyszeć odpowiedź. Jeden szczegół ma tu większe znaczenie niż sam głos: agent przy odpowiedzi podaje źródło danych. Wiadomo, skąd wziął godzinę odjazdu, więc da się ją sprawdzić, zamiast przyjmować na wiarę. W transporcie ma to bardzo konkretne przełożenie. Zmyślona przez model godzina odjazdu oznacza pasażera stojącego na przystanku o złej porze, w listopadzie, bez wiaty.',
-        'Ten sam mechanizm przenosimy na wdrożenia produkcyjne. Agent czyta z kontrolowanego źródła i przy odpowiedzi pokazuje, skąd ją wziął. Nie improwizuje. Jeśli chcesz sprawdzić, jak brzmi agent w innych branżach, pod asystenci-glosowi.vercel.app udostępniamy pięciu asystentów branżowych, w tym Tomka obsługującego scenariusze transportowe.',
+        'Ten sam mechanizm przenosimy na wdrożenia produkcyjne. Agent czyta z kontrolowanego źródła i przy odpowiedzi pokazuje, skąd ją wziął. Nie improwizuje. Jeśli chcesz sprawdzić, jak brzmi agent w innych branżach, pod asystenciglosowi.xyz udostępniamy pięciu asystentów branżowych, w tym Tomka obsługującego scenariusze transportowe.',
       ],
     },
     {

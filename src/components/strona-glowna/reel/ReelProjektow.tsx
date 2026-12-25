@@ -2,17 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import { mountProjectShowcase } from "./player";
-import { AdaDemo } from "./ProductDemos";
 import "./reel.css";
 
 const assets = "/projekty-reel";
 const projects = [
-  ["invopay", "InvoPay.pl"], ["requests", "Zleć Mi To"], ["cloud", "ClawLabs"],
-  ["agri", "AgriClaw"], ["jasiel", "Transport"], ["wave", "Asystenci głosowi"], ["hr", "Superkadrowa.pl"],
+  { id: "invopay", nazwa: "InvoPay.pl", film: "invopay", styl: "invo-video", etykieta: "InvoPay / dane przykładowe", tytul: "Od faktury do paczki przelewów." },
+  { id: "requests", nazwa: "Zleć Mi To", film: "zlecmito", styl: "zlec-video", etykieta: "Zleć Mi To / przykładowa rozmowa", tytul: "Rozmowa zamiast formularza." },
+  { id: "cloud", nazwa: "ClawLabs", film: "clawlabs", styl: "claw-video", etykieta: "ClawLabs / dane przykładowe", tytul: "Własny agent AI w chmurze UE." },
+  { id: "agri", nazwa: "AgriClaw", film: "agriclaw", styl: "agri-video", etykieta: "AgriClaw / dane przykładowe", tytul: "Cyfrowy agronom w telefonie." },
+  { id: "jasiel", nazwa: "Transport", film: "transport", styl: "transport-video", etykieta: "Program dla przewoźników / dane przykładowe", tytul: "Która linia zarabia?" },
+  { id: "wave", nazwa: "Asystenci głosowi", film: "glosowi", styl: "glos-video", etykieta: "Asystenci Głosowi / przykładowa rozmowa", tytul: "Infolinia, która zna rozkład." },
+  { id: "hr", nazwa: "Superkadrowa.pl", film: "superkadrowa", styl: "hr-video", etykieta: "Superkadrowa / przykładowa rozmowa", tytul: "Asystentka kadrowa z podstawą prawną." },
 ];
 
-// Reel projektów przeniesiony z aisoftware-landing (te same sceny i animacje),
-// zmieszczony w karcie w hero: sceny kręcą się same, jedna po drugiej.
+// Reel projektów w karcie hero: siedem krótkich filmów gra samo, jeden po drugim.
+// Źródła filmów (HyperFrames) są w katalogu filmy/.
 export default function ReelProjektow() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -23,60 +27,14 @@ export default function ReelProjektow() {
     <section ref={root} className="project-showcase reel-kontener" aria-label="Nasze projekty w ruchu">
       <div className="reel-frame">
         <div className="reel-stage" id="reel-stage" aria-hidden="true">
-          <div className="scene recorded-app invo-video" data-scene="invopay">
-            <div className="video-layout">
-              <video muted playsInline preload="none" src={`${assets}/invopay-film.mp4`} poster={`${assets}/invopay-film-poster.webp`} />
-              <div className="video-caption"><span>InvoPay / dane przykładowe</span><strong>Od faktury do paczki przelewów.</strong></div>
-            </div>
-          </div>
-          <div className="scene requests" data-scene="requests" hidden>
-            <div className="product-feature">
-              <div className="scene-heading"><span>Zleć Mi To</span><strong>Rozmowa zamiast formularza.</strong>
-                <p>Klient opisuje usterkę. Ada zbiera usługę, miejsce i termin.</p>
-              </div>
-              <AdaDemo />
-            </div>
-          </div>
-          <div className="scene recorded-app claw-video" data-scene="cloud" hidden>
-            <div className="video-layout">
-              <video muted playsInline preload="none" src={`${assets}/clawlabs-film.mp4`} poster={`${assets}/clawlabs-film-poster.webp`} />
-              <div className="video-caption"><span>ClawLabs / dane przykładowe</span><strong>Własny agent AI w chmurze UE.</strong></div>
-            </div>
-          </div>
-          <div className="scene recorded-app agri-video" data-scene="agri" hidden>
-            <div className="video-layout">
-              <video muted playsInline preload="none" src={`${assets}/agriclaw-film.mp4`} poster={`${assets}/agriclaw-film-poster.webp`} />
-              <div className="video-caption"><span>AgriClaw / film produktu</span><strong>Cyfrowy agronom w telefonie.</strong></div>
-            </div>
-          </div>
-          <div className="scene recorded-app transport-video" data-scene="jasiel" hidden>
-            <div className="video-layout">
-              <video muted playsInline preload="none" src={`${assets}/transport-film.mp4`} poster={`${assets}/transport-film-poster.webp`} />
-              <div className="video-caption"><span>Program dla przewoźników / dane przykładowe</span><strong>Która linia zarabia?</strong></div>
-            </div>
-          </div>
-          <div className="scene calls" data-scene="wave" hidden>
-            <div className="scene-content">
-              <div className="scene-heading"><span>Asystenci głosowi / Tomek</span><strong>Infolinia przewoźnika.</strong></div>
-              <div className="voice-layout">
-                <figure className="voice-screen">
-                  <img loading="lazy" src={`${assets}/voice-product-screen.webp`} width={1265} height={789} alt="" />
-                  <figcaption>Publiczne demo asystenta głosowego</figcaption>
-                </figure>
-                <div className="call-console">
-                  <div id="call-state">Przykładowa rozmowa</div><div className="waveform" />
-                  <p data-step="0"><strong>Klient</strong> Czy autobus do Lublina odjedzie zgodnie z rozkładem?</p>
-                  <p data-step="1"><strong>Tomek</strong> Już sprawdzam status połączenia.</p>
-                </div>
+          {projects.map(({ id, film, styl, etykieta, tytul }, index) => (
+            <div key={id} className={`scene ${styl}`} data-scene={id} hidden={index !== 0}>
+              <div className="video-layout">
+                <video muted playsInline preload="none" src={`${assets}/${film}-film.mp4`} poster={`${assets}/${film}-film-poster.webp`} />
+                <div className="video-caption"><span>{etykieta}</span><strong>{tytul}</strong></div>
               </div>
             </div>
-          </div>
-          <div className="scene recorded-app hr-video" data-scene="hr" hidden>
-            <div className="video-layout">
-              <video muted playsInline preload="none" src={`${assets}/superkadrowa-film.mp4`} poster={`${assets}/superkadrowa-film-poster.webp`} />
-              <div className="video-caption"><span>Superkadrowa.pl / film produktu</span><strong>Asystentka kadrowa z podstawą prawną.</strong></div>
-            </div>
-          </div>
+          ))}
         </div>
         <div className="reel-controls">
           <button className="reel-arrow" id="previous-scene" type="button" aria-label="Poprzedni projekt">←</button>
@@ -86,7 +44,7 @@ export default function ReelProjektow() {
         </div>
       </div>
       <div className="project-list" role="group" aria-label="Wybierz projekt">
-        {projects.map(([id, name], index) => <button key={id} type="button" data-project={id} aria-pressed={index === 0}>{name}</button>)}
+        {projects.map(({ id, nazwa }, index) => <button key={id} type="button" data-project={id} aria-pressed={index === 0}>{nazwa}</button>)}
       </div>
       <div className="project-caption">
         <p id="reel-position">01 / 07</p>
