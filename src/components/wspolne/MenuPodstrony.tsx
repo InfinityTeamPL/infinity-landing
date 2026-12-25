@@ -23,7 +23,7 @@ export default function MenuPodstrony() {
         openMenuButtonColor="#f7f1ea"
         changeMenuColorOnOpen
         colors={['#140500', '#fd2601', '#f37e1c']}
-        logoUrl="/logo.png"
+        logoUrl="/logo-menu.webp"
         accentColor="#f37e1c"
       />
     </div>

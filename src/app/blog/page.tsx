@@ -66,7 +66,7 @@ const POSTS = [
     slug: 'ile-kosztuje-voicebot',
     title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
     description:
-      'Z czego składa się cena voicebota, ile kosztuje wdrożenie i utrzymanie w Polsce oraz kiedy telefonia i minuty rozmów podbijają rachunek.',
+      'Cenniki czterech dostawców obok naszego, rachunek dla 300 rozmów miesięcznie i koszty, które rosną razem z minutami.',
     date: '2026-07-26',
   },
   {

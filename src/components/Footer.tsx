@@ -92,7 +92,7 @@ export default function Footer() {
               <a href="https://agripol.xyz" target="_blank" rel="noopener noreferrer">AgriClaw, cyfrowy agronom</a>
               <a href="https://zlecmi.to" target="_blank" rel="noopener noreferrer">Zleć Mi To, zlecenia przez rozmowę z AI</a>
               <a href="https://invopay.pl" target="_blank" rel="noopener noreferrer">InvoPay, płacenie faktur z KSeF</a>
-              <a href="https://aisoftware.business/pl" target="_blank" rel="noopener noreferrer">AI Software, agenci AI dla firm</a>
+              <a href="https://aisoftware.business/pl" target="_blank" rel="noopener noreferrer">AI Software</a>
               <a href="https://www.asystenciglosowi.xyz" target="_blank" rel="noopener noreferrer">Demo: asystenci głosowi</a>
               <a href="https://pks-gryfice-demo.vercel.app/" target="_blank" rel="noopener noreferrer">Demo: infolinia przewoźnika</a>
             </div>

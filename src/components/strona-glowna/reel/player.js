@@ -43,6 +43,11 @@ export function mountProjectShowcase(reel) {
   }
   const current = () => reelProjects[scenes[active].dataset.scene];
   const currentVideo = () => scenes[active].querySelector('video');
+  // Okładki dalszych filmów pobieramy tuż przed ich kolejką, nie wszystkie na starcie.
+  function loadPoster(index) {
+    const video = scenes[index % scenes.length].querySelector('video');
+    if (video.dataset.poster) { video.poster = video.dataset.poster; delete video.dataset.poster; }
+  }
   function render(value, seekVideo = false) {
     progress = bounds(value);
     scrubber.value = Math.round(progress * 1000);
@@ -70,6 +75,7 @@ export function mountProjectShowcase(reel) {
     if (progress === 1) render(0, true);
     playing = true;
     playhead();
+    loadPoster(active + 1);
     const session = ++playSession;
     const video = currentVideo();
     video.play().catch(() => {
@@ -97,6 +103,7 @@ export function mountProjectShowcase(reel) {
     pause();
     const previous = active;
     active = index;
+    loadPoster(index);
     const next = scenes[index];
     const project = current();
     const displayName = projectButtons[index].textContent;

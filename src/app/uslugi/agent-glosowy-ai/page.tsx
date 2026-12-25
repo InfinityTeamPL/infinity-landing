@@ -225,6 +225,7 @@ const content: SeoLandingContent = {
   related: [
     { label: 'Demo: zapytaj o autobus', href: 'https://pks-gryfice-demo.vercel.app/' },
     { label: 'Demo: 5 asystentów branżowych', href: 'https://www.asystenciglosowi.xyz/' },
+    { label: 'Ile kosztuje voicebot: porównanie cenników', href: '/blog/ile-kosztuje-voicebot' },
     { label: 'Chatbot AI dla firm', href: '/uslugi/chatbot-ai' },
     { label: 'Voicebot czy chatbot: co wybrać', href: '/blog/voicebot-czy-chatbot' },
     { label: 'Kiedy warto zachować IVR i jak porównać go z voicebotem', href: '/blog/voicebot-a-ivr' },

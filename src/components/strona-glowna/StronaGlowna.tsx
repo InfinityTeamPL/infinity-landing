@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Linkedin, Mail } from 'lucide-react';
@@ -17,7 +17,28 @@ import ReelProjektow from './reel/ReelProjektow';
 
 const StaggeredMenu = dynamic(() => import('@/components/StaggeredMenu'), { ssr: false });
 // three.js ładuje się osobno, po treści: węzeł to dekoracja, nie powód do czekania.
-const Wezel = dynamic(() => import('./Wezel'), { ssr: false });
+const WezelThree = dynamic(() => import('./Wezel'), { ssr: false });
+
+/** Węzeł montuje się po wczytaniu strony, w wolnej chwili i dopiero blisko ekranu. */
+function Wezel(props: ComponentProps<typeof WezelThree>) {
+  const [gotowy, setGotowy] = useState(false);
+  const miejsce = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let id = 0;
+    const wolne = window.requestIdleCallback ?? ((f: () => void, _opcje?: object) => window.setTimeout(f, 200));
+    const anuluj = window.cancelIdleCallback ?? window.clearTimeout;
+    const obserwator = new IntersectionObserver(([wpis]) => {
+      if (!wpis.isIntersecting) return;
+      obserwator.disconnect();
+      id = wolne(() => setGotowy(true), { timeout: 2000 });
+    }, { rootMargin: '400px' });
+    const start = () => { if (miejsce.current) obserwator.observe(miejsce.current); };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => { window.removeEventListener('load', start); obserwator.disconnect(); anuluj(id); };
+  }, []);
+  return gotowy ? <WezelThree {...props} /> : <div ref={miejsce} className={props.className} aria-hidden="true" />;
+}
 
 // Strona główna. Hero to plakat na pomarańczowym gradiencie z węzłem 3D
 // narysowanym atramentem. Reszta strony stoi na czerni: tabele specyfikacji,
@@ -633,7 +654,7 @@ export default function StronaGlowna({ fontClass }: { fontClass: string }) {
           openMenuButtonColor="#f7f1ea"
           changeMenuColorOnOpen
           colors={['#140500', '#fd2601', '#f37e1c']}
-          logoUrl="/logo.png"
+          logoUrl="/logo-menu.webp"
           accentColor="#f37e1c"
         />
       </div>
