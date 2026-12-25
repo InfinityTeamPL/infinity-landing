@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import ConsultationPilot, { type ConsultationTopic } from '@/components/ConsultationPilot';
 import {
-  Faq, Kroki, ListaCech, Moduly, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Wiersz, ZobaczTakze, style,
+  Faq, Kroki, ListaCech, Moduly, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Tabela, Wiersz, ZobaczTakze, Zrodla, style,
+  type DaneTabeli,
 } from '@/components/wspolne';
 
 /* =========================================================
@@ -26,6 +27,8 @@ export interface ContentSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: DaneTabeli;
+  link?: { label: string; href: string };
 }
 
 export interface UseCase {
@@ -63,6 +66,8 @@ export interface SeoLandingContent {
   serviceDescription?: string;
   /** Linki do powiązanych podstron — linkowanie wewnętrzne */
   related?: { label: string; href: string }[];
+  /** Strony, na których sprawdziliśmy podane fakty */
+  sources?: { label: string; href: string }[];
 }
 
 const BASE = 'https://www.infinityteam.io';
@@ -192,6 +197,8 @@ export default function SeoLanding({ content, consultationPilot }: {
         <Wiersz key={s.heading} tytul={s.heading}>
           {s.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
           {s.bullets && <ListaCech pozycje={s.bullets} />}
+          {s.table && <Tabela {...s.table} />}
+          {s.link && <p><Link className={style.odnosnik} href={s.link.href}>{s.link.label}</Link></p>}
         </Wiersz>
       ))}
 
@@ -209,6 +216,7 @@ export default function SeoLanding({ content, consultationPilot }: {
 
       {c.pricing && !c.pricingFirst && <PricingTable pricing={c.pricing} />}
 
+      {c.sources && <Zrodla zrodla={c.sources} />}
       <Faq pytania={c.faq} />
       <ZobaczTakze linki={c.related} />
 

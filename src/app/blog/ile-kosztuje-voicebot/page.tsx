@@ -4,13 +4,13 @@ import BlogArticle, { BlogArticleContent } from '@/components/BlogArticle';
 export const metadata: Metadata = {
   title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
   description:
-    'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
+    'Voicebot u nas: wdrożenie od 5 000 zł netto, potem 249–799 zł miesięcznie plus minuty. Do tego cenniki czterech dostawców i rachunek dla 300 rozmów.',
   alternates: { canonical: '/blog/ile-kosztuje-voicebot' },
   openGraph: {
     url: '/blog/ile-kosztuje-voicebot',
     title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
     description:
-      'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
+      'Voicebot u nas: wdrożenie od 5 000 zł netto, potem 249–799 zł miesięcznie plus minuty. Do tego cenniki czterech dostawców i rachunek dla 300 rozmów.',
     type: 'article',
     images: [{ url: 'https://www.infinityteam.io/og.png', width: 1200, height: 630 }],
   },
@@ -20,9 +20,9 @@ const content: BlogArticleContent = {
   path: '/blog/ile-kosztuje-voicebot',
   title: 'Ile kosztuje voicebot? Cennik agenta głosowego 2026',
   description:
-    'Voicebot: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł/mies. plus telefonia i minuty rozmów. Z czego składa się cena i kiedy się nie zwraca.',
+    'Voicebot u nas: wdrożenie od 5 000 zł netto, potem 249–799 zł miesięcznie plus minuty. Do tego cenniki czterech dostawców i rachunek dla 300 rozmów.',
   datePublished: '2026-07-26',
-  dateModified: '2026-12-09',
+  dateModified: '2026-12-25',
   sections: [
     {
       paragraphs: [
@@ -31,6 +31,55 @@ const content: BlogArticleContent = {
         'Problem polega na tym, że uczciwa odpowiedź brzmi „zależy", a to nikomu nie pomaga. Więc rozbijemy tę cenę na części. To nie jedna liczba, tylko kilka osobnych strumieni: jednorazowe wdrożenie, miesięczne utrzymanie, integracje liczone zależnie od zakresu i koszty zmienne, czyli telefonia razem z czasem rozmów. Ten ostatni najczęściej znika z ofert konkurencji. A potrafi zaskoczyć po pierwszym pełnym miesiącu pracy agenta.',
         'Poniżej pokazujemy nasze widełki wprost i tłumaczymy, co je przesuwa w górę. Piszemy też, czego agent głosowy nie zrobi i kiedy jego koszt się nie zwróci. Bo nie zawsze się zwraca, a lepiej usłyszeć to przed wdrożeniem niż po nim.',
       ],
+    },
+    {
+      heading: 'Ile kosztuje voicebot u różnych dostawców',
+      paragraphs: [
+        'Na polskim rynku najczęściej spotkasz dwa sposoby sprzedaży. Pierwszy to gotowe narzędzie w abonamencie: zakładasz konto, wpisujesz wiedzę o firmie i sam ustawiasz agenta. Drugi to wdrożenie, w którym ktoś pisze scenariusze, podpina systemy i testuje rozmowy, a Ty płacisz raz za start i co miesiąc za opiekę.',
+        'Zebraliśmy ceny ze stron czterech dostawców, którzy publikują je wprost. Obok nasze.',
+      ],
+      table: {
+        opis: 'Cenniki voicebotów w Polsce, ceny netto przy płatności co miesiąc, stan na 25 grudnia 2026',
+        kolumny: ['Dostawca', 'Start', 'Miesięcznie', 'Minuty w cenie', 'Kolejna minuta'],
+        wiersze: [
+          ['Heyheyo', 'bez opłaty', '299 / 399 / 599 zł', '300 / 1 000 / 2 000', '0,69 / 0,49 / 0,39 zł'],
+          ['fonio', 'bez podanej opłaty', '479 / 1 439 zł', '1 000 / 3 600', 'pakiety: 60 zł za 100 minut'],
+          ['Daktela', 'samodzielne wdrożenie', '870 / 2 600 / 4 400 zł', '200 / 2 500 / 5 000', 'limit / 1 zł / 0,90 zł'],
+          ['odbierze.ai', '2 990 zł / od 4 990 zł', '990 / 1 990 zł', '500 / 1 500', '1,09 / 0,99 zł'],
+          ['Infinity Tech', 'od 5 000 zł', '249 / 499 / 799 zł', 'rozliczane osobno', 'według dostawcy, pokazujemy w wycenie'],
+        ],
+        przypis: 'Pakiety różnią się zakresem, więc sama cena nie wystarczy do wyboru. Dostawcy zmieniają cenniki, dlatego przed decyzją sprawdź aktualne stawki na ich stronach. Linki są na końcu artykułu.',
+      },
+    },
+    {
+      paragraphs: [
+        'Widać z tego rzecz niewygodną dla nas: na sam start abonament jest tańszy. Jeśli agent ma podawać godziny otwarcia i spisywać numer do oddzwonienia, gotowe narzędzie za 300 czy 400 zł prawdopodobnie wystarczy i nie ma sensu płacić za wdrożenie.',
+        'Wdrożenie ma sens wtedy, gdy agent musi sprawdzić coś w Twoim systemie, prowadzić rozmowę według Twoich zasad albo gdy nikt w firmie nie ma czasu tego ustawiać i poprawiać. Wtedy płacisz za pracę, której abonament nie obejmuje.',
+      ],
+    },
+    {
+      heading: 'Przykład: ile wychodzi za 300 rozmów miesięcznie',
+      paragraphs: [
+        'Weźmy firmę, która chce oddać agentowi 300 telefonów miesięcznie, średnio po dwie minuty. To 600 minut. Podstawiamy stawki z tabeli i liczymy cały pierwszy rok.',
+      ],
+      table: {
+        opis: '600 minut rozmów miesięcznie, kwoty netto',
+        kolumny: ['Wariant', 'Start', 'Miesięcznie', 'Pierwszy rok'],
+        wiersze: [
+          ['Heyheyo Business', '0 zł', '399 zł', '4 788 zł'],
+          ['fonio Indywidualny', '0 zł', '479 zł', '5 748 zł'],
+          ['odbierze.ai START', '2 990 zł', '1 099 zł (990 zł + 100 minut po 1,09 zł)', '16 178 zł'],
+          ['Infinity Tech, pakiet Starter', '5 000 zł', '249 zł + minuty', '7 988 zł + minuty'],
+        ],
+        przypis: 'Dla fonio przyjęliśmy, że nie ma opłaty startowej, bo cennik jej nie wymienia. Nasza kwota to najmniejszy zakres: jeden proces na jednym numerze.',
+      },
+    },
+    {
+      paragraphs: [
+        'Ile to są te nasze „minuty”? Głos budujemy na ElevenLabs, a tam minuta rozmowy ponad pulę planu kosztuje 0,08 dolara. Przy 600 minutach daje to 48 dolarów miesięcznie. Do tego dochodzi model językowy i operator telefonii, oba rozliczane osobno. Dokładną kwotę dla Twojego ruchu dostajesz w wycenie.',
+        'Masz inną liczbę rozmów? Podstaw swoje dane.',
+      ],
+      link: { label: 'Kalkulator miesięcznego kosztu voicebota', href: '/kalkulator-kosztu-voicebota' },
     },
     {
       heading: 'Z czego składa się cena voicebota',
@@ -49,7 +98,7 @@ const content: BlogArticleContent = {
       paragraphs: [
         'To jest ta część, o której chcemy napisać najbardziej wprost, bo najczęściej bywa przemilczana. Agent głosowy musi mieć numer, pod który dzwonią klienci, i łącze, przez które te połączenia przechodzą. Numer i minuty kupujesz u operatora telefonii, nie u nas. Możemy pomóc wybrać operatora i wszystko podpiąć, ale rachunek za połączenia przychodzi od niego i to on ustala stawki.',
         'Rekomendujemy zwykle, żeby konto u operatora było założone na Waszą firmę. Dzięki temu widzicie rachunek co do minuty, możecie w każdej chwili zmienić dostawcę i nie płacicie nikomu marży za pośrednictwo w odsprzedaży minut. Wadą jest jedna faktura więcej w księgowości. Zaletą jest pełna kontrola nad kosztem, który rośnie razem z liczbą rozmów.',
-        'Do minut telefonicznych dochodzi drugi koszt liczony od czasu rozmowy: przetwarzanie mowy i praca modelu językowego. Krótka, konkretna rozmowa kosztuje ułamek tego, co pięciominutowa dyskusja. Nie podajemy tu stawek za minutę, bo zależą od dostawcy, wolumenu i tego, jak długie są rozmowy w Waszej branży. Liczba wpisana tu na sztywno zestarzałaby się szybciej niż ten artykuł. Podajemy je zawsze w wycenie, razem z symulacją miesięcznego rachunku przy Waszym realnym ruchu.',
+        'Do minut telefonicznych dochodzi drugi koszt liczony od czasu rozmowy: przetwarzanie mowy i praca modelu językowego. Krótka, konkretna rozmowa kosztuje ułamek tego, co pięciominutowa dyskusja. Nie obiecujemy tu jednej stawki za minutę, bo zależy od dostawcy, modelu, wolumenu i długości rozmów w Waszej branży. Podajemy ją zawsze w wycenie, razem z symulacją miesięcznego rachunku przy Waszym realnym ruchu.',
         'Liczy się więc długość rozmów, nie sama ich liczba. Agent, który w trzydzieści sekund poda godzinę odjazdu, jest tani w utrzymaniu. Agent prowadzący czterominutową rozmowę kwalifikacyjną z każdym leadem kosztuje wyraźnie więcej, choć nadal zwykle mniej niż etat.',
         'Najtrudniej oszacować właśnie tę średnią długość rozmowy. Klienci na spotkaniu mówią zwykle „to trwa pół minuty", a z pierwszych nagrań wychodzi minuta czterdzieści. Trudno to przewidzieć z góry, więc symulację kosztu robimy zawsze widełkowo i po miesiącu wracamy do niej z prawdziwymi danymi.',
       ],
@@ -164,6 +213,13 @@ const content: BlogArticleContent = {
       answer:
         'Dane przetwarzamy na serwerach w Polsce i Unii Europejskiej, zgodnie z RODO. Rozmówca musi zostać poinformowany, że rozmawia z asystentem AI, oraz o nagrywaniu i celu przetwarzania. Wpisujemy to w scenariusz powitania. Zakres zbieranych danych, czas przechowywania i podstawę prawną ustalamy razem przed uruchomieniem agenta.',
     },
+  ],
+  sources: [
+    { label: 'Heyheyo: cennik', href: 'https://heyheyo.com/cennik' },
+    { label: 'fonio: cennik', href: 'https://www.fonio.ai/pl/cennik/' },
+    { label: 'Daktela: cennik', href: 'https://daktela.com/pl/cennik' },
+    { label: 'odbierze.ai: cennik', href: 'https://odbierze.ai/cennik' },
+    { label: 'ElevenLabs: cennik agentów głosowych', href: 'https://elevenlabs.io/pricing/agents' },
   ],
   related: [
     { label: 'Policz miesięczny koszt voicebota na swoich stawkach', href: '/kalkulator-kosztu-voicebota' },

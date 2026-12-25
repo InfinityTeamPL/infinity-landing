@@ -37,6 +37,33 @@ const content: SeoLandingContent = {
       ],
     },
     {
+      heading: 'Gotowy chatbot w abonamencie czy chatbot budowany pod firmę',
+      paragraphs: [
+        'Zanim zamówisz wdrożenie, sprawdź, czy go potrzebujesz. Gotowe narzędzia mają dziś sensowne AI i uruchomisz je bez programisty. Kończą się tam, gdzie chatbot ma pracować na Twoich systemach albo według zasad, których nie da się wyklikać.',
+      ],
+      table: {
+        opis: 'Co wybrać do obsługi klienta na czacie',
+        kolumny: ['Kryterium', 'Gotowe narzędzie', 'Chatbot budowany pod firmę'],
+        wiersze: [
+          ['Koszt na start', 'Zwykle brak', 'U nas od 5 000 zł netto'],
+          ['Koszt miesięczny', 'Tidio od 33 dolarów za 50 rozmów (przy płatności za rok), Daktela od 1 200 zł netto za 500 czatów', 'U nas 249, 499 lub 799 zł netto'],
+          ['Kto to ustawia', 'Ty albo ktoś z zespołu', 'My, razem z testami na Waszych pytaniach'],
+          ['Integracje', 'Te, które przewidział dostawca', 'CRM, sklep, kalendarz i systemy z własnym API'],
+          ['Kiedy wybrać', 'Pytania o ofertę, dostawę i godziny otwarcia', 'Statusy z systemu, nietypowe zasady, kilka kanałów z jedną bazą wiedzy'],
+        ],
+        przypis: 'Ceny narzędzi z ich stron, stan na 25 grudnia 2026. Linki są niżej.',
+      },
+      link: { label: 'Dokładniej o pieniądzach: ile kosztuje chatbot AI dla firmy', href: '/blog/ile-kosztuje-chatbot-ai' },
+    },
+    {
+      heading: 'Porozmawiaj z chatbotem, który zbudowaliśmy',
+      paragraphs: [
+        'Na naszej stronie głównej, w prawym dolnym rogu, siedzi Ada. To chatbot, którego zrobiliśmy dla siebie. Pracuje na modelu Claude, odpowiada na pytania o naszą ofertę i ceny, dopytuje o firmę i z rozmowy składa zamówienie, które możesz poprawić przed wysłaniem.',
+        'Zapytaj ją o cenę, o termin albo o coś zupełnie z boku i zobacz, jak się zachowa. To lepszy test niż prezentacja. Dwie rzeczy warto podpatrzeć: Ada może podsunąć tylko istniejące podstrony, bo dostała ich zamkniętą listę, a gdy model jest niedostępny, przechodzi w prostszy tryb i dalej zbiera zapytanie.',
+      ],
+      link: { label: 'Otwórz stronę główną i napisz do Ady', href: '/' },
+    },
+    {
       heading: 'Chatbot wielokanałowy, czyli jedna wiedza we wszystkich kanałach',
       paragraphs: [
         'Klienci piszą tam, gdzie im wygodnie. Jedni na czacie na stronie, inni na WhatsAppie, a zespół wewnętrzny siedzi na Slacku albo w Teams. Utrzymywanie osobnego bota w każdym kanale to podwójna praca i, prędzej czy później, dwie różne odpowiedzi na to samo pytanie. Dlatego budujemy jednego agenta i podpinamy go do 13 kanałów komunikacji (m.in. WhatsApp, Slack, Microsoft Teams, Telegram, Discord) oraz na stronę www jako klasyczny chatbot.',
@@ -196,7 +223,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy klienci nie wolą rozmawiać z człowiekiem?',
       answer:
-        'Część woli i to jest w porządku. Agent przedstawia się na starcie, a prośba o konsultanta działa w każdym momencie rozmowy, bez przechodzenia przez menu. Z obserwacji rozmów wynika, że przy prostych sprawach, jak status zamówienia czy godziny otwarcia, ludzie wolą dostać odpowiedź od razu, a o człowieka proszą przy sprawach nietypowych i przy reklamacjach. Właśnie tam ich kierujemy.',
+        'Część woli i to jest w porządku. Agent przedstawia się na starcie, a prośba o konsultanta działa w każdym momencie rozmowy, bez przechodzenia przez menu. Przy prostych sprawach, jak status zamówienia czy godziny otwarcia, liczy się szybka odpowiedź. Sprawy nietypowe i reklamacje kierujemy do człowieka.',
     },
     {
       question: 'Czy musimy mieć gotową bazę wiedzy przed startem?',
@@ -211,7 +238,12 @@ const content: SeoLandingContent = {
   serviceName: 'Chatbot AI dla firm',
   serviceDescription:
     'Wdrożenia wielokanałowych chatbotów AI dla firm: agent tekstowy na stronie www i w 13 kanałach komunikacji, z wiedzą firmową i przekazywaniem rozmów do człowieka.',
+  sources: [
+    { label: 'Tidio: cennik', href: 'https://www.tidio.com/pricing/' },
+    { label: 'Daktela: cennik chatbota', href: 'https://daktela.com/pl/cennik' },
+  ],
   related: [
+    { label: 'Ile kosztuje chatbot AI', href: '/blog/ile-kosztuje-chatbot-ai' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Voicebot czy chatbot: co wybrać', href: '/blog/voicebot-czy-chatbot' },
     { label: 'Automatyzacja procesów AI', href: '/uslugi/automatyzacja-procesow-ai' },

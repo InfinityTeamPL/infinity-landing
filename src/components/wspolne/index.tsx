@@ -161,6 +161,54 @@ export function ListaCech({ pozycje }: { pozycje: ReactNode[] }) {
   );
 }
 
+export interface DaneTabeli {
+  opis: string;
+  kolumny: string[];
+  wiersze: string[][];
+  przypis?: string;
+}
+
+/** Twarde spacje w kwotach, żeby „4 990 zł” nie łamało się w połowie. */
+const bezLamania = (t: string) => t.replace(/(\d) (?=\d{3}(?!\d)|zł)/g, '$1\u00a0');
+
+/** Tabela porównawcza. Na telefonie wiersz staje się kartą z etykietami kolumn. */
+export function Tabela({ opis, kolumny, wiersze, przypis }: DaneTabeli) {
+  return (
+    <figure className={s.tabelaRama}>
+      <table className={s.tabela}>
+        <caption>{opis}</caption>
+        <thead>
+          <tr>{kolumny.map((k) => <th key={k} scope="col">{k}</th>)}</tr>
+        </thead>
+        <tbody>
+          {wiersze.map(([nazwa, ...reszta]) => (
+            <tr key={nazwa}>
+              <th scope="row">{nazwa}</th>
+              {reszta.map((w, i) => <td key={i} data-kolumna={kolumny[i + 1]}>{bezLamania(w)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {przypis && <figcaption>{przypis}</figcaption>}
+    </figure>
+  );
+}
+
+/** Strony, na których sprawdziliśmy podane fakty. */
+export function Zrodla({ zrodla }: { zrodla: Odnosnik[] }) {
+  return (
+    <Wiersz tytul="Źródła" artykul>
+      <ul className={s.zrodla}>
+        {zrodla.map((z) => (
+          <li key={z.href}>
+            <a href={z.href} target="_blank" rel="noopener noreferrer" className={s.odnosnik}>{z.label}</a>
+          </li>
+        ))}
+      </ul>
+    </Wiersz>
+  );
+}
+
 export function Kroki({ kroki }: { kroki: { name: string; text: string }[] }) {
   return (
     <ol className={s.krokiNumerowane}>

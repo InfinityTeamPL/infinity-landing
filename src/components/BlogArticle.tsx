@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {
-  Faq, Kroki, ListaCech, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Wiersz, ZobaczTakze, style,
+  Faq, Kroki, ListaCech, NaglowekStrony, PasKontaktu, Podstrona, Przycisk, Sekcja, Tabela, Wiersz, ZobaczTakze, Zrodla, style,
+  type DaneTabeli,
 } from '@/components/wspolne';
 import { AUTOR } from '@/lib/autor';
 
@@ -15,6 +16,7 @@ export interface ArticleSection {
   paragraphs: string[];
   link?: { label: string; href: string };
   bullets?: string[];
+  table?: DaneTabeli;
 }
 
 export interface BlogArticleContent {
@@ -106,6 +108,7 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
             {s.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
             {s.link && <p><Link className={style.odnosnik} href={s.link.href}>{s.link.label}</Link></p>}
             {s.bullets && <ListaCech pozycje={s.bullets} />}
+            {s.table && <Tabela {...s.table} />}
           </Wiersz>
         ))}
 
@@ -115,17 +118,7 @@ export default function BlogArticle({ content }: { content: BlogArticleContent }
           </Sekcja>
         )}
 
-        {c.sources && c.sources.length > 0 && (
-          <Wiersz tytul="Źródła" artykul>
-            <ul className={style.zrodla}>
-              {c.sources.map((z) => (
-                <li key={z.href}>
-                  <a href={z.href} target="_blank" rel="noopener noreferrer" className={style.odnosnik}>{z.label}</a>
-                </li>
-              ))}
-            </ul>
-          </Wiersz>
-        )}
+        {c.sources && c.sources.length > 0 && <Zrodla zrodla={c.sources} />}
 
         {c.faq && <Faq pytania={c.faq} />}
         <ZobaczTakze linki={c.related} />

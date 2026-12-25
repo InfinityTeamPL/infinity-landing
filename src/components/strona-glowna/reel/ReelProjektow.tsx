@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { mountProjectShowcase } from "./player";
 import "./reel.css";
 
@@ -19,6 +20,8 @@ const projects = [
 // Źródła filmów (HyperFrames) są w katalogu filmy/.
 export default function ReelProjektow() {
   const root = useRef<HTMLElement>(null);
+  // Okładka pierwszego filmu to największy element na telefonie, więc ma pierwszeństwo.
+  preload(`${assets}/${projects[0].film}-film-poster.webp`, { as: "image", fetchPriority: "high" });
   useEffect(() => {
     if (root.current) return mountProjectShowcase(root.current);
   }, []);
@@ -30,7 +33,7 @@ export default function ReelProjektow() {
           {projects.map(({ id, film, styl, etykieta, tytul }, index) => (
             <div key={id} className={`scene ${styl}`} data-scene={id} hidden={index !== 0}>
               <div className="video-layout">
-                <video muted playsInline preload="none" src={`${assets}/${film}-film.mp4`} poster={`${assets}/${film}-film-poster.webp`} />
+                <video muted playsInline preload="none" src={`${assets}/${film}-film.mp4`} {...(index === 0 ? { poster: `${assets}/${film}-film-poster.webp` } : { "data-poster": `${assets}/${film}-film-poster.webp` })} />
                 <div className="video-caption"><span>{etykieta}</span><strong>{tytul}</strong></div>
               </div>
             </div>

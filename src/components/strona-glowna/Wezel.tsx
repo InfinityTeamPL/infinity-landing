@@ -5,8 +5,8 @@ import * as THREE from 'three';
 
 // Węzeł torusowy z linii (jak w stylu E), z kolorami podawanymi z zewnątrz:
 // w hero rysujemy go atramentem na pomarańczu, w sekcji silnika jasno na czerni.
-// Przechyla się za kursorem, pauzuje poza ekranem, a przy ograniczonym ruchu
-// zostaje jedna nieruchoma klatka.
+// Przechyla się za kursorem i pauzuje poza ekranem. Przy ograniczonym ruchu
+// i na telefonie (brak kursora, słabszy procesor) zostaje jedna nieruchoma klatka.
 export default function Wezel({
   ograniczony,
   className,
@@ -27,6 +27,7 @@ export default function Wezel({
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    const nieruchomy = ograniczony || window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -62,6 +63,7 @@ export default function Wezel({
       kamera.updateProjectionMatrix();
       renderer.render(scena, kamera);
     };
+    if (nieruchomy) bryla.rotation.set(0.3, 0.4, 0.2);
     rozmiar();
     const ro = new ResizeObserver(rozmiar);
     ro.observe(el);
@@ -87,18 +89,14 @@ export default function Wezel({
     };
     const io = new IntersectionObserver(([w]) => {
       widoczny = w.isIntersecting;
-      if (widoczny && !ograniczony) {
+      if (widoczny && !nieruchomy) {
         ost = performance.now();
         cancelAnimationFrame(klatka);
         klatka = requestAnimationFrame(krok);
       }
     });
     io.observe(el);
-    if (!ograniczony) window.addEventListener('pointermove', mysz, { passive: true });
-    else {
-      bryla.rotation.set(0.3, 0.4, 0.2);
-      renderer.render(scena, kamera);
-    }
+    if (!nieruchomy) window.addEventListener('pointermove', mysz, { passive: true });
 
     return () => {
       cancelAnimationFrame(klatka);
