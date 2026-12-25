@@ -58,6 +58,15 @@
 @keyframes mowa { from { transform: scaleY(0.35); } to { transform: scaleY(1.1); } }
 @keyframes radosc { 40% { transform: translateY(-5px) rotate(4deg); } }
 
+/* Animacje w SVG liczy główny wątek przy każdej klatce. Dlatego w zamkniętym
+   panelu stoją, a na telefonie Ada raz pomacha i mrugnie, zamiast ruszać się bez końca. */
+.panel:not([data-otwarty]) .postac * { animation-play-state: paused; }
+@media (max-width: 900px), (pointer: coarse) {
+  .start .glowa { animation: none; }
+  .start .dlon { animation: machanie-hover 700ms ease-in-out 4s 3; }
+  .start .oczy ellipse { animation: mrugniecie 2.4s 4s 1; }
+}
+
 .dymek {
   position: relative;
   max-width: 15rem;
