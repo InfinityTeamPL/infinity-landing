@@ -46,7 +46,6 @@
 .project-showcase .agri-result span,.project-showcase .agri-result small { font-size:11px; font-weight:650 }
 .project-showcase .agri-result p { font-size:clamp(13px,1.45cqi,19px); line-height:1.2; margin:.27em 0; font-weight:650 }
 
-.project-showcase .invoices { background:#dce7f1; color:#122f4b; --screen-edge:#a8bed1; --screen-top:#eaf1f7; --screen-surface:#fff }
 .project-showcase .requests { background:#f2dfcf; color:#392820; --screen-edge:#cbb6a5; --screen-top:#f6eadf; --screen-surface:#fffaf6 }
 .project-showcase .product-feature { max-width:1240px; height:100%; margin:auto; padding:clamp(16px,3.8cqi,54px); display:grid; grid-template-columns:minmax(0,.61fr) minmax(0,1.39fr); gap:clamp(16px,3.5cqi,52px); align-items:center }
 .project-showcase .product-feature .scene-heading { gap:clamp(8px,1cqi,14px) }
@@ -56,19 +55,7 @@
 .project-showcase .product-screen { width:100%; max-width:calc((100cqh - 105px) * 1120 / 641); justify-self:center }
 .project-showcase .requests .product-screen { max-width:calc((100cqh - 105px) * 690 / 423) }
 .project-showcase .product-screen figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:6px; padding:8px 12px; background:var(--screen-top); font-size:clamp(11px,1.1cqi,15px); font-weight:650; border-bottom:1px solid var(--screen-edge) }
-.project-showcase .screen-phase { text-align:right; font-size:.88em }
 .project-showcase .product-screen > p,.project-showcase .voice-screen figcaption { padding:6px 12px; background:var(--screen-top,#e6eef7); border-top:1px solid var(--screen-edge,#a8bccb); font-size:clamp(9px,1cqi,12px) }
-.project-showcase .invoice-packages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:10px }
-.project-showcase .invoice-package { background:#f7fafc; border:1px solid #d5e0ea; border-radius:7px; padding:8px; min-width:0; transition:border-color .32s ease,background-color .32s ease }
-.project-showcase .invoice-package:has([data-arriving]) { background:#eff7fd; border-color:#81aacc }
-.project-showcase .invoice-package header { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; font-size:clamp(11px,1.25cqi,16px) }
-.project-showcase .invoice-package header small { color:#40566b; font-size:.75em }
-.project-showcase .invoice-total { color:#135b94; font:700 clamp(12px,1.8cqi,22px)/1.2 var(--display); padding:4px 0 7px; font-variant-numeric:tabular-nums }
-.project-showcase .invoice-package ul { display:grid; gap:5px }
-.project-showcase .invoice-package li { display:grid; gap:2px 5px; background:#e9f2f9; padding:4px; border-radius:4px; font-size:clamp(9px,1cqi,12px); line-height:1.25; transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1) }
-.project-showcase .invoice-package li[data-ready=false] { transform:translateY(-22px) scale(.96) }
-.project-showcase .invoice-exception { margin:0 10px 10px; padding:7px 9px; border:1px solid #e6cb81; border-radius:6px; background:#fff3ce; color:#62481c; display:grid; gap:2px; font-size:clamp(10px,1.14cqi,14px) }
-.project-showcase .invoice-exception span { font-size:.88em }
 .project-showcase .ada-top { display:flex; align-items:center; gap:8px; padding:9px 11px; border-bottom:1px solid var(--screen-edge); line-height:1.2 }
 .project-showcase .ada-top img { border-radius:50%; width:36px; height:36px; object-fit:cover }
 .project-showcase .ada-top strong,.project-showcase .ada-top small { display:block }
@@ -151,9 +138,6 @@
   .project-showcase .product-feature .scene-heading br { display:none }
   .project-showcase .product-feature .scene-heading p { max-width:42ch }
   .project-showcase .product-screen,.project-showcase .requests .product-screen { max-width:100% }
-  .project-showcase .invoice-packages { gap:3px; padding:5px }
-  .project-showcase .invoice-package { padding:4px }
-  .project-showcase .invoice-exception { margin:0 5px 5px }
   .project-showcase .ada-steps li { padding:2px 4px }
   .project-showcase .product-screen figcaption,.project-showcase .product-screen > p { padding-inline:7px }
   .project-showcase .voice-layout { grid-template-columns:minmax(0,1fr); gap:7px; align-content:start }
@@ -172,7 +156,7 @@
   .project-showcase .ada-viewport { height:145px }
 }
 @media(prefers-reduced-motion:reduce) {
-  .project-showcase .scene [data-step], .project-showcase .invoice-package { transition:none }
+  .project-showcase .scene [data-step] { transition:none }
   .project-showcase .ada-typing i { animation:none }
 }
 
@@ -199,12 +183,14 @@
 @container reel (max-width:380px) { .project-showcase .reel-stage { height: 430px } }
 
 /* Filmy produktów (ClawLabs, AgriClaw, Superkadrowa): 16:9, tło w tonie filmu */
+.project-showcase .invo-video { background:#e4e7f6; color:#12151d }
 .project-showcase .claw-video { background:#efe6d6; color:#1d1a14 }
 .project-showcase .agri-video { background:#e6ede0; color:#16301c }
 .project-showcase .transport-video { background:#10241f; color:#f4eedf }
 .project-showcase .transport-video video { background:#0d1f1a; border-color:#f4eedf24 }
 .project-showcase .hr-video { background:#f3ece2; color:#1d1a14 }
-.project-showcase .claw-video video { background:#f3ecdf }
+.project-showcase .invo-video video { background:#f6f7fa }
+.project-showcase .claw-video video { background:#f5efe2 }
 .project-showcase .agri-video video { background:#f4f7f1 }
 .project-showcase .hr-video video { background:#faf6f0; aspect-ratio:16/9 }
 .project-showcase .hr-video .video-layout { max-width:1080px }
