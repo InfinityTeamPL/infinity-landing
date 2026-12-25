@@ -64,7 +64,7 @@ export function mountProjectShowcase(reel) {
     playback.textContent = playing || startAfterCut ? 'Pauza' : progress === 1 ? 'Powtórz' : 'Odtwórz';
   }
   function pause() {
-    cancelAnimationFrame(frame);
+    clearTimeout(frame);
     playSession++;
     currentVideo()?.pause();
     playing = false;
@@ -85,16 +85,17 @@ export function mountProjectShowcase(reel) {
         playhead();
       }
     });
+    // Pasek postępu odświeżamy 10 razy na sekundę: oko nie widzi różnicy, telefon tak.
     function tick() {
       if (video.readyState >= 2) render(video.currentTime / video.duration);
-      if (progress < 1) frame = requestAnimationFrame(tick);
+      if (progress < 1) frame = setTimeout(tick, 100);
       else {
         pause();
         render(1, true);
         scheduleNext();
       }
     }
-    frame = requestAnimationFrame(tick);
+    frame = setTimeout(tick, 100);
   }
   function select(index) {
     clearTimeout(advance);

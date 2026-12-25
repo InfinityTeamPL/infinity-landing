@@ -189,6 +189,103 @@
   z-index: 1;
 }
 
+/* Sekcje pod ekranem przeglądarka układa dopiero, gdy użytkownik się zbliża.
+   Bez tego telefon liczył na starcie tekst całej strony (ponad sekundę pracy),
+   a animacje w niewidocznych sekcjach pracowały bez końca. Treść jest w HTML
+   od początku. Wysokości (bez odstępów sekcji) to przybliżenia z pomiaru,
+   żeby pasek przewijania i linki z menu trafiały tam, gdzie trzeba. */
+.main > div:not([id='start']) > section,
+.main > section:is([aria-labelledby='stos-g'], [aria-labelledby='silnik-g'], [aria-labelledby='roi-g']) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto var(--wysokosc, 750px);
+}
+
+.main > [id='uslugi'] > section:nth-of-type(1) {
+  --wysokosc: 1746px;
+}
+
+.main > [id='uslugi'] > section:nth-of-type(2) {
+  --wysokosc: 1063px;
+}
+
+.main > [id='realizacje'] > section {
+  --wysokosc: 1939px;
+}
+
+.main > [id='wspolpraca'] > section {
+  --wysokosc: 1324px;
+}
+
+.main > [id='kontakt'] > section {
+  --wysokosc: 1345px;
+}
+
+.main > [id='faq'] > section {
+  --wysokosc: 1053px;
+}
+
+.main > [aria-labelledby='stos-g'] {
+  --wysokosc: 853px;
+}
+
+.main > [aria-labelledby='silnik-g'] {
+  --wysokosc: 1069px;
+}
+
+.main > [aria-labelledby='roi-g'] {
+  --wysokosc: 470px;
+}
+
+.main > [id='o-nas'] > section {
+  --wysokosc: 556px;
+}
+
+@media (max-width: 900px) {
+  .main > [id='o-nas'] > section {
+    --wysokosc: 1488px;
+  }
+
+  .main > [id='o-nas'] > section:last-child {
+    --wysokosc: 967px;
+  }
+
+  .main > [aria-labelledby='stos-g'] {
+    --wysokosc: 1333px;
+  }
+
+  .main > [aria-labelledby='silnik-g'] {
+    --wysokosc: 1690px;
+  }
+
+  .main > [aria-labelledby='roi-g'] {
+    --wysokosc: 696px;
+  }
+
+  .main > [id='uslugi'] > section:nth-of-type(1) {
+    --wysokosc: 2514px;
+  }
+
+  .main > [id='uslugi'] > section:nth-of-type(2) {
+    --wysokosc: 2629px;
+  }
+
+  .main > [id='realizacje'] > section {
+    --wysokosc: 4624px;
+  }
+
+  .main > [id='wspolpraca'] > section {
+    --wysokosc: 2293px;
+  }
+
+  .main > [id='kontakt'] > section {
+    --wysokosc: 1608px;
+  }
+
+  .main > [id='faq'] > section {
+    --wysokosc: 1276px;
+  }
+}
+
 .monoJasne {
   font-family: var(--font-sg-mono), ui-monospace, monospace;
   color: var(--kosc);
@@ -280,6 +377,7 @@
 
 .heroWezel canvas,
 .silnikWezel canvas {
+  object-fit: cover;
   display: block;
   width: 100% !important;
   height: 100% !important;
@@ -900,18 +998,6 @@
   height: 8px;
   border-radius: 50%;
   background: var(--pomarancz);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .dioda {
-    animation: dioda 2s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes dioda {
-  to {
-    opacity: 0.35;
-  }
 }
 
 /* — ROI — */

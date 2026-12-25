@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ComponentProps } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type RefObject } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Linkedin, Mail } from 'lucide-react';
@@ -19,25 +19,57 @@ const StaggeredMenu = dynamic(() => import('@/components/StaggeredMenu'), { ssr:
 // three.js ładuje się osobno, po treści: węzeł to dekoracja, nie powód do czekania.
 const WezelThree = dynamic(() => import('./Wezel'), { ssr: false });
 
-/** Węzeł montuje się po wczytaniu strony, w wolnej chwili i dopiero blisko ekranu. */
+/** Nieruchoma klatka węzła z pliku, pokolorowana na płótnie. Płótno, a nie obraz
+ *  w tle, bo dekoracji przeglądarka nie powinna liczyć jako głównej treści. */
+function KlatkaWezla({ kolor, krycie }: { kolor: number; krycie: number }) {
+  const plotno = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const maska = new Image();
+    maska.onload = () => {
+      const c = plotno.current;
+      const ctx = c?.getContext('2d');
+      if (!c || !ctx) return;
+      c.width = maska.naturalWidth;
+      c.height = maska.naturalHeight;
+      ctx.globalAlpha = krycie;
+      ctx.drawImage(maska, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = `#${kolor.toString(16).padStart(6, '0')}`;
+      ctx.fillRect(0, 0, c.width, c.height);
+    };
+    maska.src = '/wezel-maska.webp';
+    return () => { maska.onload = null; };
+  }, [kolor, krycie]);
+  return <canvas ref={plotno} />;
+}
+
+/** Węzeł montuje się po wczytaniu strony, w wolnej chwili i dopiero blisko ekranu.
+ *  Na telefonie i tak stał nieruchomo, więc zamiast three.js jest gotowa klatka. */
 function Wezel(props: ComponentProps<typeof WezelThree>) {
-  const [gotowy, setGotowy] = useState(false);
+  const [tryb, setTryb] = useState<'czeka' | '3d' | 'klatka'>('czeka');
   const miejsce = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const telefon = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
     let id = 0;
     const wolne = window.requestIdleCallback ?? ((f: () => void, _opcje?: object) => window.setTimeout(f, 200));
     const anuluj = window.cancelIdleCallback ?? window.clearTimeout;
     const obserwator = new IntersectionObserver(([wpis]) => {
       if (!wpis.isIntersecting) return;
       obserwator.disconnect();
-      id = wolne(() => setGotowy(true), { timeout: 2000 });
+      id = wolne(() => setTryb(telefon ? 'klatka' : '3d'), { timeout: 2000 });
     }, { rootMargin: '400px' });
     const start = () => { if (miejsce.current) obserwator.observe(miejsce.current); };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
     return () => { window.removeEventListener('load', start); obserwator.disconnect(); anuluj(id); };
   }, []);
-  return gotowy ? <WezelThree {...props} /> : <div ref={miejsce} className={props.className} aria-hidden="true" />;
+  if (tryb === '3d') return <WezelThree {...props} />;
+  return (
+    <div ref={miejsce} className={props.className} aria-hidden="true">
+      {tryb === 'klatka' && <KlatkaWezla kolor={props.linie ?? 0xffffff} krycie={(props.linieKrycie ?? 0.22) * 1.8} />}
+    </div>
+  );
 }
 
 // Strona główna. Hero to plakat na pomarańczowym gradiencie z węzłem 3D
@@ -56,6 +88,40 @@ function useOgraniczonyRuch(): boolean {
     return () => mq.removeEventListener('change', zmiana);
   }, []);
   return ograniczony;
+}
+
+/** Sekcje pod ekranem mają w CSS wysokość szacunkową (content-visibility). Kilka
+ *  sekund po wczytaniu pokazujemy je na moment po jednej, a przeglądarka zapamiętuje
+ *  prawdziwy wymiar. Dzięki temu linki z menu trafiają przy każdej szerokości ekranu. */
+function usePomiarSekcji(main: RefObject<HTMLElement>) {
+  useEffect(() => {
+    const el = main.current;
+    if (!el || !CSS.supports('content-visibility', 'auto')) return;
+    let zegar = 0;
+    let klatka = 0;
+    const sekcje = Array.from(el.querySelectorAll('section')).filter(
+      (x) => getComputedStyle(x).contentVisibility === 'auto',
+    );
+    const nastepna = () => {
+      const sekcja = sekcje.shift();
+      if (!sekcja) return;
+      sekcja.style.contentVisibility = 'visible';
+      klatka = requestAnimationFrame(() => {
+        klatka = requestAnimationFrame(() => {
+          sekcja.style.contentVisibility = '';
+          zegar = window.setTimeout(nastepna, 120);
+        });
+      });
+    };
+    const start = () => { zegar = window.setTimeout(nastepna, 3000); };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      window.removeEventListener('load', start);
+      clearTimeout(zegar);
+      cancelAnimationFrame(klatka);
+    };
+  }, [main]);
 }
 
 function XIcon({ className = '' }: { className?: string }) {
@@ -632,6 +698,8 @@ function Pytania() {
 
 export default function StronaGlowna({ fontClass }: { fontClass: string }) {
   const ograniczony = useOgraniczonyRuch();
+  const main = useRef<HTMLElement>(null);
+  usePomiarSekcji(main);
 
   return (
     <div className={`${s.strona} ${fontClass}`} data-strona-glowna="">
@@ -659,7 +727,7 @@ export default function StronaGlowna({ fontClass }: { fontClass: string }) {
         />
       </div>
 
-      <main id="tresc" tabIndex={-1} className={s.main}>
+      <main ref={main} id="tresc" tabIndex={-1} className={s.main}>
         <div id="start">
           <Hero ograniczony={ograniczony} />
         </div>
