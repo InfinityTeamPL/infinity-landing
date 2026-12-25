@@ -58,7 +58,7 @@ Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie
 
 - [ClawLabs](https://clawlabs.pro): hosting agentów AI na OpenClaw
 - [Superkadrowa](https://superkadrowa.vercel.app): kadrowa AI z bazą 40 aktów prawnych i 900 dokumentów
-- [Asystenci głosowi](https://asystenci-glosowi.vercel.app): demo pięciu asystentów branżowych
+- [Asystenci głosowi](https://www.asystenciglosowi.xyz): demo pięciu asystentów branżowych
 - [Demo transportowe](https://pks-gryfice-demo.vercel.app): agent na publicznych danych rozkładowych, 6 przystanków i 276 odjazdów
 
 ## Kontakt
