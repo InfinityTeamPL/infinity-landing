@@ -76,6 +76,7 @@ const content: BlogArticleContent = {
       paragraphs: [
         'Gdy rozmowa nie mieści się w szablonie. Przewoźnik podaje odjazdy z własnego rozkładu, wodociągi sprawdzają odczyt z poprzednim, a biuro nieruchomości pyta o budżet i termin przed umówieniem prezentacji. Wtedy porównuj SimpleFast, Malinski.ai, odbierze.ai i nas.',
         'Różnice są konkretne. SimpleFast ma najniższą cenę startową i pozwala przejąć infrastrukturę. odbierze.ai wlicza minuty i telefonię krajową w miesięczną opłatę, więc łatwiej przewidzieć rachunek. Malinski.ai pisze, że kod zawsze należy do klienta. U nas koszt startu jest pośrodku, a minuty płacisz osobno: przy małym ruchu to plus, przy dużym trzeba policzyć.',
+        'Nasz agent głosowy pracuje na co dzień w Zleć Mi To, naszym serwisie ze zleceniami dla fachowców: zbiera zgłoszenie w rozmowie i przekazuje je firmom. Używamy takich agentów także do umawiania spotkań. Możesz wejść na zlecmi.to i sam sprawdzić, jak to brzmi.',
         'Nas wybierz, jeśli obok telefonu potrzebujesz też aplikacji, panelu albo automatyzacji dokumentów i wolisz jedną firmę do całości.',
       ],
     },
@@ -119,6 +120,7 @@ const content: BlogArticleContent = {
     },
   ],
   sources: [
+    { label: 'Zleć Mi To: rozmowa z Adą', href: 'https://zlecmi.to' },
     { label: 'Heyheyo: cennik', href: 'https://heyheyo.com/cennik' },
     { label: 'fonio: cennik', href: 'https://www.fonio.ai/pl/cennik/' },
     { label: 'HEIO: cennik', href: 'https://www.heio.ai/cennik' },

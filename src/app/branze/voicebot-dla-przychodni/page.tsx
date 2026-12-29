@@ -51,6 +51,13 @@ const content: SeoLandingContent = {
       ],
     },
     {
+      heading: 'Co już robią nasi agenci',
+      paragraphs: [
+        'Agenci głosowi działają w naszych aplikacjach. W Zleć Mi To Ada zbiera w rozmowie zlecenie: czego dotyczy, gdzie, na kiedy, z jakim budżetem i jak się skontaktować. Używamy ich też do umawiania spotkań.',
+        'W przychodni rozmowa o terminie przebiega podobnie, ale dochodzą rodzaj wizyty, reguły lekarza, dane o zdrowiu i zapis w systemie gabinetowym. Tego nie da się przenieść jeden do jednego, dlatego zaczynamy od pilotażu na zmyślonych wizytach.',
+      ],
+    },
+    {
       heading: 'Kiedy warto odciążyć rejestrację?',
       paragraphs: [
         'W poniedziałek rano do rejestracji dzwoni kilka osób naraz. Jedna chce odwołać wizytę, druga pyta o godziny przyjęć, trzecia potrzebuje rozmowy z pracownikiem. Każda zajmuje linię, a przed okienkiem czekają kolejni pacjenci.',
@@ -177,6 +184,7 @@ const content: SeoLandingContent = {
     ],
   },
   sources: [
+    { label: 'Zleć Mi To: rozmowa z Adą', href: 'https://zlecmi.to' },
     { label: 'NFZ: obowiązki placówek w centralnej e-rejestracji', href: 'https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/centralna-e-rejestracja-cer-2026-wazne-terminy-i-obowiazki-dla-placowek-medycznych,8957.html' },
     { label: 'Ministerstwo Zdrowia: etapy centralnej e-rejestracji', href: 'https://www.gov.pl/web/zdrowie/centralna-e-rejestracja-cer.' },
     { label: 'Talkie.ai: integracje', href: 'https://talkie.ai/pl/integracje-z-systemem-his/' },

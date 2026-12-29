@@ -53,7 +53,7 @@ const content: SeoLandingContent = {
     {
       heading: 'Dlaczego Claude i Codex',
       paragraphs: [
-        'Bo sami na nich pracujemy, przy naszych produktach i zleceniach. Claude dobrze radzi sobie z długimi dokumentami i pisaniem po polsku. Codex i Claude Code pracują na plikach i budują małe narzędzia. Jeśli firma płaci już za ChatGPT, większość ćwiczeń da się zrobić także tam.',
+        'Bo sami na nich pracujemy, przy naszych produktach i zleceniach. Budujemy między innymi Zleć Mi To, gdzie agentka Ada przyjmuje zlecenia w rozmowie, i Superkadrową, kadrową AI. Claude dobrze radzi sobie z długimi dokumentami i pisaniem po polsku. Codex i Claude Code pracują na plikach i budują małe narzędzia. Jeśli firma płaci już za ChatGPT, większość ćwiczeń da się zrobić także tam.',
         'Narzędzia zmieniają się co kilka tygodni, więc uczymy przede wszystkim sposobu pracy: jak opisać zadanie, dać przykład i sprawdzić wynik. Położenie przycisku i tak się zmieni.',
       ],
       link: { label: 'Claude, ChatGPT czy Codex: porównanie z cenami', href: '/akademia/claude-chatgpt-czy-codex' },

@@ -64,6 +64,13 @@ const content: SeoLandingContent = {
       ],
     },
     {
+      heading: 'Gdzie nasz agent już przyjmuje zgłoszenia',
+      paragraphs: [
+        'W naszym serwisie Zleć Mi To można porozmawiać z Adą zamiast wypełniać formularz. Ada pyta, co trzeba zrobić, gdzie i na kiedy, dopytuje o budżet i kontakt, a potem przekazuje zgłoszenie pasującym firmom. Agentów głosowych używamy też do umawiania spotkań.',
+        'Zgłoszenie usterki układa się podobnie: co się stało, pod jakim adresem, jak oddzwonić. Inne są zasady pilności i to one wymagają najwięcej pracy z Wami. W wodociągach takiego wdrożenia jeszcze nie pokazujemy.',
+      ],
+    },
+    {
       heading: 'Z czym łączymy agenta',
       paragraphs: [
         'Zależy to od Waszego programu do rozliczeń i od tego, czy dostawca udostępnia API, czyli sposób wymiany danych między programami. Sprawdzamy to przed wyceną, bo bywa największą częścią kosztu.',
@@ -106,6 +113,7 @@ const content: SeoLandingContent = {
     ],
   },
   sources: [
+    { label: 'Zleć Mi To: rozmowa z Adą', href: 'https://zlecmi.to' },
     { label: 'Wodociągi Miasta Krakowa: przekazanie odczytu wodomierza', href: 'https://wodociagi.krakow.pl/pl/strefa-klienta/odczyt-wodomierza' },
     { label: 'Aquanet: odczyty wodomierzy', href: 'https://www.aquanet.pl/dla-klienta/zalatw-sprawe/wodomierze/' },
     { label: 'Stream Telecom: automatyczne przyjmowanie odczytów', href: 'https://streamtelecom.pl/pl/automatyczne-przyjmowanie-odczytow-licznikow/' },
@@ -135,7 +143,7 @@ const content: SeoLandingContent = {
     {
       question: 'Czy można posłuchać takiego agenta?',
       answer:
-        'Na asystenciglosowi.xyz jest pięciu naszych asystentów, w tym Kuba od spraw urzędowych. To demo, a nie wdrożenie w wodociągach. Agenta z Waszymi ulicami i sprawami przygotowujemy w ramach pilotażu.',
+        'Tak. Na zlecmi.to rozmawiasz z Adą, która działa w naszym serwisie i przyjmuje prawdziwe zlecenia. Na asystenciglosowi.xyz jest demo z pięcioma asystentami, w tym Kubą od spraw urzędowych. Agenta z Waszymi ulicami i sprawami przygotowujemy w ramach pilotażu.',
     },
   ],
   cta: {
