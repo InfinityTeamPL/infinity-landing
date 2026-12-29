@@ -223,6 +223,7 @@ const content: SeoLandingContent = {
     sub: 'Pierwsza konsultacja jest bezpłatna. Przeanalizujemy, które rozmowy w Twojej firmie może przejąć voicebot, i przedstawimy konkretną wycenę.',
   },
   related: [
+    { label: 'Porównanie dostawców voicebotów', href: '/blog/porownanie-voicebotow' },
     { label: 'Demo: zapytaj o autobus', href: 'https://pks-gryfice-demo.vercel.app/' },
     { label: 'Demo: 5 asystentów branżowych', href: 'https://www.asystenciglosowi.xyz/' },
     { label: 'Ile kosztuje voicebot: porównanie cenników', href: '/blog/ile-kosztuje-voicebot' },

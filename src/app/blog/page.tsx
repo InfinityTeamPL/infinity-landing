@@ -21,6 +21,13 @@ export const metadata: Metadata = {
 // Rejestr artykułów — przy dodawaniu wpisu dopisz go tu i w sitemap.ts
 const POSTS = [
   {
+    slug: 'porownanie-voicebotow',
+    title: 'Porównanie voicebotów 2026: którą ofertę wybrać',
+    description:
+      'Ceny i zastosowania 11 ofert w Polsce ze stron dostawców, systemy medyczne i pytania, które warto zadać przed umową.',
+    date: '2026-12-29',
+  },
+  {
     slug: 'ai-w-polskich-firmach-2026',
     title: 'AI w polskich firmach 2026: co naprawdę mówią raporty',
     description:

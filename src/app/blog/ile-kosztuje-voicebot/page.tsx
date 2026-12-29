@@ -222,6 +222,7 @@ const content: BlogArticleContent = {
     { label: 'ElevenLabs: cennik agentów głosowych', href: 'https://elevenlabs.io/pricing/agents' },
   ],
   related: [
+    { label: 'Porównanie dostawców voicebotów', href: '/blog/porownanie-voicebotow' },
     { label: 'Policz miesięczny koszt voicebota na swoich stawkach', href: '/kalkulator-kosztu-voicebota' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },

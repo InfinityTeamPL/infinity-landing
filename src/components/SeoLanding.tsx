@@ -45,6 +45,8 @@ export interface PriceRow {
 export interface SeoLandingContent {
   /** Ścieżka strony, np. '/uslugi/agent-glosowy-ai' — do breadcrumb i JSON-LD */
   path: string;
+  /** Data ostatniej zmiany treści 'YYYY-MM-DD': widoczna nad tytułem i w JSON-LD */
+  updated?: string;
   breadcrumbLabel: string;
   h1: string;
   /** Akapit-definicja 40–55 słów — karmi featured snippet, zaraz pod H1 */
@@ -96,6 +98,16 @@ function buildJsonLd(c: SeoLandingContent) {
       })),
     },
   ];
+
+  if (c.updated) {
+    graph.push({
+      '@type': 'WebPage',
+      name: c.h1,
+      url: `${BASE}${c.path}`,
+      inLanguage: 'pl-PL',
+      dateModified: c.updated,
+    });
+  }
 
   if (c.serviceName) {
     graph.push({
@@ -179,6 +191,7 @@ export default function SeoLanding({ content, consultationPilot }: {
     <Podstrona sciezka={sciezka} tutaj={c.breadcrumbLabel} dane={buildJsonLd(c)}>
       {/* H1 + lead (definicja pod snippet) */}
       <NaglowekStrony
+        nad={c.updated && <>Aktualizacja <time dateTime={c.updated}>{new Date(`${c.updated}T00:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}</time></>}
         tytul={c.h1}
         lead={<>{c.lead}{c.leadLink && <> <Link className={style.odnosnik} href={c.leadLink.href}>{c.leadLink.label}</Link></>}</>}
       >

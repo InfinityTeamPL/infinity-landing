@@ -31,6 +31,7 @@ export const STRONY = {
   '/uslugi/automatyzacja-hr': 'Automatyzacja HR i kadr',
   '/uslugi/automatyzacja-obslugi-klienta': 'Automatyzacja obsługi klienta',
   '/branze': 'Rozwiązania według branż',
+  '/szkolenia': 'Szkolenia AI dla zespołów',
   '/akademia': 'Akademia: kurs Claude i Codex',
 } as const;
 

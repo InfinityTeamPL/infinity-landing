@@ -133,7 +133,7 @@ export default function AkademiaIndex() {
         tytul="Wolisz przećwiczyć to z kimś?"
         opis="Uczymy zespoły pracy z Claude i Codexem na ich własnych zadaniach. Napisz, ile osób ma wziąć udział i co zabiera Wam najwięcej czasu."
       >
-        <Przycisk href="/#kontakt" wariant="ciemny">Napisz do nas</Przycisk>
+        <Przycisk href="/szkolenia" wariant="ciemny">Zobacz szkolenia dla firm</Przycisk>
       </PasKontaktu>
     </Podstrona>
   );
