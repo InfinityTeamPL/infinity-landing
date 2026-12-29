@@ -201,6 +201,7 @@ const content: SeoLandingContent = {
     sub: 'Umów bezpłatną konsultację. Przejrzymy ruch na infolinii, wskażemy pytania, które agent zamknie samodzielnie, i te, które muszą zostać u urzędnika.',
   },
   related: [
+    { label: 'Voicebot dla wodociągów i gmin', href: '/branze/voicebot-dla-wodociagow' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
     { label: 'Branże', href: '/branze' },

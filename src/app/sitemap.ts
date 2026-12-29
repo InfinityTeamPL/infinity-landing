@@ -29,13 +29,14 @@ const ENTRIES: Entry[] = [
   { path: '/uslugi/automatyzacja-obslugi-klienta', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
 
   // Branże
-  { path: '/branze', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/branze/voicebot-dla-przychodni', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/branze', lastModified: '2026-12-29', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/branze/voicebot-dla-przychodni', lastModified: '2026-12-29', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/ai-w-rekrutacji', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/voicebot-dla-transportu', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/program-dla-przewoznikow-autobusowych', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/voicebot-dla-salonow', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/ai-dla-administracji', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/branze/voicebot-dla-wodociagow', lastModified: '2026-12-29', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/chatbot-dla-sklepu-internetowego', lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/voicebot-dla-gastronomii', lastModified: '2026-07-26', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/branze/ai-dla-kancelarii', lastModified: '2026-07-26', changeFrequency: 'monthly', priority: 0.8 },
@@ -49,6 +50,7 @@ const ENTRIES: Entry[] = [
   { path: '/case-studies', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
 
   // Treści
+  { path: '/szkolenia', lastModified: '2026-12-29', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/akademia', lastModified: '2026-12-23', changeFrequency: 'weekly', priority: 0.85 },
   ...LESSONS.map((l) => ({
     path: `/akademia/${l.slug}`,
@@ -57,7 +59,8 @@ const ENTRIES: Entry[] = [
     priority: 0.7,
   })),
   { path: '/slownik', lastModified: REBUILD, changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog', lastModified: REBUILD, changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/blog', lastModified: '2026-12-29', changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/blog/porownanie-voicebotow', lastModified: '2026-12-29', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog/agent-ai-a-chatbot', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/ile-kosztuje-chatbot-ai', lastModified: '2026-12-24', changeFrequency: 'yearly', priority: 0.6 },
   { path: '/blog/jak-wdrozyc-ai-w-firmie', lastModified: '2026-07-25', changeFrequency: 'yearly', priority: 0.6 },

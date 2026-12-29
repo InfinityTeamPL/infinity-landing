@@ -13,6 +13,7 @@ Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie
 - [Chatbot AI dla firm](https://www.infinityteam.io/uslugi/chatbot-ai): jeden agent w 13 kanałach, w tym WhatsApp, Slack, Teams i Telegram
 - [Automatyzacja procesów AI](https://www.infinityteam.io/uslugi/automatyzacja-procesow-ai): agenci przetwarzający dokumenty, uzupełniający systemy i pilnujący terminów
 - [Automatyzacja HR i kadr](https://www.infinityteam.io/uslugi/automatyzacja-hr): selekcja CV, onboarding, dokumenty kadrowe, terminy ZUS i PIT
+- [Szkolenia AI dla firm](https://www.infinityteam.io/szkolenia): praca z Claude i Codexem na zadaniach zespołu, cena po rozmowie
 - [Wszystkie usługi](https://www.infinityteam.io/uslugi): porównanie z informacją, kiedy dana usługa się nie opłaca
 
 ## Branże
@@ -23,6 +24,7 @@ Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie
 - [Voicebot dla firm transportowych](https://www.infinityteam.io/branze/voicebot-dla-transportu): rozkłady jazdy przez telefon, statusy kursów
 - [Voicebot dla salonów i warsztatów](https://www.infinityteam.io/branze/voicebot-dla-salonow): rezerwacja terminów, przypomnienia
 - [AI w administracji publicznej](https://www.infinityteam.io/branze/ai-dla-administracji): statusy spraw, wymagane dokumenty, dostępność cyfrowa
+- [Voicebot dla wodociągów i gmin](https://www.infinityteam.io/branze/voicebot-dla-wodociagow): odczyty liczników, zgłoszenia usterek, terminy odbioru odpadów
 - [Chatbot dla sklepu internetowego](https://www.infinityteam.io/branze/chatbot-dla-sklepu-internetowego): status przesyłki, zwroty, pytania przed zakupem, obsługa w wielu kanałach
 - [Voicebot dla restauracji](https://www.infinityteam.io/branze/voicebot-dla-gastronomii): rezerwacje stolików przez telefon, pytania o menu, potwierdzanie terminów
 - [AI dla kancelarii prawnych](https://www.infinityteam.io/branze/ai-dla-kancelarii): odciążenie sekretariatu i przeszukiwanie archiwum pism z cytowaniem źródła
@@ -37,6 +39,7 @@ Ceny: wdrożenie od 5 000 zł netto, utrzymanie 249–799 zł netto miesięcznie
 - [Agent AI a chatbot](https://www.infinityteam.io/blog/agent-ai-a-chatbot): czym się różnią i co wybrać
 - [Ile kosztuje chatbot AI](https://www.infinityteam.io/blog/ile-kosztuje-chatbot-ai): realne widełki na polskim rynku
 - [Ile kosztuje voicebot](https://www.infinityteam.io/blog/ile-kosztuje-voicebot): koszt wdrożenia, utrzymania i minut rozmów
+- [Porównanie voicebotów](https://www.infinityteam.io/blog/porownanie-voicebotow): 11 ofert w Polsce, ceny ze stron dostawców z 29 grudnia 2026
 - [Voicebot czy chatbot](https://www.infinityteam.io/blog/voicebot-czy-chatbot): porównanie kosztów i zastosowań
 - [Voicebot a IVR](https://www.infinityteam.io/blog/voicebot-a-ivr): różnice wobec klasycznej infolinii
 - [Agent AI czy nowy pracownik](https://www.infinityteam.io/blog/agent-ai-czy-nowy-pracownik): porównanie kosztów i granice automatyzacji

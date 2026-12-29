@@ -50,6 +50,11 @@ const WITH_PAGE = [
     lead: 'Infolinia bez kolejki: statusy spraw, wymagane dokumenty, kierowanie do właściwego wydziału. Dane obywateli zostają na serwerach w Polsce.',
   },
   {
+    href: '/branze/voicebot-dla-wodociagow',
+    title: 'Wodociągi i spółki komunalne',
+    lead: 'Odczyty liczników, zgłoszenia usterek i terminy odbioru odpadów przez telefon. Pilna awaria od razu trafia do dyżurnego.',
+  },
+  {
     href: '/branze/chatbot-dla-sklepu-internetowego',
     title: 'Sklepy internetowe i e-commerce',
     lead: 'Odpowiedzi na „gdzie jest moja paczka" o drugiej w nocy, zwroty, dostępność wariantów i pytania przed zakupem. Jeden agent na czacie, w Messengerze i na WhatsAppie.',

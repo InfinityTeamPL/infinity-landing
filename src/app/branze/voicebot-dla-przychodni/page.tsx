@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import SeoLanding, { SeoLandingContent } from '@/components/SeoLanding';
 
 export const metadata: Metadata = {
-  title: 'Voicebot dla przychodni — rejestracja telefoniczna AI',
+  title: 'Voicebot dla przychodni: telefony i zapisy całą dobę',
   description:
-    'Voicebot dla przychodni odbiera telefony 24/7. Sprawdź, jak połączyć go z terminarzem i co obejmuje wdrożenie od 5 000 zł netto.',
+    'Oprogramowanie, które odbiera telefony w przychodni całą dobę. Zapis wizyt, system gabinetowy, centralna e-rejestracja i cena od 5 000 zł netto.',
   alternates: { canonical: '/branze/voicebot-dla-przychodni' },
   openGraph: {
     url: '/branze/voicebot-dla-przychodni',
-    title: 'Voicebot dla przychodni — rejestracja telefoniczna AI',
+    title: 'Voicebot dla przychodni: telefony i zapisy całą dobę',
     description:
       'Całodobowa rejestracja telefoniczna AI. Zobacz, jak działa zapis wizyty, co sprawdzić u dostawcy systemu gabinetowego i jak liczymy koszt rozmów.',
     type: 'website',
@@ -18,13 +18,45 @@ export const metadata: Metadata = {
 
 const content: SeoLandingContent = {
   path: '/branze/voicebot-dla-przychodni',
+  updated: '2026-12-29',
   breadcrumbLabel: 'Voicebot dla przychodni',
-  h1: 'Voicebot dla przychodni — rejestracja telefoniczna 24/7',
-  lead: 'Pacjent dzwoni w niedzielę wieczorem, żeby przełożyć poniedziałkową wizytę. Voicebot może odebrać telefon i sprawdzić wolne terminy. Jeśli system gabinetowy pozwala zapisać zmianę i ją potwierdzi, pacjent pozna nowy termin już podczas rozmowy. Przy ograniczonym dostępie do grafiku można przyjąć prośbę o kontakt z rejestracją.',
+  h1: 'Voicebot dla przychodni: rejestracja telefoniczna całą dobę',
+  lead: 'Voicebot dla przychodni to oprogramowanie, które odbiera telefony całą dobę, odpowiada na pytania pacjentów i umawia, przekłada lub odwołuje wizyty. Sam zapisze termin tylko wtedy, gdy pozwala na to system gabinetowy. W innym przypadku przyjmie prośbę, a rejestracja oddzwoni. Wdrożenie zaczyna się od 5 000 zł netto i trwa zwykle 2–4 tygodnie.',
   serviceName: 'Voicebot dla przychodni: rejestracja telefoniczna AI',
   serviceDescription:
     'Całodobowa obsługa telefonów w przychodni. Zakres umawiania, przekładania i odwoływania wizyt zależy od integracji z terminarzem placówki.',
+  offers: [{ name: 'Wdrożenie: jeden numer i jeden proces', minPrice: 5000 }],
   sections: [
+    {
+      heading: 'Trzy poziomy, zależnie od systemu gabinetowego',
+      paragraphs: [
+        'Pytanie „czy bot umówi wizytę” ma trzy odpowiedzi. O tym, która jest Wasza, decyduje dostawca programu, w którym prowadzicie grafik.',
+      ],
+      table: {
+        opis: 'Co zrobi agent przy różnym dostępie do grafiku',
+        kolumny: ['Dostęp do grafiku', 'Co słyszy pacjent', 'Co robi rejestracja'],
+        wiersze: [
+          ['Odczyt i zapis', 'potwierdzony termin jeszcze w trakcie rozmowy', 'zagląda tylko do wyjątków'],
+          ['Sam odczyt', 'wolne godziny i informację, że zapis potwierdzi człowiek', 'zatwierdza prośby'],
+          ['Brak dostępu', 'odpowiedź na pytanie i obietnicę telefonu', 'oddzwania z listy, według pilności'],
+        ],
+        przypis: 'Trzeci wariant da się uruchomić bez zgody dostawcy systemu, więc często jest dobrym pilotażem.',
+      },
+    },
+    {
+      heading: 'Wizyty na NFZ i centralna e-rejestracja',
+      paragraphs: [
+        'O tym mało kto mówi przy sprzedaży voicebota. Od 1 lipca 2026 r. NFZ płaci za wizyty w kardiologii oraz w profilaktyce raka piersi i raka szyjki macicy tylko wtedy, gdy umówiono je w centralnej e-rejestracji. Od 1 lutego 2027 r. to samo obejmie kolejne zakresy, między innymi endokrynologię, nefrologię i choroby płuc.',
+        'Jeśli więc bot wpisze taką wizytę wyłącznie do zwykłego kalendarza, pacjent będzie miał termin, a placówka kłopot z rozliczeniem. Przy tych poradniach zapis musi iść przez system gabinetowy podłączony do centralnej e-rejestracji. Gdy bot nie ma do niego zapisu, powinien przyjąć prośbę i oddać ją rejestracji. Wizyty prywatne pod tę zasadę nie podpadają.',
+      ],
+    },
+    {
+      heading: 'Co już robią nasi agenci',
+      paragraphs: [
+        'Agenci głosowi działają w naszych aplikacjach. W Zleć Mi To Ada zbiera w rozmowie zlecenie: czego dotyczy, gdzie, na kiedy, z jakim budżetem i jak się skontaktować. Używamy ich też do umawiania spotkań.',
+        'W przychodni rozmowa o terminie przebiega podobnie, ale dochodzą rodzaj wizyty, reguły lekarza, dane o zdrowiu i zapis w systemie gabinetowym. Tego nie da się przenieść jeden do jednego, dlatego zaczynamy od pilotażu na zmyślonych wizytach.',
+      ],
+    },
     {
       heading: 'Kiedy warto odciążyć rejestrację?',
       paragraphs: [
@@ -50,11 +82,13 @@ const content: SeoLandingContent = {
       heading: 'Jak połączyć voicebota z systemem gabinetowym?',
       paragraphs: [
         'Poproście dostawcę systemu o dokumentację API, czyli interfejsu do wymiany danych. Na konsultacji przyda się nazwa i wersja programu oraz opis jednej typowej wizyty. Na tym etapie wystarczy fikcyjny przykład bez danych pacjentów.',
+        'Zdarza się, że gotowe połączenie z Waszym programem ma już ktoś inny. Talkie.ai i Healthicate wymieniają na stronach po kilka systemów medycznych. Jeśli Wasz jest na ich liście i potrzebujecie tylko zapisów, zacznijcie od pokazu u nich. My sprawdzamy dokumentację systemu przed wyceną i nie udajemy, że mamy integrację, której jeszcze nie ma.',
         'Przykładowo, wolne okno w grafiku może być przeznaczone tylko na wizytę kontrolną. Zanim agent zaproponuje godzinę nowemu pacjentowi, powinien znać typ wizyty i reguły zapisów obowiązujące u danego lekarza.',
       ],
       bullets: [
         'Czy API udostępnia wolne terminy z podziałem na lekarza, placówkę i rodzaj wizyty?',
         'Czy pozwala też zapisać, zmienić i odwołać wizytę? Jak potwierdza, że operacja się udała?',
+        'Czy wizyta zapisana przez API trafia do centralnej e-rejestracji, jeśli dany zakres tego wymaga?',
         'Co zwraca system, gdy w tej samej chwili termin zajmie rejestracja? Czy da się to sprawdzić na koncie testowym?',
       ],
     },
@@ -149,7 +183,19 @@ const content: SeoLandingContent = {
       },
     ],
   },
+  sources: [
+    { label: 'Zleć Mi To: rozmowa z Adą', href: 'https://zlecmi.to' },
+    { label: 'NFZ: obowiązki placówek w centralnej e-rejestracji', href: 'https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/centralna-e-rejestracja-cer-2026-wazne-terminy-i-obowiazki-dla-placowek-medycznych,8957.html' },
+    { label: 'Ministerstwo Zdrowia: etapy centralnej e-rejestracji', href: 'https://www.gov.pl/web/zdrowie/centralna-e-rejestracja-cer.' },
+    { label: 'Talkie.ai: integracje', href: 'https://talkie.ai/pl/integracje-z-systemem-his/' },
+    { label: 'Healthicate: integracje z systemami medycznymi', href: 'https://www.healthicate.com/' },
+  ],
   faq: [
+    {
+      question: 'Jakie oprogramowanie odbiera telefony w przychodni całą dobę?',
+      answer:
+        'Voicebot, nazywany też wirtualną rejestratorką. Odbiera połączenia przez przekierowanie z Waszego numeru, rozmawia po polsku i zapisuje sprawę. Są gotowe usługi w abonamencie i agenci budowani pod konkretną placówkę. Pierwsze pytanie do dostawcy brzmi: czy zapisze wizytę w naszym programie?',
+    },
     {
       question: 'Ile kosztuje voicebot dla przychodni?',
       answer:
@@ -191,6 +237,7 @@ const content: SeoLandingContent = {
     sub: 'Podaj nazwę systemu gabinetowego i przybliżoną liczbę połączeń po godzinach. Na bezpłatnej konsultacji omówimy, które sprawy pacjent załatwi przez telefon. Wystarczą dane zbiorcze.',
   },
   related: [
+    { label: 'Porównanie dostawców voicebotów', href: '/blog/porownanie-voicebotow' },
     { label: 'Agent głosowy AI', href: '/uslugi/agent-glosowy-ai' },
     { label: 'Cennik wdrożeń AI', href: '/cennik' },
     { label: 'Bezpłatny kurs o voicebotach', href: '/akademia#podstawy' },

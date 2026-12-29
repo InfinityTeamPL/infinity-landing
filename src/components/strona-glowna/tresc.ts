@@ -82,12 +82,14 @@ export const SKROTY = [
   { label: 'Voicebot dla salonów', href: '/branze/voicebot-dla-salonow' },
   { label: 'AI w rekrutacji', href: '/branze/ai-w-rekrutacji' },
   { label: 'AI w administracji', href: '/branze/ai-dla-administracji' },
+  { label: 'Voicebot dla wodociągów', href: '/branze/voicebot-dla-wodociagow' },
   { label: 'Chatbot dla sklepu internetowego', href: '/branze/chatbot-dla-sklepu-internetowego' },
   { label: 'Voicebot dla restauracji', href: '/branze/voicebot-dla-gastronomii' },
   { label: 'AI dla kancelarii', href: '/branze/ai-dla-kancelarii' },
   { label: 'Voicebot dla biur nieruchomości', href: '/branze/voicebot-dla-nieruchomosci' },
   { label: 'Voicebot dla hotelu', href: '/branze/voicebot-dla-hotelu' },
   { label: 'Wszystkie branże', href: '/branze' },
+  { label: 'Szkolenia AI dla firm', href: '/szkolenia' },
   { label: 'Akademia AI: kurs Claude i Codex', href: '/akademia' },
 ];
 
