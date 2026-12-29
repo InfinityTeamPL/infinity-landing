@@ -39,6 +39,7 @@ export function wyglądaNaBota(payload: Record<string, unknown>): boolean {
  * od zadeklarowanego. To zapora na przypadkowe zapętlenie formularza,
  * nie na celowy atak. Twardy limit wymaga współdzielonego stanu
  * (Vercel KV, Upstash) albo reguły rate limitingu w zaporze Vercela.
+ * Płatne zapytania do modeli pilnuje dodatkowo ochrona-ady.ts.
  */
 const hits = new Map<string, { count: number; resetAt: number }>();
 let lastCleanup = Date.now();

@@ -6,6 +6,7 @@ import {
   type Odpowiedz, type Wiadomosc, type Zdarzenie,
 } from '@/lib/asystent';
 import { INSTRUKCJA, SCHEMAT } from '@/lib/asystent-wiedza';
+import { skroc, wolnoPytacModel, zNaszejStrony } from '@/lib/ochrona-ady';
 
 export const maxDuration = 60;
 
@@ -60,13 +61,13 @@ async function zapytajClaude(historia: Wiadomosc[], signal: AbortSignal, wyslij:
   const client = new Anthropic({ maxRetries: 1, timeout: 45_000 });
   const stream = client.beta.messages.stream({
     model: MODEL,
-    max_tokens: 6000,
+    max_tokens: 3000,
     // Gdy filtr bezpieczeństwa odrzuci zwykłe pytanie, odpowiada model zapasowy.
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     system: [{ type: 'text', text: INSTRUKCJA, cache_control: { type: 'ephemeral' } }],
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMAT } },
-    messages: historia.map(({ role, content }) => ({ role, content })),
+    messages: skroc(historia, 16_000).map(({ role, content }) => ({ role, content })),
   }, { signal });
 
   let json = '';
@@ -96,8 +97,11 @@ async function zapytajClaude(historia: Wiadomosc[], signal: AbortSignal, wyslij:
 }
 
 export async function POST(request: Request) {
+  if (!zNaszejStrony(request)) {
+    return NextResponse.json({ error: 'Ada odpowiada tylko na naszej stronie.' }, { status: 403 });
+  }
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  if (!rateLimit(`czat:${ip}`, 12, 60_000) || !rateLimit(`czat-doba:${ip}`, 150, 86_400_000)) {
+  if (!rateLimit(`czat:${ip}`, 12, 60_000)) {
     return NextResponse.json({ error: 'Za dużo wiadomości naraz. Odczekaj chwilę i wyślij jeszcze raz.' }, { status: 429 });
   }
   const body = await request.json().catch(() => null);
@@ -105,6 +109,8 @@ export async function POST(request: Request) {
   if (!poprawnaHistoria(historia)) {
     return NextResponse.json({ error: 'Nie udało się odczytać rozmowy. Zacznij nową.' }, { status: 400 });
   }
+
+  const zModelem = !!process.env.ANTHROPIC_API_KEY && await wolnoPytacModel(ip, 'glowna');
 
   const enc = new TextEncoder();
   const przerwij = new AbortController();
@@ -115,7 +121,7 @@ export async function POST(request: Request) {
       const wyslij = (z: Zdarzenie) => c.enqueue(enc.encode(JSON.stringify(z) + '\n'));
       try {
         let odpowiedz: Odpowiedz | null = null;
-        if (process.env.ANTHROPIC_API_KEY) {
+        if (zModelem) {
           try {
             odpowiedz = await zapytajClaude(historia, przerwij.signal, wyslij);
           } catch (err) {

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowUp, ChevronDown, MessageCircle, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { zapytajAde } from '@/lib/zapytaj-ade';
 import { MAX_INPUT, MAX_TURNS, opening, type ConsultationTopic, type Reply, type Message } from '@/lib/consultation';
 import styles from './ConsultationPilot.module.css';
 
@@ -85,10 +86,7 @@ export default function ConsultationPilot({ topic }: { topic: ConsultationTopic 
     }
     history.push({ role: 'user', content: value });
     try {
-      const result = await fetch('/api/consultation', {
-        method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, history }),
-      });
+      const result = await zapytajAde('/api/consultation', { topic, history }, controller.signal);
       if (!result.ok) throw new Error(result.status === 429 ? 'Poczekaj minutę i spróbuj ponownie.' : 'Nie udało się połączyć. Wyślij wiadomość ponownie.');
       const reply = await result.json();
       setTurns(previous => [...previous, { user: value, reply, mode: reply.mode }]);
